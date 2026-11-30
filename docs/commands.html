@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 376 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 373 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 376 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 373 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1663,27 +1663,6 @@
 <p>Stop using a pool on trunks: <code>xema ani untrunk North carrier2</code>. Manager refuses while a dialer presents from it there.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The pool, by name, then the trunks, by name.</li>
-</ul>
-<h3 id="dnis"><code>dnis</code></h3>
-<pre><code>xema dnis
-</code></pre>
-<p>The inbound pools and the numbers each holds: <code>xema dnis</code>.</p>
-<ul>
-<li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
-</ul>
-<h3 id="dni-remove"><code>dni remove</code></h3>
-<pre><code>xema dni remove [&lt;words&gt;…]
-</code></pre>
-<p>Remove an inbound pool. Manager refuses one a number still belongs to.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The pool, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
-</ul>
-<h3 id="dni-show"><code>dni show</code></h3>
-<pre><code>xema dni show &lt;pool&gt;
-</code></pre>
-<p>One inbound pool and its numbers: <code>xema dni show Sales</code>.</p>
-<ul>
-<li><code>&lt;pool&gt;</code>: The pool, by name.</li>
 </ul>
 <p>What it is: <a href="topic-phonegroup.html">phonegroup</a></p>
 <h3 id="phonegroups"><code>phonegroups</code></h3>
