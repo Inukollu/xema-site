@@ -51,7 +51,7 @@
     {
       "name": "Reporting",
       "base": "https://<your-server>/metrics/api",
-      "auth": "mixed",
+      "auth": "token",
       "blurb": "What the floor did, live and historic. The dashboards read these; so can you.",
       "endpoints": [
         {
@@ -64,19 +64,19 @@
           "method": "GET",
           "path": "/queue-live",
           "summary": "Every queue's current state \u2014 waiting, longest wait, agents ready.",
-          "auth": "none"
+          "detail": "Needs queues.live, and answers only the queues the caller's processes reach."
         },
         {
           "method": "GET",
           "path": "/day-summaries?from=2026-08-01&to=2026-08-18",
-          "summary": "Answered, abandoned and service level per day.",
-          "auth": "none"
+          "summary": "The cluster's calls, agent time and uptime per day.",
+          "detail": "Needs queues.history, agents.history or system.view given at the cluster. Each figure follows its own permission, and a figure the caller may not read is null."
         },
         {
           "method": "GET",
           "path": "/agents/{agentId}/day",
           "summary": "One agent's day \u2014 handled, talk time, wrap, breaks.",
-          "detail": "Authenticated, unlike the rest: it names a person rather than a floor-wide total.",
+          "detail": "Called by the cluster's own services, not by a person.",
           "auth": "node-api"
         }
       ]

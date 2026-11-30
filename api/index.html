@@ -88,7 +88,7 @@
 var AUTH = {
   "node-api": "Bearer token — the cluster's node-api secret.",
   "none": "No credential. Bound to loopback or read-only.",
-  "mixed": "Mostly open; the ones that name a person are authenticated."
+  "token": "Bearer token — your own sign-in token. What it answers follows your permissions and the processes you reach."
 };
 
 function esc(s) {
@@ -102,6 +102,7 @@ function curlFor(group, ep, host, secret) {
   var lines = ["curl -sS -X " + ep.method + " '" + base + ep.path + "'"];
   var auth = ep.auth || group.auth;
   if (auth === 'node-api') lines.push("  -H 'Authorization: Bearer " + secret + "'");
+  if (auth === 'token') lines.push("  -H 'Authorization: Bearer <your sign-in token>'");
   if (ep.body) lines.push("  -H 'Content-Type: application/json'", "  -d '" + ep.body.replace(/\n\s*/g, ' ') + "'");
   return lines.join(" \\\n");
 }
