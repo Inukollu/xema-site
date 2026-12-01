@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 373 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 367 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 373 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 367 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1361,46 +1361,6 @@
 <p>One break, every field: <code>xema break show Lunch</code>.</p>
 <ul>
 <li><code>&lt;name&gt;</code>: The break, by name.</li>
-</ul>
-<p>What it is: <a href="topic-schedule.html">schedule</a></p>
-<h3 id="schedules"><code>schedules</code></h3>
-<pre><code>xema schedules
-</code></pre>
-<p>The calling schedules and the dialers on each: <code>xema schedules</code>.</p>
-<ul>
-<li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
-</ul>
-<h3 id="schedule-add"><code>schedule add</code></h3>
-<pre><code>xema schedule add [&lt;words&gt;…]
-</code></pre>
-<p>Add a schedule: <code>xema schedule add "Business hours" cronStrings='["* 3-12 * * 1-5"]'</code>.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema schedule fields</code> lists the fields.</li>
-</ul>
-<h3 id="schedule-fields"><code>schedule fields</code></h3>
-<pre><code>xema schedule fields
-</code></pre>
-<p>What can be set on a schedule.</p>
-<h3 id="schedule-remove"><code>schedule remove</code></h3>
-<pre><code>xema schedule remove [&lt;words&gt;…]
-</code></pre>
-<p>Remove a schedule. Several can be named, and each is removed in turn.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The schedule, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
-</ul>
-<h3 id="schedule-set"><code>schedule set</code></h3>
-<pre><code>xema schedule set [&lt;words&gt;…]
-</code></pre>
-<p>Change a schedule: <code>xema schedule set "Business hours" description=Weekdays</code>. What is not named is kept.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The schedule, by name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
-</ul>
-<h3 id="schedule-show"><code>schedule show</code></h3>
-<pre><code>xema schedule show &lt;schedule&gt;
-</code></pre>
-<p>One schedule, every field: <code>xema schedule show "Business hours"</code>.</p>
-<ul>
-<li><code>&lt;schedule&gt;</code>: The schedule, by name.</li>
 </ul>
 <p>What it is: <a href="topic-busyhours.html">busyhours</a></p>
 <h3 id="busyhours"><code>busyhours</code></h3>
