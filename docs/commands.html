@@ -2286,7 +2286,7 @@
 <h3 id="lookup-add"><code>lookup add</code></h3>
 <pre><code>xema lookup add [&lt;words&gt;…]
 </code></pre>
-<p>Add a dataset lookup: <code>xema lookup add Welcome dataset=Leads noOfDigitsToMatch=10</code>.</p>
+<p>Add a dataset lookup: <code>xema lookup add Welcome dataset=Leads matchVariable=CLI noOfDigitsToMatch=10</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema lookup fields</code> lists the fields.</li>
 </ul>
@@ -2406,7 +2406,7 @@
 <h3 id="callcounter-add"><code>callcounter add</code></h3>
 <pre><code>xema callcounter add [&lt;words&gt;…]
 </code></pre>
-<p>Add a call counter: <code>xema callcounter add Welcome dataset=Leads noOfDigitsToMatch=10</code>.</p>
+<p>Add a call counter: <code>xema callcounter add Welcome dataset=Leads noOfDigitsToMatch=10 reset='{"repeat":"never"}'</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema callcounter fields</code> lists the fields.</li>
 </ul>
