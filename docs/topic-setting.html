@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>setting — Xema docs</title>
+<meta name="description" content="A setting is a value the administrator states once for the whole installation, such as the country the cluster">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="26" height="26"></picture>Xema</a>
+    <nav>
+      <a href="../#what">Product</a>
+      <a href="./" aria-current="page">Docs</a>
+      <a href="../api/">API</a>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <aside>
+    <h4>Documentation</h4>
+    <a href="./">Overview</a>
+    <a href="first-server.html">Your first server</a>
+    <a href="multi-site.html">Clusters</a>
+    <a href="roles.html">Roles</a>
+    <a href="from-v1.html">Moving a V1 server to V2</a>
+    <a href="backups.html">Backups</a>
+    <a href="dev-builds.html">Dev builds</a>
+    <a href="switches.html">Switches</a>
+    <a href="commands.html">Commands</a>
+    <a href="topics.html" aria-current="page">Topics</a>
+    <h4>Roles</h4>
+    <a href="role-manager.html">Manager</a>
+    <a href="role-bff.html">BFF</a>
+    <a href="role-queue.html">Queue</a>
+    <a href="role-bridge.html">Bridge</a>
+    <a href="role-park.html">Park</a>
+    <a href="role-recorder.html">Recorder</a>
+    <a href="role-tone.html">Tone</a>
+    <a href="role-astermq.html">AsterMQ</a>
+    <a href="role-fastlane.html">Fastlane</a>
+    <a href="role-fastagi.html">FastAGI</a>
+    <a href="role-sipper.html">Sipper</a>
+    <a href="role-dialer.html">Dialer</a>
+    <a href="role-simplecdr.html">Call record</a>
+    <a href="role-metrics.html">Metrics</a>
+    <a href="role-integrations.html">Integrations</a>
+    <a href="role-ava.html">Ava</a>
+    <a href="role-database.html">Database</a>
+    <a href="role-broker.html">Broker</a>
+    <a href="role-redis.html">Cache</a>
+    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-host.html">Host</a>
+  </aside>
+  <article class="prose">
+<h1 id="setting">setting</h1>
+<p>A setting is a value the administrator states once for the whole installation, such as the country the cluster
+dials from. Every Xema service reads it from the same place. A value the setting cannot take is refused, and nothing
+is written.</p>
+<h2 id="reading-and-changing-settings">Reading and changing settings</h2>
+<ul>
+<li><code>xema settings</code> lists each setting and its value. A setting nobody has stated shows <strong>not set</strong>.</li>
+<li><code>xema setting get locale/country</code> shows one setting.</li>
+<li><code>xema setting set locale/country IN</code> states one setting. A setting is named as group/name.</li>
+<li>No setting has a built-in value. A setting that is not stated stays empty until someone states it.</li>
+</ul>
+<h2 id="locale">Locale</h2>
+<ul>
+<li><strong>locale/country</strong> is the country, as its two-letter ISO code, such as <code>IN</code>. A dialer does not dial until the
+  country is set.</li>
+<li><strong>locale/time-zone</strong> is the time zone, as its IANA name, such as <code>Asia/Kolkata</code>. Windows names are refused.</li>
+<li><strong>locale/language</strong> is the language, as a language tag, such as <code>en-IN</code> or <code>hi-IN</code>.</li>
+<li><strong>locale/date-format</strong> is the order a date is written in: <code>day-first</code> (27/10/2026), <code>month-first</code> (10/27/2026)
+  or <code>year-first</code> (2026-10-27).</li>
+<li><strong>locale/time-format</strong> is the clock a time is shown on: <code>12-hour</code> or <code>24-hour</code>.</li>
+</ul>
+<h2 id="events">Events</h2>
+<ul>
+<li><strong>events/keep-days</strong> is how many days an event is kept after every destination has taken it.</li>
+<li><strong>events/keep-unsent-days</strong> is how many days an event is kept while a destination has not taken it yet. It must
+  be more than <strong>events/keep-days</strong>.</li>
+<li>Each is a whole number of days, from 1 to 3650.</li>
+<li>Set both, or neither. While neither is set, every event is kept. While only one is set, or the two are in the
+  wrong order, nothing is deleted, and the daily clean-up says why.</li>
+</ul>
+<h2 id="commands">Commands</h2>
+<ul>
+<li><a href="commands.html#setting-get"><code>xema setting get</code></a></li>
+<li><a href="commands.html#setting-set"><code>xema setting set</code></a></li>
+<li><a href="commands.html#settings"><code>xema settings</code></a></li>
+</ul>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="22" height="22"></picture>Xema</a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="../api/">API</a>
+    <a href="mailto:support@xema.in">support@xema.in</a>
+  </div>
+</footer>
+</body>
+</html>

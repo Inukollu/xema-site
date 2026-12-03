@@ -342,6 +342,11 @@ function install_xema_cli() {
     mkdir -p /etc/bash_completion.d
     /usr/local/bin/xema completion bash > /etc/bash_completion.d/xema
 
+    # The man pages of this build: `man xema`, and `man xema-<topic>` for each topic `xema help` explains.
+    if ! /usr/local/bin/xema man install > /dev/null; then
+        echo "${red}$LINENO: the Xema CLI could not write its man pages; \`sudo xema man install\` writes them${reset}"
+    fi
+
     # The channel this was installed from, so the first `xema update` or `xema upgrade` takes it without being told
     # again. Recorded through `xema`, which owns where it lives; a file only, nothing a V1 server reads.
     if ! /usr/local/bin/xema channel set "$channel" > /dev/null; then

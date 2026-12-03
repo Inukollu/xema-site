@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 368 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 369 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 368 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 369 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -211,6 +211,13 @@
 <p>Explains one topic, or lists every topic: <code>xema help trunk</code>.</p>
 <ul>
 <li><code>[&lt;topic&gt;]</code>: The topic, named as its command is: <code>trunk</code>, <code>phonegroup</code>. Leave it out for the list.</li>
+</ul>
+<h3 id="man-install"><code>man install</code></h3>
+<pre><code>xema man install
+</code></pre>
+<p>Writes the man pages for this build: <code>sudo xema man install</code>.</p>
+<ul>
+<li><code>--directory &lt;directory&gt;</code>: The man directory the pages go under, in man1 and man7.</li>
 </ul>
 <h2 id="the-cluster-and-its-nodes">The cluster and its nodes</h2>
 <p>What each server runs, how the servers reach each other, what they hold, and the installation's settings.</p>
@@ -715,6 +722,7 @@
 <pre><code>xema bindings apply
 </code></pre>
 <p>Apply this node's network bindings: the node agent writes the SIP listeners and trunk addresses they name and reloads PJSIP. A listener whose address another program still holds is reported, not forced. Run as root.</p>
+<p>What it is: <a href="topic-setting.html">setting</a></p>
 <h3 id="settings"><code>settings</code></h3>
 <pre><code>xema settings
 </code></pre>
