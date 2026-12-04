@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>telemetry — Xema docs</title>
+<meta name="description" content="The telemetry stack keeps a site's logs, traces and metrics.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="26" height="26"></picture>Xema</a>
+    <nav>
+      <a href="../#what">Product</a>
+      <a href="./" aria-current="page">Docs</a>
+      <a href="../api/">API</a>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <aside>
+    <h4>Documentation</h4>
+    <a href="./">Overview</a>
+    <a href="first-server.html">Your first server</a>
+    <a href="multi-site.html">Clusters</a>
+    <a href="roles.html">Roles</a>
+    <a href="from-v1.html">Moving a V1 server to V2</a>
+    <a href="backups.html">Backups</a>
+    <a href="dev-builds.html">Dev builds</a>
+    <a href="switches.html">Switches</a>
+    <a href="commands.html">Commands</a>
+    <a href="topics.html" aria-current="page">Topics</a>
+    <h4>Roles</h4>
+    <a href="role-manager.html">Manager</a>
+    <a href="role-bff.html">BFF</a>
+    <a href="role-queue.html">Queue</a>
+    <a href="role-bridge.html">Bridge</a>
+    <a href="role-park.html">Park</a>
+    <a href="role-recorder.html">Recorder</a>
+    <a href="role-tone.html">Tone</a>
+    <a href="role-astermq.html">AsterMQ</a>
+    <a href="role-fastlane.html">Fastlane</a>
+    <a href="role-fastagi.html">FastAGI</a>
+    <a href="role-sipper.html">Sipper</a>
+    <a href="role-dialer.html">Dialer</a>
+    <a href="role-simplecdr.html">Call record</a>
+    <a href="role-metrics.html">Metrics</a>
+    <a href="role-integrations.html">Integrations</a>
+    <a href="role-ava.html">Ava</a>
+    <a href="role-database.html">Database</a>
+    <a href="role-broker.html">Broker</a>
+    <a href="role-redis.html">Cache</a>
+    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-host.html">Host</a>
+  </aside>
+  <article class="prose">
+<h1 id="telemetry">telemetry</h1>
+<p>The telemetry stack keeps a site's logs, traces and metrics. It is four services on one server of the site:
+OpenSearch stores logs and traces, Jaeger shows traces, Prometheus stores metrics, and the OpenTelemetry Collector
+takes everything in and passes it on. Each site has one Prometheus.</p>
+<h2 id="installing-it">Installing it</h2>
+<ul>
+<li><code>xema telemetry install</code>, run as root on the server, installs the four services at the versions Xema pins,
+  writes their settings, and starts them in order: OpenSearch, Jaeger, Prometheus, then the Collector. It stops at
+  the first one that does not start, and says why.</li>
+<li>Each download is checked against the checksum Xema pins before it is used.</li>
+<li>Prometheus replaces the distribution's Prometheus package, where the server has one. Its data is kept.</li>
+<li><code>xema telemetry install --dry-run</code> checks the settings and lists what it would do, without changing anything.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<ul>
+<li>The settings are read from the <strong>Telemetry</strong> section of <code>/etc/xema/telemetry.yaml</code>. Nothing has a default: a
+  setting that is left out is refused, by name, and nothing is installed.</li>
+<li>The section holds <strong>Retention</strong>, how long logs and traces are kept, and one part for each service:
+  <strong>Collector</strong>, <strong>Prometheus</strong>, <strong>Jaeger</strong> and <strong>OpenSearch</strong>. Each part names the server's host name, the address
+  and ports it listens on, its TLS certificate, key and CA files, and the most memory it may use.</li>
+<li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by, such as <code>https://node.example:9090/</code>.
+  <strong>Jaeger.QueryBasePath</strong> is the path Jaeger's pages are served under, <code>/</code> when they are at the root.</li>
+<li><strong>OpenSearch.TransportTls</strong> names the certificate, key and CA files OpenSearch's nodes use between them. It is always
+  needed, even for one node. A self-signed certificate will do.</li>
+<li><strong>OpenSearch.MaxMapCount</strong> is the server's <code>vm.max_map_count</code>, at least 262144. The setting is the whole server's, so
+  give the server's own value where it is already high enough: Ubuntu 24.04 has 1048576.</li>
+<li>A service that listens only on the loopback address, such as <code>127.0.0.1</code>, may leave its TLS files out.</li>
+<li>Durations are written as days, hours, minutes and seconds, such as <code>30.00:00:00</code> for 30 days.</li>
+<li>The ports each project documents are a good choice: the Collector's OTLP on 4317 (gRPC) and 4318 (HTTP),
+  Prometheus on 9090, Jaeger's query on 16686, and OpenSearch on 9200 (HTTP) and 9300 (transport). Where Jaeger and the
+  Collector share a server, give Jaeger's OTLP HTTP receiver a port of its own.</li>
+<li>The TLS files must already be on the server. Each service needs its own copy of its key, because a key is readable
+  by one service only. The certificates can be shared.</li>
+<li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. Xema adds its
+  own job, <strong>xema</strong>, which reads the targets <code>xema node files</code> places.</li>
+<li><strong>Prometheus.ConfigDirectory</strong> cannot be <code>/etc/prometheus</code>, because <code>xema node files</code> writes there.</li>
+</ul>
+<h2 id="passwords">Passwords</h2>
+<ul>
+<li>Xema makes every password the stack uses, and the Collector's token, once for the cluster, and keeps them as
+  cluster secrets. It writes each one to a file under <code>/etc/xema/telemetry</code>, readable only by root and the service
+  that uses it. Each file and folder the stack places gets the owner and mode the stack states for it. They are never printed.</li>
+<li>The logins are not set in the settings file. A login set there is refused.</li>
+</ul>
+<h2 id="commands">Commands</h2>
+<ul>
+<li><a href="commands.html#telemetry-install"><code>xema telemetry install</code></a></li>
+</ul>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="22" height="22"></picture>Xema</a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="../api/">API</a>
+    <a href="mailto:support@xema.in">support@xema.in</a>
+  </div>
+</footer>
+</body>
+</html>

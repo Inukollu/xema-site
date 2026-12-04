@@ -71,6 +71,9 @@ It is read-only; the files are generated from the network settings.</p>
 server reads them together with the generated files, but Xema does not change them.</p>
 <h2 id="sip-realms">SIP realms</h2>
 <p>SIP realms are not part of the server's network configuration. They are managed under <strong>SIP realms</strong>.</p>
+<h2 id="at-the-command-line">At the command line</h2>
+<p><code>xema network yaml</code> shows these files. <code>xema network apply</code> applies the staged changes, and <code>xema network confirm</code>
+keeps them. Run the confirmation from a session that reached the server over the new settings.</p>
   </article>
 </main>
 <footer>

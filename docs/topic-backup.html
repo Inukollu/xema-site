@@ -76,6 +76,9 @@ database role, backups are not available.</p>
   beside it. Choose a quiet hour.</li>
 <li><strong>Keep</strong> is the number of backups to keep, from 1 to 365. Older backups beyond that number are deleted only
   after a successful backup, never after a failed one.</li>
+<li>From a node's command line, <code>sudo xema backup schedule</code> shows the schedule, and
+  <code>sudo xema backup schedule set time=02:30 keep=10</code> changes it, as this page does. <code>enabled=no</code> stops it, and
+  <code>enabled=yes</code> starts it again.</li>
 </ul>
 <h2 id="backups">Backups</h2>
 <ul>
@@ -91,6 +94,8 @@ database role, backups are not available.</p>
 <li><a href="commands.html#backup"><code>xema backup</code></a></li>
 <li><a href="commands.html#backup-list"><code>xema backup list</code></a></li>
 <li><a href="commands.html#backup-prune"><code>xema backup prune</code></a></li>
+<li><a href="commands.html#backup-schedule"><code>xema backup schedule</code></a></li>
+<li><a href="commands.html#backup-schedule-set"><code>xema backup schedule set</code></a></li>
 </ul>
   </article>
 </main>

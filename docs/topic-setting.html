@@ -87,8 +87,23 @@ is written.</p>
 <li><strong>events/keep-unsent-days</strong> is how many days an event is kept while a destination has not taken it yet. It must
   be more than <strong>events/keep-days</strong>.</li>
 <li>Each is a whole number of days, from 1 to 3650.</li>
-<li>Set both, or neither. While neither is set, every event is kept. While only one is set, or the two are in the
-  wrong order, nothing is deleted, and the daily clean-up says why.</li>
+<li>Set both, or neither. While neither is set, every event is kept. While only one is set, nothing is deleted, and
+  the daily clean-up says why.</li>
+<li>Once both are set, a change that puts them in the wrong order is refused, and nothing is saved. Admin UI's
+  Settings page refuses it the same way.</li>
+</ul>
+<h2 id="standby">Standby</h2>
+<ul>
+<li><strong>standby/takeover-after-seconds</strong> is how long more than half the cluster's nodes must see a part down before its
+  standby takes it over by itself. It is a whole number of seconds, 1 or more.</li>
+<li>It has no default. While it is not set, no standby takes over by itself, and <code>xema standby promote</code> does it.</li>
+<li>It counts only where the cluster has three or more nodes. Two nodes cannot tell a node that is down from one that is
+  only cut off.</li>
+</ul>
+<h2 id="host-updates">Host updates</h2>
+<ul>
+<li><strong>host-updates/window</strong> is when this site's servers may restart services for Ubuntu's updates: <code>when-asked</code>, or
+  a window such as <code>daily 20:30 UTC for 2h</code>. <code>xema help host-updates</code> explains it.</li>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>

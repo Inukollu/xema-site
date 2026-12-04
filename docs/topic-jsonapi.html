@@ -70,9 +70,18 @@ them in call variables. The call then continues from where it came in.</p>
 <li><strong>Body</strong> is sent as JSON with verbs that accept a body.</li>
 </ul>
 <h2 id="call-values">Call values</h2>
-<p>Names in braces are replaced before the request is sent, in the URL, headers and body. <code>{CLI}</code> and <code>{ANI}</code> are
-the caller's number. Any other name is a variable set earlier in the call. For example:
-<code>https://crm.example.com/customer?phone={CLI}&amp;ref={ACCOUNT_NO}</code></p>
+<p>Each name in double braces is replaced before the request is sent, in the URL, each header's value and the body.
+For example: <code>https://crm.example.com/customer?phone={{ CLI }}&amp;ref={{ ACCOUNT_NO }}</code></p>
+<ul>
+<li><code>{{ CLI }}</code> and <code>{{ ANI }}</code> are the caller's number. <code>{{ CALL_UUID }}</code> is the call's ID, as stored in its call
+  record (CDR).</li>
+<li>Any other name is a variable set earlier in the call.</li>
+<li>Names are not case-sensitive: <code>{{ cli }}</code> and <code>{{ CLI }}</code> are the same.</li>
+<li>Each value is escaped for where it goes: URL-encoded in the URL, JSON-escaped in the body, and kept on one line in
+  a header. A value is always sent as text, never read as a template.</li>
+<li>A name with no value on the call is replaced with nothing.</li>
+<li>Single braces are plain text. XApps saved in the old <code>{CLI}</code> form are converted during the upgrade.</li>
+</ul>
 <h2 id="response">Response</h2>
 <p>Each of the five rows sets one variable: its name and a <strong>JSON query</strong> that selects its value in the response,
 such as <code>$.customer.name</code> or <code>$.orders[0].status</code>. Variable 1 is always enabled; enable the others as needed.</p>

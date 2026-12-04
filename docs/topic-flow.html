@@ -67,6 +67,10 @@ sends it elsewhere (another block, a queue or another flow) or the call is hung 
 <p>A new flow is empty. Its blocks and steps are added in one of the editors, and callers are not affected until
 the flow is published. A flow with no first block hangs up every call, so route a number to it only after it
 has been built.</p>
+<p>At the command line, <code>xema flow export &lt;flow&gt;</code> writes a flow's blocks as JSON, and <code>xema flow draft &lt;flow&gt; &lt;file&gt;</code>
+saves an edited file as the draft. <code>xema flow diff &lt;flow&gt;</code> shows what publishing would change, and
+<code>xema flow publish &lt;flow&gt;</code> publishes it. <code>xema flow versions &lt;flow&gt;</code> lists the published versions, and
+<code>xema flow restore &lt;flow&gt; &lt;version&gt;</code> puts one back into the draft.</p>
 <h2 id="name-and-description">Name and description</h2>
 <ul>
 <li>The name cannot be changed later. Steps in other flows, routed numbers and dialers refer to the flow by name,
@@ -175,9 +179,17 @@ differences stand out.</p>
 saved. Restoring publishes the earlier flow as a new version, so no history is lost.</p>
 <h2 id="commands">Commands</h2>
 <ul>
+<li><a href="commands.html#flow-add"><code>xema flow add</code></a></li>
+<li><a href="commands.html#flow-diff"><code>xema flow diff</code></a></li>
+<li><a href="commands.html#flow-draft"><code>xema flow draft</code></a></li>
+<li><a href="commands.html#flow-export"><code>xema flow export</code></a></li>
 <li><a href="commands.html#flow-fields"><code>xema flow fields</code></a></li>
+<li><a href="commands.html#flow-publish"><code>xema flow publish</code></a></li>
+<li><a href="commands.html#flow-remove"><code>xema flow remove</code></a></li>
+<li><a href="commands.html#flow-restore"><code>xema flow restore</code></a></li>
 <li><a href="commands.html#flow-set"><code>xema flow set</code></a></li>
 <li><a href="commands.html#flow-show"><code>xema flow show</code></a></li>
+<li><a href="commands.html#flow-versions"><code>xema flow versions</code></a></li>
 <li><a href="commands.html#flows"><code>xema flows</code></a></li>
 </ul>
   </article>

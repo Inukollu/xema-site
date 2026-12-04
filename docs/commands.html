@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 369 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 433 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 369 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 433 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -337,6 +337,14 @@
 <ul>
 <li><code>--dry-run</code>: Say what would change and change nothing.</li>
 </ul>
+<h3 id="node-hostname"><code>node hostname</code></h3>
+<pre><code>xema node hostname [&lt;name&gt;]
+</code></pre>
+<p>A node's host name, or rename it: <code>xema node hostname</code>, <code>xema node hostname mini4 --node mini4</code>. A name is judged by the same rules Manager judges it by before anything is sent.</p>
+<ul>
+<li><code>[&lt;name&gt;]</code>: The new name; none shows the current one.</li>
+<li><code>--node &lt;node&gt;</code>: The node, by name; this one when not given.</li>
+</ul>
 <h3 id="node-interfaces"><code>node interfaces</code></h3>
 <pre><code>xema node interfaces
 </code></pre>
@@ -551,6 +559,10 @@
 <ul>
 <li><code>&lt;part&gt;</code>: database.</li>
 </ul>
+<h3 id="standby-takeover"><code>standby takeover</code></h3>
+<pre><code>xema standby takeover
+</code></pre>
+<p>Run by the host agent on a site standby, one pass at a time in the unit <code>xema-standby-takeover</code>: takes a part over by itself where three or more voters can decide, more than half of them have seen it down for as long as <code>standby/takeover-after-seconds</code> says, and this node's copy is ready (Vasu, 2026-10-13). Each part's state is kept for the next pass and for <code>standby report</code>. At most one part is taken over a pass.</p>
 <h3 id="standby-writes"><code>standby writes</code></h3>
 <pre><code>xema standby writes &lt;part&gt;
 </code></pre>
@@ -649,6 +661,20 @@
 <ul>
 <li><code>&lt;domains&gt;</code>: The domains, comma-separated.</li>
 </ul>
+<h3 id="dns-entry-add"><code>dns entry add</code></h3>
+<pre><code>xema dns entry add [&lt;words&gt;…]
+</code></pre>
+<p>Make Manager's machine answer a name with an address: <code>xema dns entry add 10.0.0.5 lb.site.local lb</code>. An address already listed takes the names beside the ones it has. <code>xema dns</code> shows every entry.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The address, then one or more names.</li>
+</ul>
+<h3 id="dns-entry-remove"><code>dns entry remove</code></h3>
+<pre><code>xema dns entry remove &lt;what&gt;
+</code></pre>
+<p>Stop answering a name, or every name of an address: <code>xema dns entry remove lb.site.local</code>, or <code>xema dns entry remove 10.0.0.5</code>. Only entries Xema wrote can be removed; the machine's own lines are kept.</p>
+<ul>
+<li><code>&lt;what&gt;</code>: An address, or a name.</li>
+</ul>
 <h3 id="dns-servers"><code>dns servers</code></h3>
 <pre><code>xema dns servers &lt;servers&gt;
 </code></pre>
@@ -746,6 +772,183 @@
 <pre><code>xema config check
 </code></pre>
 <p>Every stored setting that breaks a rule, as its table, its row id and the sentence its next save would be refused with: <code>xema config check</code>. Exits 1 when it finds any. Reads only.</p>
+<h3 id="network"><code>network</code></h3>
+<pre><code>xema network
+</code></pre>
+<p>The interfaces, what is staged, and whether an apply is waiting: <code>xema network</code>.</p>
+<h3 id="network-apply"><code>network apply</code></h3>
+<pre><code>xema network apply
+</code></pre>
+<p>Put the staged changes into effect: <code>xema network apply</code>. <strong>They revert by themselves</strong> unless <code>xema network confirm</code> reaches Manager before the time runs out, so a change that cuts the machine off undoes itself.</p>
+<ul>
+<li><code>--rollback-seconds &lt;rollback-seconds&gt;</code>: How long to wait for the confirmation, 30 to 900; Manager's own when not given.</li>
+<li><code>--yes</code>: Answer the confirmation up front.</li>
+</ul>
+<h3 id="network-confirm"><code>network confirm</code></h3>
+<pre><code>xema network confirm
+</code></pre>
+<p>Keep the applied changes: <code>xema network confirm</code>. Run it from a session that reached the machine over them.</p>
+<h3 id="network-discard"><code>network discard</code></h3>
+<pre><code>xema network discard
+</code></pre>
+<p>Throw away every staged change: <code>xema network discard</code>.</p>
+<ul>
+<li><code>--yes</code>: Answer the confirmation up front.</li>
+</ul>
+<h3 id="network-dismiss"><code>network dismiss</code></h3>
+<pre><code>xema network dismiss
+</code></pre>
+<p>Clear a finished apply's outcome from the page: <code>xema network dismiss</code>.</p>
+<h3 id="network-interface-export"><code>network interface export</code></h3>
+<pre><code>xema network interface export &lt;name&gt;
+</code></pre>
+<p>An interface's settings, as JSON, to edit and give back with <code>xema network interface set</code>: <code>xema network interface export eth0 &gt; eth0.json</code>.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: The interface.</li>
+</ul>
+<h3 id="network-interface-remove"><code>network interface remove</code></h3>
+<pre><code>xema network interface remove &lt;name&gt;
+</code></pre>
+<p>Stop managing an interface; its file goes at the next apply: <code>xema network interface remove eth2</code>.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: The interface.</li>
+</ul>
+<h3 id="network-interface-set"><code>network interface set</code></h3>
+<pre><code>xema network interface set &lt;name&gt; &lt;file&gt;
+</code></pre>
+<p>Stage an interface's settings from a file: <code>xema network interface set eth0 eth0.json</code>.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: The interface.</li>
+<li><code>&lt;file&gt;</code>: The settings, as <code>xema network interface export</code> writes them.</li>
+</ul>
+<h3 id="network-interface-show"><code>network interface show</code></h3>
+<pre><code>xema network interface show &lt;name&gt;
+</code></pre>
+<p>One interface: its live state and its settings: <code>xema network interface show eth0</code>.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: The interface.</li>
+</ul>
+<h3 id="network-label-assign"><code>network label assign</code></h3>
+<pre><code>xema network label assign &lt;label&gt; &lt;@interface&gt;
+</code></pre>
+<p>Move a network to another interface: <code>xema network label assign lan eth1</code>.</p>
+<ul>
+<li><code>&lt;label&gt;</code>: The network.</li>
+</ul>
+<h3 id="network-label-colour"><code>network label colour</code></h3>
+<pre><code>xema network label colour &lt;label&gt; [&lt;colour&gt;]
+</code></pre>
+<p>Colour a network on the console's pages, or take its colour away: <code>xema network label colour lan blue</code>.</p>
+<ul>
+<li><code>&lt;label&gt;</code>: The network.</li>
+<li><code>[&lt;colour&gt;]</code>: A colour from the console's palette; none takes it away.</li>
+</ul>
+<h3 id="network-label-rename"><code>network label rename</code></h3>
+<pre><code>xema network label rename &lt;label&gt; &lt;name&gt;
+</code></pre>
+<p>Rename a network: <code>xema network label rename lan office</code>. Everything that names it follows.</p>
+<ul>
+<li><code>&lt;label&gt;</code>: Its name now.</li>
+<li><code>&lt;name&gt;</code>: Its new name.</li>
+</ul>
+<h3 id="network-labels"><code>network labels</code></h3>
+<pre><code>xema network labels
+</code></pre>
+<p>The networks' names and the interface each is on now: <code>xema network labels</code>.</p>
+<h3 id="network-neighbours"><code>network neighbours</code></h3>
+<pre><code>xema network neighbours &lt;name&gt;
+</code></pre>
+<p>The devices seen on an interface's network: <code>xema network neighbours eth1</code>, <code>--scan</code> to look again first.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: The interface.</li>
+<li><code>--scan</code>: Probe the network before listing.</li>
+</ul>
+<h3 id="network-rollback"><code>network rollback</code></h3>
+<pre><code>xema network rollback
+</code></pre>
+<p>Put the settings from before the apply back now, without waiting for the time to run out: <code>xema network rollback</code>.</p>
+<h3 id="network-routing"><code>network routing</code></h3>
+<pre><code>xema network routing
+</code></pre>
+<p>The routes and routing tables the machine is using now: <code>xema network routing</code>.</p>
+<h3 id="network-status"><code>network status</code></h3>
+<pre><code>xema network status
+</code></pre>
+<p>Where an apply stands, how long is left to confirm it, and the addresses the machine answers on: <code>xema network status</code>.</p>
+<h3 id="network-validate"><code>network validate</code></h3>
+<pre><code>xema network validate
+</code></pre>
+<p>Check what is staged without applying it: <code>xema network validate</code>.</p>
+<h3 id="network-vlan-add"><code>network vlan add</code></h3>
+<pre><code>xema network vlan add &lt;link&gt; &lt;id&gt;
+</code></pre>
+<p>Stage a VLAN on an interface: <code>xema network vlan add eth0 100</code>, named <code>eth0.100</code> unless <code>--name</code> says otherwise.</p>
+<ul>
+<li><code>&lt;link&gt;</code>: The interface it rides on.</li>
+<li><code>&lt;id&gt;</code>: The VLAN's id.</li>
+<li><code>--name &lt;name&gt;</code>: Its name.</li>
+</ul>
+<h3 id="network-vlan-remove"><code>network vlan remove</code></h3>
+<pre><code>xema network vlan remove &lt;name&gt;
+</code></pre>
+<p>Stage a VLAN's removal: <code>xema network vlan remove eth0.100</code>.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: The VLAN.</li>
+</ul>
+<h3 id="network-yaml"><code>network yaml</code></h3>
+<pre><code>xema network yaml
+</code></pre>
+<p>The files Xema writes, one per interface, as applied and as staged: <code>xema network yaml</code>.</p>
+<h3 id="trace"><code>trace</code></h3>
+<pre><code>xema trace &lt;address&gt;
+</code></pre>
+<p>Trace the route from Manager's machine to an address: <code>xema trace 203.0.113.5</code>. A trunk's address is the one its page shows beside <strong>Trace route</strong>.</p>
+<ul>
+<li><code>&lt;address&gt;</code>: An IP address.</li>
+</ul>
+<h3 id="realm-add"><code>realm add</code></h3>
+<pre><code>xema realm add [&lt;words&gt;…]
+</code></pre>
+<p>Add a realm: <code>xema realm add jio parentInterface=eno2 vlanId=120 providerAddresses=10.10.0.2/24 providerGateway=10.10.0.1</code>. Saved only; <code>xema realm apply</code> builds it.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema realm fields</code> lists the fields.</li>
+</ul>
+<h3 id="realm-apply"><code>realm apply</code></h3>
+<pre><code>xema realm apply
+</code></pre>
+<p>Build the realms as saved and start their proxies: <code>xema realm apply</code>. Calls in progress through a changed carrier are dropped; other carriers and the rest of the server are not touched.</p>
+<ul>
+<li><code>--yes</code>: Answer the confirmation up front.</li>
+</ul>
+<h3 id="realm-fields"><code>realm fields</code></h3>
+<pre><code>xema realm fields
+</code></pre>
+<p>What can be set on a realm.</p>
+<h3 id="realm-list"><code>realm list</code></h3>
+<pre><code>xema realm list
+</code></pre>
+<p>The realms, what each is doing, and whether changes wait to be applied: <code>xema realm list</code>.</p>
+<h3 id="realm-remove"><code>realm remove</code></h3>
+<pre><code>xema realm remove [&lt;words&gt;…]
+</code></pre>
+<p>Remove a realm. Saved only: calls through it stop at <code>xema realm apply</code>. The port it used keeps its other settings.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The realm, by name; <code>--yes</code> answers the confirmation up front.</li>
+</ul>
+<h3 id="realm-set"><code>realm set</code></h3>
+<pre><code>xema realm set [&lt;words&gt;…]
+</code></pre>
+<p>Change a realm: <code>xema realm set jio signallingPort=5080</code>. What is not named is kept. Saved only; <code>xema realm apply</code> builds it.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The realm, by name, then field=value.</li>
+</ul>
+<h3 id="realm-show"><code>realm show</code></h3>
+<pre><code>xema realm show &lt;realm&gt;
+</code></pre>
+<p>One realm, every setting and what the server holds for it: <code>xema realm show jio</code>.</p>
+<ul>
+<li><code>&lt;realm&gt;</code>: The realm, by name.</li>
+</ul>
 <h2 id="switches">Switches</h2>
 <p>Cluster-wide behaviour that is off until turned on; docs/switches.html says what each does.</p>
 <p>What it is: <a href="topic-flags.html">flags</a></p>
@@ -845,6 +1048,48 @@
 <ul>
 <li><code>--node &lt;node&gt;</code>: The node, by name; the one Manager runs on when not given.</li>
 </ul>
+<p>What it is: <a href="topic-telemetry.html">telemetry</a></p>
+<h3 id="telemetry-install"><code>telemetry install</code></h3>
+<pre><code>xema telemetry install
+</code></pre>
+<p>Install, configure and start the telemetry stack on this node: OpenSearch, Jaeger, Prometheus and the OpenTelemetry Collector, at the versions Bricks pins. Reads its settings from /etc/xema/telemetry.yaml. Run it on one node per site.</p>
+<ul>
+<li><code>--dry-run</code>: Check the settings and say what would be done, and change nothing.</li>
+</ul>
+<p>What it is: <a href="topic-host-updates.html">host-updates</a></p>
+<h3 id="host-updates"><code>host-updates</code></h3>
+<pre><code>xema host-updates
+</code></pre>
+<p>What this server's updates wait on: <code>xema host-updates</code>.</p>
+<h3 id="host-updates-cancel"><code>host-updates cancel</code></h3>
+<pre><code>xema host-updates cancel
+</code></pre>
+<p>Clears the run <code>xema host-updates schedule</code> set.</p>
+<h3 id="host-updates-preview"><code>host-updates preview</code></h3>
+<pre><code>xema host-updates preview
+</code></pre>
+<p>What <code>xema host-updates run</code> would do now, changing nothing.</p>
+<h3 id="host-updates-run"><code>host-updates run</code></h3>
+<pre><code>xema host-updates run
+</code></pre>
+<p>Upgrades the held packages and restarts the services still using an old library, in order, Asterisk last. The window's and the one-off timers run it too. Refused while calls are live on this server.</p>
+<ul>
+<li><code>--drop-calls</code>: Go ahead while calls are live, and drop them. Only for a run someone starts.</li>
+</ul>
+<h3 id="host-updates-schedule"><code>host-updates schedule</code></h3>
+<pre><code>xema host-updates schedule &lt;when&gt;
+</code></pre>
+<p>Sets one run for a chosen time, replacing any already set: <code>xema host-updates schedule 2026-12-05T20:30Z</code>.</p>
+<ul>
+<li><code>&lt;when&gt;</code>: The time, with its offset: <code>2026-12-05T20:30Z</code> or <code>2026-12-06T02:00+05:30</code>.</li>
+</ul>
+<h3 id="host-updates-setup"><code>host-updates setup</code></h3>
+<pre><code>xema host-updates setup
+</code></pre>
+<p>Sets this server up for the site's window (<code>host-updates/window</code>). <code>--dry-run</code> lists what it would do.</p>
+<ul>
+<li><code>--dry-run</code>: List what it would place, install and check, and change nothing.</li>
+</ul>
 <h2 id="backups-and-data">Backups and data</h2>
 <p>Backups, the databases, call records, and what comes across from V1.</p>
 <p>What it is: <a href="topic-backup.html">backup</a></p>
@@ -865,6 +1110,17 @@
 <p><code>xema backup prune --keep N</code>: keeps the N newest complete runs and deletes every run older than them.</p>
 <ul>
 <li><code>--keep &lt;keep&gt;</code>: How many complete runs to keep. At least one.</li>
+</ul>
+<h3 id="backup-schedule"><code>backup schedule</code></h3>
+<pre><code>xema backup schedule
+</code></pre>
+<p>The daily backup schedule: when it runs, in which zone, and how many backups it keeps.</p>
+<h3 id="backup-schedule-set"><code>backup schedule set</code></h3>
+<pre><code>xema backup schedule set [&lt;words&gt;…]
+</code></pre>
+<p>Change the daily backup schedule: <code>xema backup schedule set time=02:30 keep=10</code>, <code>… enabled=no</code> to stop it, or <code>… enabled=yes</code> to start it again. What is not named stays as it is; the first schedule needs a time and a keep.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: <code>time=HH:mm</code> (24-hour), <code>keep=1..365</code>, <code>enabled=yes|no</code>.</li>
 </ul>
 <h3 id="files-backup"><code>files backup</code></h3>
 <pre><code>xema files backup
@@ -1100,6 +1356,13 @@
 <pre><code>xema agent show &lt;user-name&gt;
 </code></pre>
 <p>One agent: their name, team, phone, skills and roles: <code>xema agent show vasu</code>.</p>
+<ul>
+<li><code>&lt;user-name&gt;</code>: The agent, by username.</li>
+</ul>
+<h3 id="agent-sign-out"><code>agent sign-out</code></h3>
+<pre><code>xema agent sign-out &lt;user-name&gt;
+</code></pre>
+<p>End an agent's desk session, as Admin UI's <strong>Sign out</strong> does: <code>xema agent sign-out vasu</code>. The agent's app is told to sign out at once; an agent with no session is left as they are. Manager checks agents.edit at that agent.</p>
 <ul>
 <li><code>&lt;user-name&gt;</code>: The agent, by username.</li>
 </ul>
@@ -1514,6 +1777,13 @@
 <pre><code>xema trunk fields
 </code></pre>
 <p>What can be set on a trunk.</p>
+<h3 id="trunk-missed"><code>trunk missed</code></h3>
+<pre><code>xema trunk missed &lt;trunk&gt;
+</code></pre>
+<p>A trunk's newest missed calls, the calls that arrived on it and were not routed, as its page in the console lists them: <code>xema trunk missed 9001</code>. Manager reads the newest two hundred.</p>
+<ul>
+<li><code>&lt;trunk&gt;</code>: The trunk, by name or id.</li>
+</ul>
 <h3 id="trunk-password"><code>trunk password</code></h3>
 <pre><code>xema trunk password &lt;trunk&gt;
 </code></pre>
@@ -1733,6 +2003,10 @@
 <ul>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
+<h3 id="dialers-status"><code>dialers status</code></h3>
+<pre><code>xema dialers status
+</code></pre>
+<p>What each dialer is doing now, as the Dialer service says: <code>xema dialers status</code>. Dialling, waiting and why, outside its hours, or stopped. Where the Dialer service does not answer, Manager says so and nothing is shown.</p>
 <h3 id="dialer-add"><code>dialer add</code></h3>
 <pre><code>xema dialer add [&lt;words&gt;…]
 </code></pre>
@@ -1802,6 +2076,22 @@
 <li><code>&lt;dialer&gt;</code>: The dialer, by name.</li>
 <li><code>&lt;number&gt;</code>: The number to call.</li>
 </ul>
+<p>What it is: <a href="topic-scheduler.html">scheduler</a></p>
+<h3 id="scheduler"><code>scheduler</code></h3>
+<pre><code>xema scheduler
+</code></pre>
+<p>Whether scheduled calls are placed, who takes them and which dialer places them: <code>xema scheduler</code>.</p>
+<h3 id="scheduler-fields"><code>scheduler fields</code></h3>
+<pre><code>xema scheduler fields
+</code></pre>
+<p>What can be set.</p>
+<h3 id="scheduler-set"><code>scheduler set</code></h3>
+<pre><code>xema scheduler set [&lt;words&gt;…]
+</code></pre>
+<p>Change the scheduled calls: <code>xema scheduler set enabled=on agent=AnyAgent dialer=Callbacks</code>.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: field=value; <code>xema scheduler fields</code> lists them.</li>
+</ul>
 <p>What it is: <a href="topic-flow.html">flow</a></p>
 <h3 id="flows"><code>flows</code></h3>
 <pre><code>xema flows
@@ -1810,10 +2100,68 @@
 <ul>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
+<h3 id="flow-add"><code>flow add</code></h3>
+<pre><code>xema flow add &lt;name&gt;
+</code></pre>
+<p>Make an empty flow, unpublished: <code>xema flow add Welcome</code>. Its blocks come from <code>xema flow draft</code>.</p>
+<ul>
+<li><code>&lt;name&gt;</code>: Its name.</li>
+<li><code>--description &lt;description&gt;</code>: What it is for.</li>
+</ul>
+<h3 id="flow-diff"><code>flow diff</code></h3>
+<pre><code>xema flow diff &lt;flow&gt;
+</code></pre>
+<p>What publishing a flow's draft would change, line by line, and any loop it cannot leave: <code>xema flow diff Welcome</code>.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+</ul>
+<h3 id="flow-draft"><code>flow draft</code></h3>
+<pre><code>xema flow draft &lt;flow&gt; &lt;file&gt;
+</code></pre>
+<p>Keep a file's blocks as a flow's draft, as the page's <strong>Save</strong> does: <code>xema flow draft Welcome welcome.json</code>. Nothing goes live; <code>xema flow diff</code> shows the change, and <code>xema flow publish</code> makes it live.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+<li><code>&lt;file&gt;</code>: The blocks, as <code>xema flow export</code> writes them.</li>
+<li><code>--description &lt;description&gt;</code>: A new description; the flow keeps its own when not given.</li>
+</ul>
+<h3 id="flow-export"><code>flow export</code></h3>
+<pre><code>xema flow export &lt;flow&gt;
+</code></pre>
+<p>A flow's blocks, as JSON, to edit and give back with <code>xema flow draft</code>: <code>xema flow export Welcome &gt; welcome.json</code>. The version calls run on, unless another is named or the draft is asked for.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+<li><code>--version &lt;version&gt;</code>: A published version, by number.</li>
+<li><code>--draft</code>: The draft instead.</li>
+</ul>
 <h3 id="flow-fields"><code>flow fields</code></h3>
 <pre><code>xema flow fields
 </code></pre>
 <p>What can be set on a flow.</p>
+<h3 id="flow-publish"><code>flow publish</code></h3>
+<pre><code>xema flow publish &lt;flow&gt;
+</code></pre>
+<p>Make a flow's draft the version calls run on, as the page's <strong>Publish</strong> does: <code>xema flow publish Welcome --comment "Holiday hours"</code>. Manager refuses a draft with a loop it cannot leave.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+<li><code>--comment &lt;comment&gt;</code>: Said with the version, as its history shows.</li>
+<li><code>--yes</code>: Answer the confirmation up front.</li>
+</ul>
+<h3 id="flow-remove"><code>flow remove</code></h3>
+<pre><code>xema flow remove &lt;flows&gt;
+</code></pre>
+<p>Remove a flow and its versions: <code>xema flow remove Welcome</code>. Refused while anything hands calls to it.</p>
+<ul>
+<li><code>&lt;flows&gt;</code>: The flow, by name, or several.</li>
+<li><code>--yes</code>: Answer the confirmation up front.</li>
+</ul>
+<h3 id="flow-restore"><code>flow restore</code></h3>
+<pre><code>xema flow restore &lt;flow&gt; &lt;version&gt;
+</code></pre>
+<p>Put an earlier version back into a flow's draft, as the history page's <strong>Restore</strong> does: <code>xema flow restore Welcome 3</code>. It does not go live until <code>xema flow publish</code>.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+<li><code>&lt;version&gt;</code>: The published version, by number.</li>
+</ul>
 <h3 id="flow-set"><code>flow set</code></h3>
 <pre><code>xema flow set [&lt;words&gt;…]
 </code></pre>
@@ -1827,6 +2175,29 @@
 <p>One flow, every field: <code>xema flow show Welcome</code>.</p>
 <ul>
 <li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+</ul>
+<h3 id="flow-versions"><code>flow versions</code></h3>
+<pre><code>xema flow versions &lt;flow&gt;
+</code></pre>
+<p>Every version a flow was published as, newest first, and which one calls run on: <code>xema flow versions Welcome</code>.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+</ul>
+<p>What it is: <a href="topic-alert-sound.html">alert-sound</a></p>
+<h3 id="alert-sound"><code>alert-sound</code></h3>
+<pre><code>xema alert-sound
+</code></pre>
+<p>The prompt agents hear as a call reaches them, where no queue or process names one: <code>xema alert-sound</code>.</p>
+<h3 id="alert-sound-clear"><code>alert-sound clear</code></h3>
+<pre><code>xema alert-sound clear
+</code></pre>
+<p>Set no prompt, so agents hear a beep where no queue or process names one: <code>xema alert-sound clear</code>.</p>
+<h3 id="alert-sound-set"><code>alert-sound set</code></h3>
+<pre><code>xema alert-sound set &lt;audio&gt;
+</code></pre>
+<p>Set the prompt agents hear as a call reaches them: <code>xema alert-sound set Ding</code>.</p>
+<ul>
+<li><code>&lt;audio&gt;</code>: The prompt, by name; <code>xema audios</code> lists them.</li>
 </ul>
 <p>What it is: <a href="topic-dataset.html">dataset</a></p>
 <h3 id="datasets"><code>datasets</code></h3>
@@ -2063,6 +2434,17 @@
 <ul>
 <li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema audio fields</code> lists the fields.</li>
 </ul>
+<h3 id="audio-download"><code>audio download</code></h3>
+<pre><code>xema audio download &lt;audio&gt; &lt;language&gt; [&lt;file&gt;]
+</code></pre>
+<p>Download one language's recording of a prompt: <code>xema audio download Welcome hi</code>, saved as <code>Welcome-hi.gsm</code> here, or <code>xema audio download Welcome hi welcome.gsm</code>. The file is the one calls play; <code>--playback</code> gives it as a WAV to listen to.</p>
+<ul>
+<li><code>&lt;audio&gt;</code>: The prompt, by name.</li>
+<li><code>&lt;language&gt;</code>: The language, by its code, as <code>xema audio show</code> lists the prompt's recordings.</li>
+<li><code>[&lt;file&gt;]</code>: Where to save it. Without it, the prompt's name and the language's code, in this folder.</li>
+<li><code>--playback</code>: The recording as a WAV to listen to, rather than the file calls play.</li>
+<li><code>--force</code>: Replace the file if it is already there.</li>
+</ul>
 <h3 id="audio-fields"><code>audio fields</code></h3>
 <pre><code>xema audio fields
 </code></pre>
@@ -2082,6 +2464,15 @@
 <p>Remove a prompt. Several can be named, and each is removed in turn.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The prompt, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
+</ul>
+<h3 id="audio-remove-language"><code>audio remove-language</code></h3>
+<pre><code>xema audio remove-language &lt;audio&gt; &lt;language&gt;
+</code></pre>
+<p>Remove one language's recording of a prompt: <code>xema audio remove-language Welcome hi</code>. The prompt and its other languages stay; callers in that language hear nothing for it until <code>xema audio record</code> records it again.</p>
+<ul>
+<li><code>&lt;audio&gt;</code>: The prompt, by name.</li>
+<li><code>&lt;language&gt;</code>: The language, by its code, as <code>xema audio show</code> lists the prompt's recordings.</li>
+<li><code>--yes</code>: Answer yes to the confirmation up front.</li>
 </ul>
 <h3 id="audio-set"><code>audio set</code></h3>
 <pre><code>xema audio set [&lt;words&gt;…]
@@ -2498,6 +2889,13 @@
 <ul>
 <li><code>&lt;kind&gt;</code>: The AI provider, by name.</li>
 </ul>
+<h3 id="aiprovider-test"><code>aiprovider test</code></h3>
+<pre><code>xema aiprovider test &lt;kind&gt;
+</code></pre>
+<p>Test an AI provider as Setup ▸ AI providers' Test does: Manager opens a session with the saved key and model and closes it. <code>xema aiprovider test OpenAI</code> says "Works" with how long it took, or the provider's own reason.</p>
+<ul>
+<li><code>&lt;kind&gt;</code>: The provider, by kind.</li>
+</ul>
 <p>What it is: <a href="topic-aiinput.html">aiinput</a></p>
 <h3 id="aiinputs"><code>aiinputs</code></h3>
 <pre><code>xema aiinputs
@@ -2595,6 +2993,13 @@
 <ul>
 <li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema report fields</code> lists them.</li>
 </ul>
+<h3 id="report-build"><code>report build</code></h3>
+<pre><code>xema report build &lt;file&gt;
+</code></pre>
+<p>Save a built report, as the report builder saves it: <code>xema report build built.json</code>. The file is what the builder sends: <code>{ "name": ..., "definition": { "source": ..., "groupBy": [...], "filters": [...] } }</code>, with an <code>id</code> to save over a built report you own. Without one, a new report is made, owned by you.</p>
+<ul>
+<li><code>&lt;file&gt;</code>: The JSON file: the built report.</li>
+</ul>
 <h3 id="report-fields"><code>report fields</code></h3>
 <pre><code>xema report fields
 </code></pre>
@@ -2651,6 +3056,14 @@
 <p>One report's definition, its query among it: <code>xema report show "Agent summary"</code>.</p>
 <ul>
 <li><code>&lt;report&gt;</code>: The report, by name.</li>
+</ul>
+<h3 id="report-try"><code>report try</code></h3>
+<pre><code>xema report try &lt;file&gt;
+</code></pre>
+<p>Try an SQL report before it is saved, as Setup ▸ Reports tests it: <code>xema report try report.json</code> shows the query as it would run and the first rows; <code>--query-only</code> shows the query alone. The file is what the editor sends: <code>{ "report": { ... the report, with its queryText ... }, "filters": { "fromDate": ..., ... } }</code>.</p>
+<ul>
+<li><code>&lt;file&gt;</code>: The JSON file: the report and the filter values to try it with.</li>
+<li><code>--query-only</code>: Show the query with its filters filled in, and run nothing.</li>
 </ul>
 <h3 id="presets"><code>presets</code></h3>
 <pre><code>xema presets

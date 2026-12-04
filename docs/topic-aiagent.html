@@ -66,8 +66,8 @@ questions. The conversation ends when the caller hangs up, or, if exit keys are 
 one. The call then continues in your flow.</p>
 <h2 id="tools">Tools</h2>
 <ul>
-<li>JSON API tools use your Json Api XApps. Each <code>{placeholder}</code> in the URL, headers or body becomes a tool
-  parameter that the model fills in. <code>{CLI}</code>, <code>{ANI}</code> and <code>{CALL_UUID}</code> are filled in from the call
+<li>JSON API tools use your Json Api XApps. Each <code>{{ placeholder }}</code> in the URL, headers or body becomes a tool
+  parameter that the model fills in. <code>{{ CLI }}</code>, <code>{{ ANI }}</code> and <code>{{ CALL_UUID }}</code> are filled in from the call
   automatically.</li>
 <li>The Json Api XApp's description tells the model when to use the tool. Write it as an instruction, for
   example "Gets the prepaid balance for a phone number".</li>

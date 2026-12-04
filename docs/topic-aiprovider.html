@@ -65,8 +65,15 @@
 credentials. Each AI agent XApp uses the provider selected in its settings.</p>
 <h2 id="settings">Settings</h2>
 <ul>
+<li><strong>Provider</strong> is OpenAI, Azure OpenAI, or Basha, the speech service run on your own network.</li>
+<li><strong>URL</strong>, for Basha only, is where Basha listens, for example ws://100.66.128.40:18081.</li>
 <li><strong>Model</strong> is the model the provider is configured to use. Changing the model changes it for every agent that
   uses this provider.</li>
+<li><strong>Test</strong> opens a session with the saved key and model, as a call does, then closes it. It shows "Works" or the
+  provider's own reason for refusing, such as a key it does not accept or a model it does not offer. It tests what is
+  saved, so save a change first. The test runs from the Manager server; AI agents may run on another server with
+  different internet access, so a test that works there does not prove every server can reach the provider.</li>
+<li><code>xema aiprovider test &lt;kind&gt;</code> runs the same test from the command line, and exits non-zero when it does not work.</li>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>
@@ -76,6 +83,7 @@ credentials. Each AI agent XApp uses the provider selected in its settings.</p>
 <li><a href="commands.html#aiprovider-remove"><code>xema aiprovider remove</code></a></li>
 <li><a href="commands.html#aiprovider-set"><code>xema aiprovider set</code></a></li>
 <li><a href="commands.html#aiprovider-show"><code>xema aiprovider show</code></a></li>
+<li><a href="commands.html#aiprovider-test"><code>xema aiprovider test</code></a></li>
 <li><a href="commands.html#aiproviders"><code>xema aiproviders</code></a></li>
 </ul>
   </article>
