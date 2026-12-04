@@ -77,16 +77,21 @@ Every phone belongs to a phone group, which sets what the phone can do.</p>
 <li>The dot shows the phone's state: green when idle, amber while ringing, violet on a call, red when offline.</li>
 <li>The phone's details show the device (SIP client and address) registered on the number and the agent
   currently signed in on it.</li>
+<li><strong>Registrations</strong> lists each server the phone is registered on: the contact address and port, the address
+  the server saw it from, the phone app, and whether that server's Asterisk can reach the phone, with the round
+  trip in milliseconds when it can. <strong>Not checked</strong> means Asterisk does not check that phone. A phone can register
+  on any server.</li>
+<li>When no server can reach the phone, the page says so. No agent can sign in on a phone Asterisk cannot reach.</li>
+<li>A phone registered on more than one server is shown with a warning. No agent can use it until one registration
+  is removed.</li>
 <li>The status refreshes every 15 seconds. The ring shows when the next refresh is due.</li>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#phone-add"><code>xema phone add</code></a></li>
-<li><a href="commands.html#phone-assign"><code>xema phone assign</code></a></li>
 <li><a href="commands.html#phone-password"><code>xema phone password</code></a></li>
 <li><a href="commands.html#phone-remove"><code>xema phone remove</code></a></li>
 <li><a href="commands.html#phone-show"><code>xema phone show</code></a></li>
-<li><a href="commands.html#phone-unassign"><code>xema phone unassign</code></a></li>
 <li><a href="commands.html#phones"><code>xema phones</code></a></li>
 </ul>
   </article>

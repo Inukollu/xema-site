@@ -105,8 +105,8 @@ it does not switch anything on — those are yours, and they are the next two co
 </code></pre>
 <p>One command, for a server with nothing set up on it. It:</p>
 <ul>
-<li>sets up the database and a login for Xema, with a password nobody has to choose — recorded in
-  <code>/etc/xema</code>, readable only by root;</li>
+<li>installs MariaDB on this machine when it has none, then sets up the database and a login for Xema,
+  with a password nobody has to choose — recorded in <code>/etc/xema</code>, readable only by root;</li>
 <li>fetches every part of Xema this server will run;</li>
 <li>makes the server a <strong>cluster of one</strong>, named after the machine (<code>--cluster &lt;name&gt;</code> names it
   yourself), holding every role;</li>
@@ -117,6 +117,10 @@ it does not switch anything on — those are yours, and they are the next two co
 leaving out VPN tunnels and Docker's bridges, and says which it took. A server on more than one
 network is asked which; <code>--address &lt;IP&gt;</code> answers in advance, and <code>xema node address</code> changes it
 later. <code>--dry-run</code> shows the whole plan and changes nothing.</p>
+<p>Then say which country the site dials from. Dialers do not dial until it is set, and <code>init</code> reminds you when
+it is not:</p>
+<pre><code class="language-bash">sudo xema setting set locale/country IN
+</code></pre>
 <p>If it stops partway, <code>sudo xema node reset</code> removes what it set up — keeping the databases, the
 credentials and the key ring — and <code>sudo xema init</code> can be run again.</p>
 <figure class="figure">

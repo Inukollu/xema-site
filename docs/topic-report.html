@@ -93,12 +93,15 @@ answers without opening it.</p>
 <h2 id="query">Query</h2>
 <ul>
 <li>Write standard SQL. Use a filter's placeholder where its value belongs: <code>{FromDate}</code>, <code>{ToDate}</code>,
-  <code>{FromEpoch}</code>, <code>{ToEpoch}</code>, <code>{AgentUserName}</code>, <code>{PhoneId}</code>, <code>{ANI}</code>, <code>{DNI}</code>.</li>
-<li><code>{FromEpoch}</code> and <code>{ToEpoch}</code> are the same dates in call ID form, which allows fast searches of the call
-  tables.</li>
-<li><code>{FromDate}</code> and <code>{ToDate}</code> are both included in the report, so compare a date column with <code>&gt;= {FromDate}</code>
-  and <code>&lt;= {ToDate}</code>. The epoch values mark the start and end of those days, so compare a call ID with
-  <code>&gt;= {FromEpoch}</code> and <code>&lt; {ToEpoch}</code>.</li>
+  <code>{FromCallId}</code>, <code>{ToCallId}</code>, <code>{AgentUserName}</code>, <code>{PhoneId}</code>, <code>{ANI}</code>, <code>{DNI}</code>.</li>
+<li>The dates and call IDs are filled in as they are, without quotes, so put them in quotes:
+  <code>&gt;= '{FromDate}'</code>.</li>
+<li><code>{FromDate}</code> and <code>{ToDate}</code> are both included in the report, so compare a date column with <code>&gt;= '{FromDate}'</code>
+  and <code>&lt;= '{ToDate}'</code>.</li>
+<li><code>{FromCallId}</code> and <code>{ToCallId}</code> mark the start and end of those days as call IDs, which allows fast searches
+  of the call tables. Compare a call ID with <code>&gt;= '{FromCallId}'</code> and <code>&lt; '{ToCallId}'</code>.</li>
+<li><code>{FromEpoch}</code> and <code>{ToEpoch}</code> are the same days in seconds. They remain for older reports, but a call ID is no
+  longer a number, so do not compare a call ID with them.</li>
 <li><strong>Optional conditions</strong> are for filters that may be left blank. A condition is used only when its filter has
   a value. The conditions used are joined with AND and inserted where you write <code>{WHERE}</code>. If the query
   already has a WHERE clause, write <code>{AND}</code> before it; it becomes AND when there are conditions and is removed
@@ -126,11 +129,15 @@ selected, the report lists every row with every column.</p>
 <p>A filter keeps only the rows where the column has the given value, as shown in the report.</p>
 <p>You own a built report, and only you can edit it. It counts calls in the processes you own, or all calls if
 your role covers every process. Share it from the reports list, and view it in Data Portal.</p>
-<p>From the command line, <code>xema report build &lt;file&gt;</code> saves a built report written to a JSON file.</p>
+<p>From the command line, <code>xema report build &lt;file&gt;</code> saves a built report written to a JSON file. In the file,
+<code>source</code> is a number: 1 for interactions, 2 for calls, 3 for agent calls. <code>xema report columns calls</code> lists the columns a
+source can group by and filter on. <code>xema report run</code> runs a built report
+for the days given, in this server's time zone unless <code>--zone</code> names another.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#report-add"><code>xema report add</code></a></li>
 <li><a href="commands.html#report-build"><code>xema report build</code></a></li>
+<li><a href="commands.html#report-columns"><code>xema report columns</code></a></li>
 <li><a href="commands.html#report-fields"><code>xema report fields</code></a></li>
 <li><a href="commands.html#report-grant"><code>xema report grant</code></a></li>
 <li><a href="commands.html#report-remove"><code>xema report remove</code></a></li>

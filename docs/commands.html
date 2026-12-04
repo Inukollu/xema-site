@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 435 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 434 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 435 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 434 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1707,18 +1707,10 @@
 <h3 id="phone-add"><code>phone add</code></h3>
 <pre><code>xema phone add &lt;phone&gt;
 </code></pre>
-<p>Add a desk phone, which a handset registers as with this number and a password: <code>xema phone add 1999 --node mini1</code>. The password is typed twice, or read from standard input with <code>--password-stdin</code>, and never made up here: somebody has to type it into the handset, so it is theirs to choose.</p>
+<p>Add a desk phone, which a handset registers as with this number and a password, on any node: <code>xema phone add 1999</code>. The password is typed twice, or read from standard input with <code>--password-stdin</code>, and never made up here: somebody has to type it into the handset, so it is theirs to choose.</p>
 <ul>
 <li><code>&lt;phone&gt;</code>: Its number, which is also what the handset registers as.</li>
-<li><code>--node &lt;node&gt;</code>: The node it registers to; every node when not given.</li>
 <li><code>--password-stdin</code>: Read the password from the first line of standard input rather than asking for it.</li>
-</ul>
-<h3 id="phone-assign"><code>phone assign</code></h3>
-<pre><code>xema phone assign [&lt;words&gt;…]
-</code></pre>
-<p>Assign phones to the node they register to: <code>xema phone assign 1006 1007 --node mini4</code>.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The phones, by number, and <code>--node</code> with the node's name.</li>
 </ul>
 <h3 id="phone-password"><code>phone password</code></h3>
 <pre><code>xema phone password &lt;phone&gt;
@@ -1743,13 +1735,6 @@
 <ul>
 <li><code>&lt;phone&gt;</code>: The phone, by number.</li>
 <li><code>--password</code>: Show its password too.</li>
-</ul>
-<h3 id="phone-unassign"><code>phone unassign</code></h3>
-<pre><code>xema phone unassign [&lt;phone&gt;…]
-</code></pre>
-<p>Unassign phones, so every node renders them: <code>xema phone unassign 1006</code>.</p>
-<ul>
-<li><code>[&lt;phone&gt;…]</code>: The phones, by number.</li>
 </ul>
 <h3 id="plans"><code>plans</code></h3>
 <pre><code>xema plans
@@ -3005,9 +2990,16 @@
 <h3 id="report-build"><code>report build</code></h3>
 <pre><code>xema report build &lt;file&gt;
 </code></pre>
-<p>Save a built report, as the report builder saves it: <code>xema report build built.json</code>. The file is what the builder sends: <code>{ "name": ..., "definition": { "source": ..., "groupBy": [...], "filters": [...] } }</code>, with an <code>id</code> to save over a built report you own. Without one, a new report is made, owned by you.</p>
+<p>Save a built report, as the report builder saves it: <code>xema report build built.json</code>. The file is what the builder sends: <code>{ "name": ..., "definition": { "source": 2, "groupBy": [...], "filters": [...] } }</code>, the source a number (1 interactions, 2 calls, 3 agent calls), with an <code>id</code> to save over a built report you own. Without one, a new report is made, owned by you.</p>
 <ul>
 <li><code>&lt;file&gt;</code>: The JSON file: the built report.</li>
+</ul>
+<h3 id="report-columns"><code>report columns</code></h3>
+<pre><code>xema report columns &lt;source&gt;
+</code></pre>
+<p>The columns a built report from one source can group by and filter on, as the report builder offers them: <code>xema report columns calls</code>. The key is what a definition's <code>groupBy</code> and <code>filters</code> name.</p>
+<ul>
+<li><code>&lt;source&gt;</code>: <code>interactions</code>, <code>calls</code> or <code>agent-calls</code>.</li>
 </ul>
 <h3 id="report-fields"><code>report fields</code></h3>
 <pre><code>xema report fields
@@ -3051,6 +3043,7 @@
 <li><code>--ani &lt;ani&gt;</code>: Only calls from this number.</li>
 <li><code>--dni &lt;dni&gt;</code>: Only calls to this number.</li>
 <li><code>--csv &lt;csv&gt;</code>: Write the rows to this file as CSV rather than show them.</li>
+<li><code>--zone &lt;zone&gt;</code>: A built report's time zone, such as Asia/Kolkata; this server's own where not given.</li>
 </ul>
 <h3 id="report-set"><code>report set</code></h3>
 <pre><code>xema report set [&lt;words&gt;…]
