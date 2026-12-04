@@ -108,6 +108,9 @@ answered calls to a queue's agents.</p>
 <li>The hours are read in the dialer's time zone. Leave the zone blank to use the process's time zone, or else
   the cluster's.</li>
 <li>A dialer whose hours were never set does not dial. Press Set hours to give it its own.</li>
+<li>From the command line, <code>xema dialer set &lt;name&gt; dialingHours=…</code> takes the week as JSON. It lists all seven days,
+  0 for Sunday to 6 for Saturday, and a closed day has no windows:
+  <code>{"zone":"Asia/Kolkata","days":[{"weekday":0,"windows":[]},{"weekday":1,"windows":[{"open":"09:00","close":"18:00"}]},…]}</code>.</li>
 <li><strong>Copy hours from</strong> puts another dialer's week and time zone in place of these, so dialers that keep the same
   hours are set alike. It offers only dialers you can see that have hours of their own. Nothing is saved until you
   press Save.</li>
