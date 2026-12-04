@@ -71,6 +71,7 @@ to happens.</p>
 <li>The URL, header values and body are templates. They can use placeholders such as <code>{{ agent.username }}</code>,
   which are filled in from the event each time the webhook is called. A name the event does not have is left
   empty.</li>
+<li>A single-brace placeholder such as <code>{CLI}</code> is refused when you save, and the message shows the <code>{{ }}</code> form to use.</li>
 </ul>
 <h2 id="locked-webhooks">Locked webhooks</h2>
 <p>Some webhooks cannot be edited. The <strong>Locked</strong> count shows how many there are. A locked webhook's page shows its

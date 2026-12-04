@@ -90,7 +90,8 @@ agent. A percent-encoded placeholder such as <code>%7B%7B%20CLI%20%7D%7D</code> 
 <ul>
 <li>Names are not case-sensitive: <code>{{ cli }}</code> and <code>{{ CLI }}</code> are the same.</li>
 <li>A name with no value on the call is replaced with nothing.</li>
-<li>Single braces are plain text. Links saved in the old <code>{CLI}</code> form are converted during the upgrade.</li>
+<li>A single-brace placeholder such as <code>{CLI}</code> is refused when you save, and the message shows the <code>{{ }}</code> form to use.
+  Links already saved that way are converted during the upgrade.</li>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>

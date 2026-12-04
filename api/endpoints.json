@@ -74,8 +74,8 @@
         },
         {
           "method": "GET",
-          "path": "/agents/{agentId}/day",
-          "summary": "One agent's day \u2014 handled, talk time, wrap, breaks.",
+          "path": "/agents/{agentId}/day?zone={zone}",
+          "summary": "One agent's day \u2014 handled, talk time, wrap, breaks, from midnight to midnight in the IANA zone named (required).",
           "detail": "Called by the cluster's own services, not by a person.",
           "auth": "node-api"
         }

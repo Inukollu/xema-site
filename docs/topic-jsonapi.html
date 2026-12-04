@@ -80,7 +80,8 @@ For example: <code>https://crm.example.com/customer?phone={{ CLI }}&amp;ref={{ A
 <li>Each value is escaped for where it goes: URL-encoded in the URL, JSON-escaped in the body, and kept on one line in
   a header. A value is always sent as text, never read as a template.</li>
 <li>A name with no value on the call is replaced with nothing.</li>
-<li>Single braces are plain text. XApps saved in the old <code>{CLI}</code> form are converted during the upgrade.</li>
+<li>A single-brace placeholder such as <code>{CLI}</code> is refused when you save the URL, headers or body, and the message shows
+  the <code>{{ }}</code> form to use. XApps already saved that way are converted during the upgrade.</li>
 </ul>
 <h2 id="response">Response</h2>
 <p>Each of the five rows sets one variable: its name and a <strong>JSON query</strong> that selects its value in the response,
