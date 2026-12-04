@@ -66,22 +66,22 @@ recorded. A server that runs Queue needs Bridge beside it, or nothing puts a cal
 <p><strong>Given automatically to a server that carries a trunk.</strong> When a trunk is assigned to a server
 (<code>sudo xema trunk assign &lt;trunk&gt; --node &lt;server&gt;</code>), that server is given every service a phone system's
 server runs, this one among them. It is given once and kept: unassigning the server's last trunk does not take
-it away again. <code>xema node role remove</code> does.</p>
+it away again. <code>xema node service remove</code> does.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
-<pre><code class="language-bash">sudo xema node role add bridge
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service add bridge
+sudo xema node sync-services
 </code></pre>
-<p><code>node role add</code> records that this server should run it, and <code>node apply</code> starts it. If <code>xema component list</code>
+<p><code>node service add</code> records that this server should run it, and <code>node sync-services</code> starts it. If <code>xema component list</code>
 shows it is not installed here, install it between the two:</p>
 <pre><code class="language-bash">sudo xema component install bridge
 </code></pre>
 <p>A server can also be given it as it joins: <code>sudo xema join ... --roles bridge,...</code>.</p>
 <h2 id="taking-it-off">Taking it off</h2>
-<pre><code class="language-bash">sudo xema node role remove bridge
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service remove bridge
+sudo xema node sync-services
 </code></pre>
 <h2 id="checking-it">Checking it</h2>
-<pre><code class="language-bash">xema node roles          # what this server should run, beside what it runs
+<pre><code class="language-bash">xema node services          # what this server should run, beside what it runs
 xema status              # every service on this server, running or not
 xema logs bridge
 </code></pre>

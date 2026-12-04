@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 433 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 435 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 433 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 435 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -83,7 +83,7 @@
 </code></pre>
 <p>Join this server to an existing cluster and set it up there.</p>
 <ul>
-<li><code>--token &lt;token&gt;</code>: The token <code>xema cluster token</code> printed on a node already in the cluster.</li>
+<li><code>--token &lt;token&gt;</code>: The token <code>xema cluster invite</code> printed on a node already in the cluster.</li>
 <li><code>--address &lt;address&gt;</code>: This machine's IP address as the other nodes reach it. Left out, it is the one on the cluster's subnet.</li>
 <li><code>--name &lt;name&gt;</code>: This node's name in the roster. Defaults to this machine's name.</li>
 <li><code>--roles &lt;roles&gt;</code>: Roles to give this node, comma separated. A joined node holds none until it is given some.</li>
@@ -95,7 +95,7 @@
 <p>Bring this node up on this build: another version of Xema converted to it, or a new node joined. Within the installed version, the xema command itself is <code>xema update</code> and its components <code>xema upgrade</code>.</p>
 <ul>
 <li><code>--address &lt;address&gt;</code>: This machine's IP address as the other nodes reach it. Found when the first node has one LAN address, asked for when it has several; required on a node that joins.</li>
-<li><code>--join &lt;join&gt;</code>: A pass from <code>xema cluster token</code>, to join an existing cluster instead of creating one.</li>
+<li><code>--join &lt;join&gt;</code>: A pass from <code>xema cluster invite</code>, to join an existing cluster instead of creating one.</li>
 <li><code>--cluster &lt;cluster&gt;</code>: The cluster's name. Defaults to this machine's name; ignored with --join.</li>
 <li><code>--name &lt;name&gt;</code>: This node's name in the roster. Defaults to this machine's name.</li>
 <li><code>--roles &lt;roles&gt;</code>: Roles to give this node, comma separated. A cluster of one already holds every role.</li>
@@ -154,38 +154,38 @@
 <li><code>&lt;name&gt;</code>: Which component.</li>
 <li><code>--yes</code>: Don't ask. Required when there is nobody to answer.</li>
 </ul>
-<h3 id="tokens"><code>tokens</code></h3>
-<pre><code>xema tokens
+<h3 id="signin-certs"><code>signin-certs</code></h3>
+<pre><code>xema signin-certs
 </code></pre>
 <p>Show this node's token certificates and client secrets, and say plainly what is missing.</p>
-<h3 id="tokens-create"><code>tokens create</code></h3>
-<pre><code>xema tokens create
+<h3 id="signin-certs-create"><code>signin-certs create</code></h3>
+<pre><code>xema signin-certs create
 </code></pre>
 <p>Make the certificates tokens are signed and encrypted with.</p>
 <ul>
 <li><code>--years &lt;years&gt;</code>: How long they last.</li>
 <li><code>--force</code>: Replace certificates already there. Every sign-in on the cluster ends.</li>
 </ul>
-<h3 id="tokens-secrets"><code>tokens secrets</code></h3>
-<pre><code>xema tokens secrets
+<h3 id="encryption-cert"><code>encryption-cert</code></h3>
+<pre><code>xema encryption-cert
+</code></pre>
+<p>Show this node's key ring certificate, and say plainly when there is none.</p>
+<h3 id="encryption-cert-create"><code>encryption-cert create</code></h3>
+<pre><code>xema encryption-cert create
+</code></pre>
+<p>Make the certificate this cluster's key ring is encrypted with.</p>
+<ul>
+<li><code>--years &lt;years&gt;</code>: How long it lasts. Replacing it later means copying the new file to every node.</li>
+<li><code>--force</code>: Replace a certificate that is already there. Read what this costs first.</li>
+</ul>
+<h3 id="app-secrets"><code>app-secrets</code></h3>
+<pre><code>xema app-secrets
 </code></pre>
 <p>Make the browser apps' client secrets, or replace them without a pause.</p>
 <ul>
 <li><code>--rotate</code>: Put a new secret first for every app, keeping the old ones, which Manager still accepts.</li>
 <li><code>--retire</code>: Keep only each app's first secret, once every node sends it.</li>
 <li><code>--add &lt;add&gt;</code>: Make a secret for this one client, such as tone, in the file this node has, and leave the rest.</li>
-</ul>
-<h3 id="keyring"><code>keyring</code></h3>
-<pre><code>xema keyring
-</code></pre>
-<p>Show this node's key ring certificate, and say plainly when there is none.</p>
-<h3 id="keyring-create"><code>keyring create</code></h3>
-<pre><code>xema keyring create
-</code></pre>
-<p>Make the certificate this cluster's key ring is encrypted with.</p>
-<ul>
-<li><code>--years &lt;years&gt;</code>: How long it lasts. Replacing it later means copying the new file to every node.</li>
-<li><code>--force</code>: Replace a certificate that is already there. Read what this costs first.</li>
 </ul>
 <h3 id="completion"><code>completion</code></h3>
 <pre><code>xema completion [&lt;shell&gt;]
@@ -251,14 +251,6 @@
 <li><code>[&lt;address&gt;]</code>: Where the other nodes should reach it: an IP address, optionally with a port. Left out only with --derive.</li>
 <li><code>--derive</code>: Derive the address instead of typing it: this machine's address on the subnet every other node of the cluster is on. Only for the node the command is run on, since only it can see its own interfaces. Refused when no such subnet exists — what remains is routed or tunnelled, and that is a decision, not a guess.</li>
 <li><code>--yes</code>: Write this node's wiring without asking. Required when there is nobody to answer.</li>
-</ul>
-<h3 id="node-apply"><code>node apply</code></h3>
-<pre><code>xema node apply
-</code></pre>
-<p>Start what this server should run, and stop what it should not.</p>
-<ul>
-<li><code>--dry-run</code>: Print what would change and change nothing.</li>
-<li><code>--yes</code>: Don't ask. Required when there is nobody to answer.</li>
 </ul>
 <h3 id="node-capture"><code>node capture</code></h3>
 <pre><code>xema node capture
@@ -376,22 +368,22 @@
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every Xema service, asked first.</li>
 </ul>
-<h3 id="node-role-add"><code>node role add</code></h3>
-<pre><code>xema node role add &lt;role&gt;
+<h3 id="node-service-add"><code>node service add</code></h3>
+<pre><code>xema node service add &lt;role&gt;
 </code></pre>
 <p>Declare that this server should run something.</p>
 <ul>
-<li><code>&lt;role&gt;</code>: One of the roles listed by <code>xema node roles</code>.</li>
+<li><code>&lt;role&gt;</code>: One of the roles listed by <code>xema node services</code>.</li>
 </ul>
-<h3 id="node-role-remove"><code>node role remove</code></h3>
-<pre><code>xema node role remove &lt;role&gt;
+<h3 id="node-service-remove"><code>node service remove</code></h3>
+<pre><code>xema node service remove &lt;role&gt;
 </code></pre>
 <p>Declare that this server should not run something.</p>
 <ul>
-<li><code>&lt;role&gt;</code>: One of the roles listed by <code>xema node roles</code>.</li>
+<li><code>&lt;role&gt;</code>: One of the roles listed by <code>xema node services</code>.</li>
 </ul>
-<h3 id="node-roles"><code>node roles</code></h3>
-<pre><code>xema node roles
+<h3 id="node-services"><code>node services</code></h3>
+<pre><code>xema node services
 </code></pre>
 <p>Show what this server is meant to run, beside what it actually is.</p>
 <h3 id="node-ssh"><code>node ssh</code></h3>
@@ -417,8 +409,24 @@
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every Xema service, asked first.</li>
 </ul>
-<h3 id="node-wire"><code>node wire</code></h3>
-<pre><code>xema node wire
+<h3 id="node-sync"><code>node sync</code></h3>
+<pre><code>xema node sync
+</code></pre>
+<p>Bring this server in line with the cluster: its settings, then the services it should run.</p>
+<ul>
+<li><code>--dry-run</code>: Print what would change and change nothing.</li>
+<li><code>--yes</code>: Don't ask. Required when there is nobody to answer.</li>
+</ul>
+<h3 id="node-sync-services"><code>node sync-services</code></h3>
+<pre><code>xema node sync-services
+</code></pre>
+<p>Start what this server should run, and stop what it should not.</p>
+<ul>
+<li><code>--dry-run</code>: Print what would change and change nothing.</li>
+<li><code>--yes</code>: Don't ask. Required when there is nobody to answer.</li>
+</ul>
+<h3 id="node-sync-settings"><code>node sync-settings</code></h3>
+<pre><code>xema node sync-settings
 </code></pre>
 <p>Write this node's settings from the cluster's wiring.</p>
 <ul>
@@ -435,6 +443,32 @@
 <ul>
 <li><code>--seconds &lt;seconds&gt;</code>: How long to wait for servers to say what they are running. Zero skips asking them, which is worth having when the broker is the thing that is broken.</li>
 </ul>
+<h3 id="cluster-agent-alert"><code>cluster agent-alert</code></h3>
+<pre><code>xema cluster agent-alert
+</code></pre>
+<p>The prompt agents hear as a call reaches them, where no queue or process names one: <code>xema cluster agent-alert</code>.</p>
+<h3 id="cluster-agent-alert-clear"><code>cluster agent-alert clear</code></h3>
+<pre><code>xema cluster agent-alert clear
+</code></pre>
+<p>Set no prompt, so agents hear a beep where no queue or process names one: <code>xema cluster agent-alert clear</code>.</p>
+<h3 id="cluster-agent-alert-set"><code>cluster agent-alert set</code></h3>
+<pre><code>xema cluster agent-alert set &lt;audio&gt;
+</code></pre>
+<p>Set the prompt agents hear as a call reaches them: <code>xema cluster agent-alert set Ding</code>.</p>
+<ul>
+<li><code>&lt;audio&gt;</code>: The prompt, by name; <code>xema audios</code> lists them.</li>
+</ul>
+<h3 id="cluster-invite"><code>cluster invite</code></h3>
+<pre><code>xema cluster invite
+</code></pre>
+<p>Mint a single-use pass for another server to join this cluster.</p>
+<ul>
+<li><code>--cluster &lt;cluster&gt;</code>: Which cluster the new server joins. Defaults to this node's.</li>
+<li><code>--minutes &lt;minutes&gt;</code>: How long it stays valid.</li>
+<li><code>--label &lt;label&gt;</code>: A note about who it was minted for.</li>
+<li><code>--server &lt;server&gt;</code>: How the joining server reaches this cluster's database. Defaults to the address recorded for this node, because the local setting is usually a loopback and would send the new server to its own database.</li>
+<li><code>--address &lt;address&gt;</code>: The joining server's IPv4 address, where it is outside this cluster's subnet — a DR node: the database is let in from it first. Run on the node holding the database.</li>
+</ul>
 <h3 id="cluster-name"><code>cluster name</code></h3>
 <pre><code>xema cluster name &lt;name&gt;
 </code></pre>
@@ -450,6 +484,21 @@
 <li><code>&lt;node&gt;</code>: The node to remove, by name or by id.</li>
 <li><code>--to &lt;to&gt;</code>: Which node takes its trunks and devices. Defaults to this one.</li>
 <li><code>--yes</code>: Answer the confirmation.</li>
+</ul>
+<h3 id="cluster-scheduled-calls"><code>cluster scheduled-calls</code></h3>
+<pre><code>xema cluster scheduled-calls
+</code></pre>
+<p>Whether scheduled calls are placed, who takes them and which dialer places them: <code>xema cluster scheduled-calls</code>.</p>
+<h3 id="cluster-scheduled-calls-fields"><code>cluster scheduled-calls fields</code></h3>
+<pre><code>xema cluster scheduled-calls fields
+</code></pre>
+<p>What can be set.</p>
+<h3 id="cluster-scheduled-calls-set"><code>cluster scheduled-calls set</code></h3>
+<pre><code>xema cluster scheduled-calls set [&lt;words&gt;…]
+</code></pre>
+<p>Change the scheduled calls: <code>xema cluster scheduled-calls set enabled=on agent=AnyAgent dialer=Callbacks</code>.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: field=value; <code>xema cluster scheduled-calls fields</code> lists them.</li>
 </ul>
 <h3 id="cluster-secret-clear"><code>cluster secret clear</code></h3>
 <pre><code>xema cluster secret clear &lt;purpose&gt;
@@ -472,17 +521,6 @@
 <pre><code>xema cluster status
 </code></pre>
 <p>Show what this server belongs to, and who else is in it.</p>
-<h3 id="cluster-token"><code>cluster token</code></h3>
-<pre><code>xema cluster token
-</code></pre>
-<p>Mint a single-use pass for another server to join this cluster.</p>
-<ul>
-<li><code>--cluster &lt;cluster&gt;</code>: Which cluster the new server joins. Defaults to this node's.</li>
-<li><code>--minutes &lt;minutes&gt;</code>: How long it stays valid.</li>
-<li><code>--label &lt;label&gt;</code>: A note about who it was minted for.</li>
-<li><code>--server &lt;server&gt;</code>: How the joining server reaches this cluster's database. Defaults to the address recorded for this node, because the local setting is usually a loopback and would send the new server to its own database.</li>
-<li><code>--address &lt;address&gt;</code>: The joining server's IPv4 address, where it is outside this cluster's subnet — a DR node: the database is let in from it first. Run on the node holding the database.</li>
-</ul>
 <h3 id="standby"><code>standby</code></h3>
 <pre><code>xema standby
 </code></pre>
@@ -717,35 +755,34 @@
 <li><code>&lt;zone&gt;</code>: The zone, as tzdata names it.</li>
 <li><code>--node &lt;node&gt;</code>: The node, by name; this one when not given.</li>
 </ul>
-<p>What it is: <a href="topic-binding.html">binding</a></p>
-<h3 id="binding-add"><code>binding add</code></h3>
-<pre><code>xema binding add &lt;address&gt; &lt;purpose&gt;
+<h3 id="address-purpose-add"><code>address-purpose add</code></h3>
+<pre><code>xema address-purpose add &lt;address&gt; &lt;purpose&gt;
 </code></pre>
-<p>Bind an address on a node to a purpose: <code>xema binding add 10.0.0.5 sip --node mini4 --host-name sip.site.local</code>.</p>
+<p>Bind an address on a node to a purpose: <code>xema address-purpose add 10.0.0.5 sip --node mini4 --host-name sip.site.local</code>.</p>
 <ul>
 <li><code>&lt;address&gt;</code>: One of the node's addresses.</li>
-<li><code>&lt;purpose&gt;</code>: What it carries, as <code>xema bindings</code> names purposes.</li>
+<li><code>&lt;purpose&gt;</code>: What it carries, as <code>xema address-purposes</code> names purposes.</li>
 <li><code>--node &lt;node&gt;</code>: The node, by name; this one when not given.</li>
 <li><code>--host-name &lt;host-name&gt;</code>: The name it answers to.</li>
 <li><code>--description &lt;description&gt;</code>: What it is for.</li>
 </ul>
-<h3 id="binding-remove"><code>binding remove</code></h3>
-<pre><code>xema binding remove &lt;address&gt;
+<h3 id="address-purpose-remove"><code>address-purpose remove</code></h3>
+<pre><code>xema address-purpose remove &lt;address&gt;
 </code></pre>
-<p>Remove a node's binding: <code>xema binding remove 10.0.0.5 --node mini4</code>. One a trunk uses is refused by Manager.</p>
+<p>Remove a node's binding: <code>xema address-purpose remove 10.0.0.5 --node mini4</code>. One a trunk uses is refused by Manager.</p>
 <ul>
 <li><code>&lt;address&gt;</code>: The bound address.</li>
 <li><code>--node &lt;node&gt;</code>: The node, by name; this one when not given.</li>
 </ul>
-<h3 id="bindings"><code>bindings</code></h3>
-<pre><code>xema bindings
+<h3 id="address-purposes"><code>address-purposes</code></h3>
+<pre><code>xema address-purposes
 </code></pre>
-<p>A node's network bindings, what uses each, and whether it has applied them: <code>xema bindings --node mini4</code>.</p>
+<p>A node's network bindings, what uses each, and whether it has applied them: <code>xema address-purposes --node mini4</code>.</p>
 <ul>
 <li><code>--node &lt;node&gt;</code>: The node, by name; this one when not given.</li>
 </ul>
-<h3 id="bindings-apply"><code>bindings apply</code></h3>
-<pre><code>xema bindings apply
+<h3 id="address-purposes-apply"><code>address-purposes apply</code></h3>
+<pre><code>xema address-purposes apply
 </code></pre>
 <p>Apply this node's network bindings: the node agent writes the SIP listeners and trunk addresses they name and reloads PJSIP. A listener whose address another program still holds is reported, not forced. Run as root.</p>
 <p>What it is: <a href="topic-setting.html">setting</a></p>
@@ -906,46 +943,46 @@
 <ul>
 <li><code>&lt;address&gt;</code>: An IP address.</li>
 </ul>
-<h3 id="realm-add"><code>realm add</code></h3>
-<pre><code>xema realm add [&lt;words&gt;…]
+<h3 id="carrier-link-add"><code>carrier-link add</code></h3>
+<pre><code>xema carrier-link add [&lt;words&gt;…]
 </code></pre>
-<p>Add a realm: <code>xema realm add jio parentInterface=eno2 vlanId=120 providerAddresses=10.10.0.2/24 providerGateway=10.10.0.1</code>. Saved only; <code>xema realm apply</code> builds it.</p>
+<p>Add a realm: <code>xema carrier-link add jio parentInterface=eno2 vlanId=120 providerAddresses=10.10.0.2/24 providerGateway=10.10.0.1</code>. Saved only; <code>xema carrier-link apply</code> builds it.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema realm fields</code> lists the fields.</li>
+<li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema carrier-link fields</code> lists the fields.</li>
 </ul>
-<h3 id="realm-apply"><code>realm apply</code></h3>
-<pre><code>xema realm apply
+<h3 id="carrier-link-apply"><code>carrier-link apply</code></h3>
+<pre><code>xema carrier-link apply
 </code></pre>
-<p>Build the realms as saved and start their proxies: <code>xema realm apply</code>. Calls in progress through a changed carrier are dropped; other carriers and the rest of the server are not touched.</p>
+<p>Build the realms as saved and start their proxies: <code>xema carrier-link apply</code>. Calls in progress through a changed carrier are dropped; other carriers and the rest of the server are not touched.</p>
 <ul>
 <li><code>--yes</code>: Answer the confirmation up front.</li>
 </ul>
-<h3 id="realm-fields"><code>realm fields</code></h3>
-<pre><code>xema realm fields
+<h3 id="carrier-link-fields"><code>carrier-link fields</code></h3>
+<pre><code>xema carrier-link fields
 </code></pre>
 <p>What can be set on a realm.</p>
-<h3 id="realm-list"><code>realm list</code></h3>
-<pre><code>xema realm list
+<h3 id="carrier-link-list"><code>carrier-link list</code></h3>
+<pre><code>xema carrier-link list
 </code></pre>
-<p>The realms, what each is doing, and whether changes wait to be applied: <code>xema realm list</code>.</p>
-<h3 id="realm-remove"><code>realm remove</code></h3>
-<pre><code>xema realm remove [&lt;words&gt;…]
+<p>The realms, what each is doing, and whether changes wait to be applied: <code>xema carrier-link list</code>.</p>
+<h3 id="carrier-link-remove"><code>carrier-link remove</code></h3>
+<pre><code>xema carrier-link remove [&lt;words&gt;…]
 </code></pre>
-<p>Remove a realm. Saved only: calls through it stop at <code>xema realm apply</code>. The port it used keeps its other settings.</p>
+<p>Remove a realm. Saved only: calls through it stop at <code>xema carrier-link apply</code>. The port it used keeps its other settings.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The realm, by name; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="realm-set"><code>realm set</code></h3>
-<pre><code>xema realm set [&lt;words&gt;…]
+<h3 id="carrier-link-set"><code>carrier-link set</code></h3>
+<pre><code>xema carrier-link set [&lt;words&gt;…]
 </code></pre>
-<p>Change a realm: <code>xema realm set jio signallingPort=5080</code>. What is not named is kept. Saved only; <code>xema realm apply</code> builds it.</p>
+<p>Change a realm: <code>xema carrier-link set jio signallingPort=5080</code>. What is not named is kept. Saved only; <code>xema carrier-link apply</code> builds it.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The realm, by name, then field=value.</li>
 </ul>
-<h3 id="realm-show"><code>realm show</code></h3>
-<pre><code>xema realm show &lt;realm&gt;
+<h3 id="carrier-link-show"><code>carrier-link show</code></h3>
+<pre><code>xema carrier-link show &lt;realm&gt;
 </code></pre>
-<p>One realm, every setting and what the server holds for it: <code>xema realm show jio</code>.</p>
+<p>One realm, every setting and what the server holds for it: <code>xema carrier-link show jio</code>.</p>
 <ul>
 <li><code>&lt;realm&gt;</code>: The realm, by name.</li>
 </ul>
@@ -1861,57 +1898,56 @@
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The trunk, by name, then the number.</li>
 </ul>
-<p>What it is: <a href="topic-ani.html">ani</a></p>
-<h3 id="anis"><code>anis</code></h3>
-<pre><code>xema anis
+<h3 id="callerid-pools"><code>callerid-pools</code></h3>
+<pre><code>xema callerid-pools
 </code></pre>
-<p>The range pools, their trunks and the dialers that present from each: <code>xema anis</code>.</p>
+<p>The range pools, their trunks and the dialers that present from each: <code>xema callerid-pools</code>.</p>
 <ul>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
-<h3 id="ani-add"><code>ani add</code></h3>
-<pre><code>xema ani add [&lt;words&gt;…]
+<h3 id="callerid-pool-add"><code>callerid-pool add</code></h3>
+<pre><code>xema callerid-pool add [&lt;words&gt;…]
 </code></pre>
-<p>Add a pool: <code>xema ani add North range=9180001000-9180001099 trunks=carrier1,carrier2</code>, or <code>range=9180001000</code> for one number. Digits only; a leading + is dropped. <code>trunks=</code> maps it to those trunks once it is made.</p>
+<p>Add a pool: <code>xema callerid-pool add North range=9180001000-9180001099 trunks=carrier1,carrier2</code>, or <code>range=9180001000</code> for one number. Digits only; a leading + is dropped. <code>trunks=</code> maps it to those trunks once it is made.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: Its name, then range= and trunks=, and field=value; <code>xema ani fields</code> lists the fields.</li>
+<li><code>[&lt;words&gt;…]</code>: Its name, then range= and trunks=, and field=value; <code>xema callerid-pool fields</code> lists the fields.</li>
 </ul>
-<h3 id="ani-fields"><code>ani fields</code></h3>
-<pre><code>xema ani fields
+<h3 id="callerid-pool-fields"><code>callerid-pool fields</code></h3>
+<pre><code>xema callerid-pool fields
 </code></pre>
 <p>What can be set on a pool.</p>
-<h3 id="ani-remove"><code>ani remove</code></h3>
-<pre><code>xema ani remove [&lt;words&gt;…]
+<h3 id="callerid-pool-remove"><code>callerid-pool remove</code></h3>
+<pre><code>xema callerid-pool remove [&lt;words&gt;…]
 </code></pre>
 <p>Remove a pool. Manager refuses one a dialer presents from, and names it.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The pool, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="ani-set"><code>ani set</code></h3>
-<pre><code>xema ani set [&lt;words&gt;…]
+<h3 id="callerid-pool-set"><code>callerid-pool set</code></h3>
+<pre><code>xema callerid-pool set [&lt;words&gt;…]
 </code></pre>
-<p>Change a pool: <code>xema ani set North range=9180001000-9180001049 description="North region"</code>.</p>
+<p>Change a pool: <code>xema callerid-pool set North range=9180001000-9180001049 description="North region"</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The pool, by name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="ani-show"><code>ani show</code></h3>
-<pre><code>xema ani show &lt;pool&gt;
+<h3 id="callerid-pool-show"><code>callerid-pool show</code></h3>
+<pre><code>xema callerid-pool show &lt;pool&gt;
 </code></pre>
-<p>One pool, its range, trunks and the dialers that present from it: <code>xema ani show North</code>.</p>
+<p>One pool, its range, trunks and the dialers that present from it: <code>xema callerid-pool show North</code>.</p>
 <ul>
 <li><code>&lt;pool&gt;</code>: The pool, by name.</li>
 </ul>
-<h3 id="ani-trunk"><code>ani trunk</code></h3>
-<pre><code>xema ani trunk [&lt;words&gt;…]
+<h3 id="callerid-pool-trunk"><code>callerid-pool trunk</code></h3>
+<pre><code>xema callerid-pool trunk [&lt;words&gt;…]
 </code></pre>
-<p>Use a pool on trunks: <code>xema ani trunk North carrier1 carrier2</code>. A trunk it is used on already is left as it is.</p>
+<p>Use a pool on trunks: <code>xema callerid-pool trunk North carrier1 carrier2</code>. A trunk it is used on already is left as it is.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The pool, by name, then the trunks, by name.</li>
 </ul>
-<h3 id="ani-untrunk"><code>ani untrunk</code></h3>
-<pre><code>xema ani untrunk [&lt;words&gt;…]
+<h3 id="callerid-pool-untrunk"><code>callerid-pool untrunk</code></h3>
+<pre><code>xema callerid-pool untrunk [&lt;words&gt;…]
 </code></pre>
-<p>Stop using a pool on trunks: <code>xema ani untrunk North carrier2</code>. Manager refuses while a dialer presents from it there.</p>
+<p>Stop using a pool on trunks: <code>xema callerid-pool untrunk North carrier2</code>. Manager refuses while a dialer presents from it there.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The pool, by name, then the trunks, by name.</li>
 </ul>
@@ -2076,22 +2112,6 @@
 <li><code>&lt;dialer&gt;</code>: The dialer, by name.</li>
 <li><code>&lt;number&gt;</code>: The number to call.</li>
 </ul>
-<p>What it is: <a href="topic-scheduler.html">scheduler</a></p>
-<h3 id="scheduler"><code>scheduler</code></h3>
-<pre><code>xema scheduler
-</code></pre>
-<p>Whether scheduled calls are placed, who takes them and which dialer places them: <code>xema scheduler</code>.</p>
-<h3 id="scheduler-fields"><code>scheduler fields</code></h3>
-<pre><code>xema scheduler fields
-</code></pre>
-<p>What can be set.</p>
-<h3 id="scheduler-set"><code>scheduler set</code></h3>
-<pre><code>xema scheduler set [&lt;words&gt;…]
-</code></pre>
-<p>Change the scheduled calls: <code>xema scheduler set enabled=on agent=AnyAgent dialer=Callbacks</code>.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: field=value; <code>xema scheduler fields</code> lists them.</li>
-</ul>
 <p>What it is: <a href="topic-flow.html">flow</a></p>
 <h3 id="flows"><code>flows</code></h3>
 <pre><code>xema flows
@@ -2107,6 +2127,14 @@
 <ul>
 <li><code>&lt;name&gt;</code>: Its name.</li>
 <li><code>--description &lt;description&gt;</code>: What it is for.</li>
+</ul>
+<h3 id="flow-convert-audio"><code>flow convert-audio</code></h3>
+<pre><code>xema flow convert-audio &lt;flow&gt;
+</code></pre>
+<p>Convert one flow's <code>System(…/dynamic-audio.sh ${FILE} "${MESSAGE}")</code> lines to FastAGI's speech, published as a new version: <code>xema flow convert-audio Welcome</code>. All or nothing: a line in any other shape leaves the flow as it is.</p>
+<ul>
+<li><code>&lt;flow&gt;</code>: The flow, by name.</li>
+<li><code>--yes</code>: Answer the confirmation up front.</li>
 </ul>
 <h3 id="flow-diff"><code>flow diff</code></h3>
 <pre><code>xema flow diff &lt;flow&gt;
@@ -2182,22 +2210,6 @@
 <p>Every version a flow was published as, newest first, and which one calls run on: <code>xema flow versions Welcome</code>.</p>
 <ul>
 <li><code>&lt;flow&gt;</code>: The flow, by name.</li>
-</ul>
-<p>What it is: <a href="topic-alert-sound.html">alert-sound</a></p>
-<h3 id="alert-sound"><code>alert-sound</code></h3>
-<pre><code>xema alert-sound
-</code></pre>
-<p>The prompt agents hear as a call reaches them, where no queue or process names one: <code>xema alert-sound</code>.</p>
-<h3 id="alert-sound-clear"><code>alert-sound clear</code></h3>
-<pre><code>xema alert-sound clear
-</code></pre>
-<p>Set no prompt, so agents hear a beep where no queue or process names one: <code>xema alert-sound clear</code>.</p>
-<h3 id="alert-sound-set"><code>alert-sound set</code></h3>
-<pre><code>xema alert-sound set &lt;audio&gt;
-</code></pre>
-<p>Set the prompt agents hear as a call reaches them: <code>xema alert-sound set Ding</code>.</p>
-<ul>
-<li><code>&lt;audio&gt;</code>: The prompt, by name; <code>xema audios</code> lists them.</li>
 </ul>
 <p>What it is: <a href="topic-dataset.html">dataset</a></p>
 <h3 id="datasets"><code>datasets</code></h3>
@@ -2296,126 +2308,123 @@
 <ul>
 <li><code>&lt;dialout&gt;</code>: The dial-out, by name.</li>
 </ul>
-<p>What it is: <a href="topic-callerflow.html">callerflow</a></p>
-<h3 id="callerflows"><code>callerflows</code></h3>
-<pre><code>xema callerflows &lt;queue&gt;
+<h3 id="caller-keys"><code>caller-keys</code></h3>
+<pre><code>xema caller-keys &lt;queue&gt;
 </code></pre>
-<p>The keys a queue's waiting callers can press: <code>xema callerflows Sales</code>.</p>
+<p>The keys a queue's waiting callers can press: <code>xema caller-keys Sales</code>.</p>
 <ul>
 <li><code>&lt;queue&gt;</code>: The queue, by name.</li>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
-<h3 id="callerflow-add"><code>callerflow add</code></h3>
-<pre><code>xema callerflow add [&lt;words&gt;…]
+<h3 id="caller-key-add"><code>caller-key add</code></h3>
+<pre><code>xema caller-key add [&lt;words&gt;…]
 </code></pre>
-<p>A key that switches a waiting caller into a flow: <code>xema callerflow add Sales 1 flow=Callback enabled=on startAtFirstBlock=on</code>.</p>
+<p>A key that switches a waiting caller into a flow: <code>xema caller-key add Sales 1 flow=Callback enabled=on startAtFirstBlock=on</code>.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the key pattern, then field=value; <code>xema callerflow fields</code> lists them.</li>
+<li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the key pattern, then field=value; <code>xema caller-key fields</code> lists them.</li>
 </ul>
-<h3 id="callerflow-fields"><code>callerflow fields</code></h3>
-<pre><code>xema callerflow fields
+<h3 id="caller-key-fields"><code>caller-key fields</code></h3>
+<pre><code>xema caller-key fields
 </code></pre>
 <p>What can be set on a key.</p>
-<h3 id="callerflow-remove"><code>callerflow remove</code></h3>
-<pre><code>xema callerflow remove [&lt;words&gt;…]
+<h3 id="caller-key-remove"><code>caller-key remove</code></h3>
+<pre><code>xema caller-key remove [&lt;words&gt;…]
 </code></pre>
 <p>Remove a key. Several can be named after the queue, and each is removed in turn.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; then the key pattern, or several; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="callerflow-set"><code>callerflow set</code></h3>
-<pre><code>xema callerflow set [&lt;words&gt;…]
+<h3 id="caller-key-set"><code>caller-key set</code></h3>
+<pre><code>xema caller-key set [&lt;words&gt;…]
 </code></pre>
-<p>Change a key: <code>xema callerflow set Sales 1 enabled=off</code>.</p>
+<p>Change a key: <code>xema caller-key set Sales 1 enabled=off</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the key pattern, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="callerflow-show"><code>callerflow show</code></h3>
-<pre><code>xema callerflow show [&lt;words&gt;…]
+<h3 id="caller-key-show"><code>caller-key show</code></h3>
+<pre><code>xema caller-key show [&lt;words&gt;…]
 </code></pre>
-<p>One key: <code>xema callerflow show Sales 1</code>.</p>
+<p>One key: <code>xema caller-key show Sales 1</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, then the key pattern.</li>
 </ul>
-<p>What it is: <a href="topic-agentflow.html">agentflow</a></p>
-<h3 id="agentflows"><code>agentflows</code></h3>
-<pre><code>xema agentflows &lt;queue&gt;
+<h3 id="transfer-to-flows"><code>transfer-to-flows</code></h3>
+<pre><code>xema transfer-to-flows &lt;queue&gt;
 </code></pre>
-<p>A queue's switch-to-flow actions: <code>xema agentflows Sales</code>.</p>
+<p>A queue's switch-to-flow actions: <code>xema transfer-to-flows Sales</code>.</p>
 <ul>
 <li><code>&lt;queue&gt;</code>: The queue, by name.</li>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
-<h3 id="agentflow-add"><code>agentflow add</code></h3>
-<pre><code>xema agentflow add [&lt;words&gt;…]
+<h3 id="transfer-to-flow-add"><code>transfer-to-flow add</code></h3>
+<pre><code>xema transfer-to-flow add [&lt;words&gt;…]
 </code></pre>
-<p>An action that switches the call into a flow: <code>xema agentflow add Sales Survey flow=CSAT</code>.</p>
+<p>An action that switches the call into a flow: <code>xema transfer-to-flow add Sales Survey flow=CSAT</code>.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the action's name, then field=value; <code>xema agentflow fields</code> lists them.</li>
+<li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the action's name, then field=value; <code>xema transfer-to-flow fields</code> lists them.</li>
 </ul>
-<h3 id="agentflow-fields"><code>agentflow fields</code></h3>
-<pre><code>xema agentflow fields
+<h3 id="transfer-to-flow-fields"><code>transfer-to-flow fields</code></h3>
+<pre><code>xema transfer-to-flow fields
 </code></pre>
 <p>What can be set on a switch-to-flow action.</p>
-<h3 id="agentflow-remove"><code>agentflow remove</code></h3>
-<pre><code>xema agentflow remove [&lt;words&gt;…]
+<h3 id="transfer-to-flow-remove"><code>transfer-to-flow remove</code></h3>
+<pre><code>xema transfer-to-flow remove [&lt;words&gt;…]
 </code></pre>
 <p>Remove a switch-to-flow action. Several can be named after the queue, and each is removed in turn.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; then the action's name, or several; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="agentflow-set"><code>agentflow set</code></h3>
-<pre><code>xema agentflow set [&lt;words&gt;…]
+<h3 id="transfer-to-flow-set"><code>transfer-to-flow set</code></h3>
+<pre><code>xema transfer-to-flow set [&lt;words&gt;…]
 </code></pre>
-<p>Change a switch-to-flow action: <code>xema agentflow set Sales Survey flow=NPS</code>.</p>
+<p>Change a switch-to-flow action: <code>xema transfer-to-flow set Sales Survey flow=NPS</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the action's name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="agentflow-show"><code>agentflow show</code></h3>
-<pre><code>xema agentflow show [&lt;words&gt;…]
+<h3 id="transfer-to-flow-show"><code>transfer-to-flow show</code></h3>
+<pre><code>xema transfer-to-flow show [&lt;words&gt;…]
 </code></pre>
-<p>One switch-to-flow action: <code>xema agentflow show Sales Survey</code>.</p>
+<p>One switch-to-flow action: <code>xema transfer-to-flow show Sales Survey</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, then the action's name.</li>
 </ul>
-<p>What it is: <a href="topic-agentphone.html">agentphone</a></p>
-<h3 id="agentphones"><code>agentphones</code></h3>
-<pre><code>xema agentphones &lt;queue&gt;
+<h3 id="transfer-to-phones"><code>transfer-to-phones</code></h3>
+<pre><code>xema transfer-to-phones &lt;queue&gt;
 </code></pre>
-<p>A queue's transfer-to-phone actions: <code>xema agentphones Sales</code>.</p>
+<p>A queue's transfer-to-phone actions: <code>xema transfer-to-phones Sales</code>.</p>
 <ul>
 <li><code>&lt;queue&gt;</code>: The queue, by name.</li>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
-<h3 id="agentphone-add"><code>agentphone add</code></h3>
-<pre><code>xema agentphone add [&lt;words&gt;…]
+<h3 id="transfer-to-phone-add"><code>transfer-to-phone add</code></h3>
+<pre><code>xema transfer-to-phone add [&lt;words&gt;…]
 </code></pre>
-<p>An action that transfers the call to a phone: <code>xema agentphone add Sales Escalate phoneId=1006</code>.</p>
+<p>An action that transfers the call to a phone: <code>xema transfer-to-phone add Sales Escalate phoneId=1006</code>.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the action's name, then field=value; <code>xema agentphone fields</code> lists them.</li>
+<li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the action's name, then field=value; <code>xema transfer-to-phone fields</code> lists them.</li>
 </ul>
-<h3 id="agentphone-fields"><code>agentphone fields</code></h3>
-<pre><code>xema agentphone fields
+<h3 id="transfer-to-phone-fields"><code>transfer-to-phone fields</code></h3>
+<pre><code>xema transfer-to-phone fields
 </code></pre>
 <p>What can be set on a transfer-to-phone action.</p>
-<h3 id="agentphone-remove"><code>agentphone remove</code></h3>
-<pre><code>xema agentphone remove [&lt;words&gt;…]
+<h3 id="transfer-to-phone-remove"><code>transfer-to-phone remove</code></h3>
+<pre><code>xema transfer-to-phone remove [&lt;words&gt;…]
 </code></pre>
 <p>Remove a transfer-to-phone action. Several can be named after the queue, and each is removed in turn.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; then the action's name, or several; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="agentphone-set"><code>agentphone set</code></h3>
-<pre><code>xema agentphone set [&lt;words&gt;…]
+<h3 id="transfer-to-phone-set"><code>transfer-to-phone set</code></h3>
+<pre><code>xema transfer-to-phone set [&lt;words&gt;…]
 </code></pre>
-<p>Change a transfer-to-phone action: <code>xema agentphone set Sales Escalate promptAgent=on</code>.</p>
+<p>Change a transfer-to-phone action: <code>xema transfer-to-phone set Sales Escalate promptAgent=on</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, or <code>--queues Sales,Support</code>, or <code>--all-queues</code>; the action's name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
-<h3 id="agentphone-show"><code>agentphone show</code></h3>
-<pre><code>xema agentphone show [&lt;words&gt;…]
+<h3 id="transfer-to-phone-show"><code>transfer-to-phone show</code></h3>
+<pre><code>xema transfer-to-phone show [&lt;words&gt;…]
 </code></pre>
-<p>One transfer-to-phone action: <code>xema agentphone show Sales Escalate</code>.</p>
+<p>One transfer-to-phone action: <code>xema transfer-to-phone show Sales Escalate</code>.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The queue, then the action's name.</li>
 </ul>

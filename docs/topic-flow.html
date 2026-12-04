@@ -71,6 +71,10 @@ has been built.</p>
 saves an edited file as the draft. <code>xema flow diff &lt;flow&gt;</code> shows what publishing would change, and
 <code>xema flow publish &lt;flow&gt;</code> publishes it. <code>xema flow versions &lt;flow&gt;</code> lists the published versions, and
 <code>xema flow restore &lt;flow&gt; &lt;version&gt;</code> puts one back into the draft.</p>
+<p>A script line that runs <code>dynamic-audio.sh</code> to speak text keeps working after an upgrade: nothing converts it. <code>xema flow
+convert-audio &lt;flow&gt;</code> moves one flow's lines to FastAGI's speech and publishes it as a new version. It changes all of the
+flow's lines or none: a line in a shape it cannot read is listed, and the flow is left as it is. To go back, restore the
+previous version and publish it.</p>
 <h2 id="name-and-description">Name and description</h2>
 <ul>
 <li>The name cannot be changed later. Steps in other flows, routed numbers and dialers refer to the flow by name,
@@ -180,6 +184,7 @@ saved. Restoring publishes the earlier flow as a new version, so no history is l
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#flow-add"><code>xema flow add</code></a></li>
+<li><a href="commands.html#flow-convert-audio"><code>xema flow convert-audio</code></a></li>
 <li><a href="commands.html#flow-diff"><code>xema flow diff</code></a></li>
 <li><a href="commands.html#flow-draft"><code>xema flow draft</code></a></li>
 <li><a href="commands.html#flow-export"><code>xema flow export</code></a></li>

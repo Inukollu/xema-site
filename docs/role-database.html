@@ -63,11 +63,11 @@
 <h1 id="database">Database</h1>
 <p>The database holds the cluster's configuration and its history. Every server reaches it.</p>
 <h2 id="where-it-is-recorded">Where it is recorded</h2>
-<pre><code class="language-bash">sudo xema node role add database
+<pre><code class="language-bash">sudo xema node service add database
 </code></pre>
-<p>This records which server holds it. It is <strong>recorded only</strong>: <code>xema node apply</code> never starts, stops or
+<p>This records which server holds it. It is <strong>recorded only</strong>: <code>xema node sync-services</code> never starts, stops or
 moves it, because moving it moves data with it. <code>xema join</code> and <code>xema init</code> set it up where it belongs.</p>
-<pre><code class="language-bash">xema node roles          # this server's roles, beside what is running
+<pre><code class="language-bash">xema node services          # this server's roles, beside what is running
 xema status              # every service on this server, running or not
 </code></pre>
 <h2 id="how-a-server-reaches-it">How a server reaches it</h2>

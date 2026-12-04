@@ -105,9 +105,9 @@ sudo xema init
 <li><strong>Give it a recorder.</strong> Skip this if it joined with <code>simplecdr</code> among its roles.</li>
 </ol>
 <p><code>bash
-   sudo xema node role add simplecdr
+   sudo xema node service add simplecdr
    sudo xema component install simplecdr   # if `xema component list` shows it is not here
-   sudo xema node apply</code></p>
+   sudo xema node sync-services</code></p>
 <ol start="2">
 <li><strong>Set up the copy.</strong> By default the copy is kept on this server's own database:</li>
 </ol>

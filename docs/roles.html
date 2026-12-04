@@ -63,13 +63,13 @@
 <h1 id="roles">Roles</h1>
 <p>A <strong>role</strong> is one part of the platform a server runs. Every server in a cluster holds some of them, and
 each role has a page of its own on how to put it on a server, take it off, check it and move it.</p>
-<pre><code class="language-bash">xema node roles      # what this server should run, beside what it runs
+<pre><code class="language-bash">xema node services      # what this server should run, beside what it runs
 </code></pre>
 <h2 id="how-a-role-is-placed">How a role is placed</h2>
 <ul>
-<li><strong>Services</strong> are started and stopped for you. <code>xema node role add &lt;role&gt;</code> records that a server should run
-  one, and <code>xema node apply</code> makes it so.</li>
-<li><strong>Infrastructure</strong> is recorded only. Moving it moves data with it, so <code>xema node apply</code> never starts, stops
+<li><strong>Services</strong> are started and stopped for you. <code>xema node service add &lt;role&gt;</code> records that a server should run
+  one, and <code>xema node sync-services</code> makes it so.</li>
+<li><strong>Infrastructure</strong> is recorded only. Moving it moves data with it, so <code>xema node sync-services</code> never starts, stops
   or moves it.</li>
 <li><strong>Some are given automatically.</strong> A cluster always has a Manager and a BFF, and a server that carries a trunk
   is given what such a server runs.</li>

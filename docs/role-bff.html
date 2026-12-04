@@ -63,25 +63,25 @@
 <h1 id="bff">BFF</h1>
 <p>The BFF is what the Agent UI, Live View, Data Portal and Process Owner connect to. It follows every call
 and every agent, and coordinates each call from start to end.</p>
-<p><strong>A cluster always has one.</strong> When no server holds the role, <code>xema node apply</code> gives it to one.</p>
+<p><strong>A cluster always has one.</strong> When no server holds the role, <code>xema node sync-services</code> gives it to one.</p>
 <p><strong>It can run on several servers, and one is active.</strong> Every BFF follows the same calls; the cluster's
 services all talk to the active one. If the active BFF stops, another takes over on its own within about
 forty seconds.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
-<pre><code class="language-bash">sudo xema node role add bff
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service add bff
+sudo xema node sync-services
 </code></pre>
-<p><code>node role add</code> records that this server should run it, and <code>node apply</code> starts it. If <code>xema component list</code>
+<p><code>node service add</code> records that this server should run it, and <code>node sync-services</code> starts it. If <code>xema component list</code>
 shows it is not installed here, install it between the two:</p>
 <pre><code class="language-bash">sudo xema component install bff
 </code></pre>
 <p>A server can also be given it as it joins: <code>sudo xema join ... --roles bff,...</code>.</p>
 <h2 id="taking-it-off">Taking it off</h2>
-<pre><code class="language-bash">sudo xema node role remove bff
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service remove bff
+sudo xema node sync-services
 </code></pre>
 <h2 id="checking-it">Checking it</h2>
-<pre><code class="language-bash">xema node roles          # what this server should run, beside what it runs
+<pre><code class="language-bash">xema node services          # what this server should run, beside what it runs
 xema status              # every service on this server, running or not
 xema logs bff
 </code></pre>

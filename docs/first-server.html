@@ -184,6 +184,8 @@ sudo xema upgrade
   installed version.</li>
 <li><strong><code>xema migrate</code></strong> is for another version — a V1 server becoming V2, and later V2 becoming V3.</li>
 </ul>
+<p>After an upgrade, a flow that speaks text through <code>dynamic-audio.sh</code> keeps doing so. <code>xema flow convert-audio &lt;flow&gt;</code>
+moves it to FastAGI's speech, one flow at a time, as a new version you can restore from.</p>
 <p>Run <code>update</code> first: a release is applied by its own <code>xema</code>, and <code>upgrade</code> says so if this one is
 older. A <code>xema</code> that answers <code>update</code> with its list of commands is from before releases had version
 numbers, and cannot replace itself: run the installer once to replace it, then <code>update</code> and <code>upgrade</code>
@@ -217,9 +219,9 @@ others wait for it and say so. Your configuration, recordings and call history a
 shares. A server upgrading from a V2 that predates them stops before it changes anything and says what is missing.
 Make them on any one server, then copy the three files in <code>/etc/xema</code> (<code>token-signing.pfx</code>,
 <code>token-encryption.pfx</code> and <code>token-clients.json</code>) to every other one, readable by their owner alone:</p>
-<pre><code class="language-bash">sudo xema tokens create
-sudo xema tokens secrets
-sudo xema tokens            # the same thumbprints on every server
+<pre><code class="language-bash">sudo xema signin-certs create
+sudo xema app-secrets
+sudo xema signin-certs            # the same thumbprints on every server
 </code></pre>
 <p>Then run <code>sudo xema upgrade</code> again. Every command, with its options, is in <a href="commands.html">the command reference</a>.</p>
 <p>A server still running <strong>Xema V1</strong> is a different step — see

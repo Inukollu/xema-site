@@ -64,20 +64,20 @@
 <p>Dialer places outbound calls for the cluster's dialers and hands answered ones to agents.</p>
 <p>It is not given automatically. Put it on the servers that should call out.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
-<pre><code class="language-bash">sudo xema node role add dialer
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service add dialer
+sudo xema node sync-services
 </code></pre>
-<p><code>node role add</code> records that this server should run it, and <code>node apply</code> starts it. If <code>xema component list</code>
+<p><code>node service add</code> records that this server should run it, and <code>node sync-services</code> starts it. If <code>xema component list</code>
 shows it is not installed here, install it between the two:</p>
 <pre><code class="language-bash">sudo xema component install dialer
 </code></pre>
 <p>A server can also be given it as it joins: <code>sudo xema join ... --roles dialer,...</code>.</p>
 <h2 id="taking-it-off">Taking it off</h2>
-<pre><code class="language-bash">sudo xema node role remove dialer
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service remove dialer
+sudo xema node sync-services
 </code></pre>
 <h2 id="checking-it">Checking it</h2>
-<pre><code class="language-bash">xema node roles          # what this server should run, beside what it runs
+<pre><code class="language-bash">xema node services          # what this server should run, beside what it runs
 xema status              # every service on this server, running or not
 xema logs dialer
 </code></pre>
