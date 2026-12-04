@@ -121,6 +121,10 @@ answered calls to a queue's agents.</p>
   dataset. Test batches are not listed where the test dataset is not offered.</li>
 <li>Refresh datasets reloads them from the source. Allow a minute before refreshing.</li>
 </ul>
+<h2 id="names">Names</h2>
+<p>A name may hold only ASCII letters, digits, <code>-</code> and <code>_</code>, because Asterisk reads it. Older names with other characters
+are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each such character becomes <code>_</code>, as in <code>Sales Team 1</code> to
+<code>Sales_Team_1</code>. A clash gets <code>_2</code>. Where there was no description, the old name becomes the description.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#dialer-add"><code>xema dialer add</code></a></li>
