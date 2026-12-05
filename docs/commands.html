@@ -1250,7 +1250,7 @@
 <h3 id="cdr-reconcile"><code>cdr reconcile</code></h3>
 <pre><code>xema cdr reconcile
 </code></pre>
-<p>Check one day of this node's ha or dr call record against the copy it follows, by key, and copy in the rows it lacks: ha against the primary, dr against ha. Calls, agent calls and interactions. Rows already here are kept, and a row only this copy holds is reported, not sent back. Run as root.</p>
+<p>Check one day of this node's ha or dr call record against the copy it follows, by key, and copy in the rows it lacks: ha against the primary, dr against ha. Calls, agent calls and interactions by key; shifts, breaks and phone sessions by their start. Rows and ends already here are kept, and a row only this copy holds is reported, not sent back. Run as root.</p>
 <ul>
 <li><code>--day &lt;day&gt;</code>: The day, yyyy-MM-dd, in this node's time zone. Defaults to yesterday.</li>
 <li><code>--from-server &lt;from-server&gt;</code>: The followed copy's database server. Defaults to the cluster's for ha; needed for dr.</li>

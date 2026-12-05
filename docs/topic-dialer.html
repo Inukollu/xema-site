@@ -93,6 +93,13 @@ answered calls to a queue's agents.</p>
   ring on it at once.</li>
 <li>A row offers only the pools mapped to its trunk; a pool is mapped on its own page. Choose how a number is
   picked from the pools for each call.</li>
+<li>A dialer's call rings for 60 seconds before it counts as not answered. The cluster can set another time, from 10 to
+  300 seconds, with <code>xema setting set dialer/ring-seconds 45</code>, and a process can set its own. A dialer reads it when it
+  starts and when it is saved. A value it cannot use stops the dialer, which says why.</li>
+<li>An occupancy dialer keeps 2 standard deviations of spare over its forecast, and lets the last caller it keeps waiting
+  expect to wait half of its callers' measured patience. <code>dialer/occupancy-spare-deviations</code> (0 to 4) and
+  <code>dialer/occupancy-share-of-patience</code> (0.1 to 1) change them, for the cluster or a process, in the same way. More spare,
+  or more patience, keeps agents busier and more answered callers waiting.</li>
 <li>The dataset holds the numbers to call. The test dataset is a separate list for trial runs. It is offered only where
   the cluster's settings, or the dialer's process, allow dialers to use test datasets. Where they do not, the field is
   hidden, and a test dataset already chosen is kept but not dialed.</li>
