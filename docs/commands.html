@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 439 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 441 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +52,7 @@
     <a href="role-simplecdr.html">Call record</a>
     <a href="role-metrics.html">Metrics</a>
     <a href="role-integrations.html">Integrations</a>
+    <a href="role-highway.html">Highway</a>
     <a href="role-ava.html">Ava</a>
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
@@ -61,7 +62,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 439 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 441 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -617,6 +618,20 @@
 <li><code>--to &lt;to&gt;</code>: The node to move to, by name. Needed where more than one other node holds the bff role.</li>
 <li><code>--yes</code>: Do not ask before moving it.</li>
 </ul>
+<h3 id="highway-invite"><code>highway invite</code></h3>
+<pre><code>xema highway invite
+</code></pre>
+<p>Make a one-time ticket another cluster uses to pair with this one for Highway. Prints the ticket alone to standard output, or writes it to a file readable by root alone. Says how long it lasts and what to run on the other cluster. Run it on a node with the highway role, as root.</p>
+<ul>
+<li><code>--out &lt;out&gt;</code>: Write the ticket to this file, made readable by root alone, instead of to standard output.</li>
+</ul>
+<h3 id="highway-join"><code>highway join</code></h3>
+<pre><code>xema highway join &lt;file&gt;
+</code></pre>
+<p>Pair this cluster with the one that made the ticket, for Highway. Prints the cluster it is now paired with. Run it on a node with the highway role, as root.</p>
+<ul>
+<li><code>&lt;file&gt;</code>: The file <code>xema highway invite</code> wrote, or <code>-</code> to read the ticket from standard input.</li>
+</ul>
 <h3 id="broker-queues"><code>broker queues</code></h3>
 <pre><code>xema broker queues
 </code></pre>
@@ -866,11 +881,12 @@
 <li><code>&lt;name&gt;</code>: The interface.</li>
 </ul>
 <h3 id="network-label-assign"><code>network label assign</code></h3>
-<pre><code>xema network label assign &lt;label&gt; &lt;@interface&gt;
+<pre><code>xema network label assign &lt;label&gt; &lt;interface&gt;
 </code></pre>
 <p>Move a network to another interface: <code>xema network label assign lan eth1</code>.</p>
 <ul>
 <li><code>&lt;label&gt;</code>: The network.</li>
+<li><code>&lt;interface&gt;</code>: The interface that carries it from now on.</li>
 </ul>
 <h3 id="network-label-colour"><code>network label colour</code></h3>
 <pre><code>xema network label colour &lt;label&gt; [&lt;colour&gt;]
@@ -1287,7 +1303,7 @@
 <p>The SQL run against the call records once a call is written: <code>xema cdr script</code>. <code>--set script.sql</code> replaces it, an empty file stops it, and <code>--try script.sql</code> runs a script once and undoes it, saying what it would have touched.</p>
 <ul>
 <li><code>--set &lt;set&gt;</code>: A file whose SQL becomes the script.</li>
-<li><code>--@try &lt;@try&gt;</code></li>
+<li><code>--try &lt;try&gt;</code>: A file whose SQL is tried and undone; nothing is kept.</li>
 </ul>
 <h3 id="cdr-setup"><code>cdr setup</code></h3>
 <pre><code>xema cdr setup
