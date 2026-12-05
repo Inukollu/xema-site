@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 437 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 439 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 437 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 439 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1167,6 +1167,21 @@
 <pre><code>xema metrics backup
 </code></pre>
 <p>Copy the metrics database, which the conversion does not touch and which is usually the largest on the server.</p>
+<h3 id="metrics-recount"><code>metrics recount</code></h3>
+<pre><code>xema metrics recount
+</code></pre>
+<p>Count one closed day of the cluster's again from the call record and set it beside what Metrics stored. Prints every figure that differs, and says whether the day matches. Changes nothing. Run it on a node with the metrics role, as root.</p>
+<ul>
+<li><code>--day &lt;day&gt;</code>: The day, yyyy-MM-dd, in the cluster's time zone. It must have ended.</li>
+</ul>
+<h3 id="metrics-repair"><code>metrics repair</code></h3>
+<pre><code>xema metrics repair
+</code></pre>
+<p>Write one closed day of the cluster's again from the call record, over what Metrics stored. Counts the day first and shows what differs; does nothing where it matches; asks before writing. Then counts it again and says whether it now matches. Run it on a node with the metrics role, as root.</p>
+<ul>
+<li><code>--day &lt;day&gt;</code>: The day, yyyy-MM-dd, in the cluster's time zone. It can be repaired an hour after the last UTC day it touches has ended.</li>
+<li><code>--yes</code>: Do not ask before writing.</li>
+</ul>
 <h3 id="database"><code>database</code></h3>
 <pre><code>xema database
 </code></pre>
