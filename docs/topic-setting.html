@@ -122,6 +122,20 @@ is written.</p>
   the last caller it keeps waiting expect to wait, from 0.1 to 1. Not set, 0.5 applies.</li>
 </ul>
 <p>A process may state its own value for each of these, and it comes before the cluster's.</p>
+<h2 id="upgrades">Upgrades</h2>
+<ul>
+<li><strong>upgrade/free-space-margin-percent</strong> is the share of a filesystem that <code>xema upgrade</code> keeps free, a whole number
+  from 0 to 90 percent of the filesystem's size. Not set, 10 applies.</li>
+<li><strong>upgrade/free-space-margin-gb</strong> is the space that <code>xema upgrade</code> keeps free on a filesystem, a whole number of GiB
+  from 0 to 100,000. Not set, 5 applies.</li>
+<li>Before it writes anything, <code>xema upgrade</code> estimates what its backup and its releases will write on each
+  filesystem. It stops where the free space is less than that, plus the larger of the two margins. It names the
+  filesystem, and it deletes nothing. <code>xema upgrade --dry-run</code> shows the estimate and the verdict for each one.</li>
+<li><strong>upgrade/backups-kept</strong> is how many of its own backups <code>xema upgrade</code> keeps on the node that takes them, a whole
+  number from 1 to 1,000. Not set, 3 applies. Once an upgrade succeeds, it removes its older backups and names each
+  one. It never removes a backup it did not take, and removes nothing after an upgrade that failed.
+  <code>xema upgrade --dry-run</code> lists what would be removed.</li>
+</ul>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#setting-get"><code>xema setting get</code></a></li>
