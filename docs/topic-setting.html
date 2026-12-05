@@ -110,6 +110,17 @@ is written.</p>
 <li><strong>reports/max-rows</strong> is the most rows a grouped report may have, from 1,000 to 10,000,000. A plain listing of
   calls has no limit. Not set, 50,000 applies.</li>
 </ul>
+<h2 id="dialers">Dialers</h2>
+<ul>
+<li><strong>dialer/ring-seconds</strong> is how long a campaign call rings before it counts as not answered, a whole number of
+  seconds from 10 to 300. Not set, 60 applies.</li>
+<li><strong>dialer/occupancy-spare-deviations</strong> is how much spare an occupancy dialer keeps over its forecast, in standard
+  deviations of the agents coming free, from 0 to 4. More keeps more answered callers waiting and agents idle less.
+  Not set, 2 applies.</li>
+<li><strong>dialer/occupancy-share-of-patience</strong> is the share of its callers' measured patience that an occupancy dialer lets
+  the last caller it keeps waiting expect to wait, from 0.1 to 1. Not set, 0.5 applies.</li>
+</ul>
+<p>A process may state its own value for each of these, and it comes before the cluster's.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#setting-get"><code>xema setting get</code></a></li>
