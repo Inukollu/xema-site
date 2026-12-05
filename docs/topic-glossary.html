@@ -158,6 +158,18 @@
 <li><strong>Desk dial</strong>: a call an agent places from the desk.</li>
 <li><strong>Test dataset</strong>: a separate list for trial runs, offered only where the cluster or the process allows it.</li>
 </ul>
+<h2 id="lending-agents-between-clusters">Lending agents between clusters</h2>
+<ul>
+<li><strong>Highway</strong>: the service that lends this cluster's agents to a paired cluster, and borrows theirs, queue by queue.</li>
+<li><strong>Peer</strong>: a cluster paired with this one through Highway. Each side keeps the other as a peer.</li>
+<li><strong>Pairing ticket</strong>: what <code>xema highway invite</code> gives and <code>xema highway join</code> takes, to pair two clusters. It works once, and expires.</li>
+<li><strong>Lending group</strong>: the agents a cluster is willing to lend. Being in a group only makes an agent lendable; it is separate from teams.</li>
+<li><strong>Lending rule</strong>: which lending group is lent to which of a peer's queues, at what hours, and within what limits.</li>
+<li><strong>Lending snapshot</strong>: what a cluster tells a peer it can lend right now. It is sent whole on every change and every minute. Not the same as the desk's snapshot.</li>
+<li><strong>Link cap</strong>: the most borrowed calls one peer may carry at once.</li>
+<li><strong>Lent agent</strong>: an agent working a call for another cluster. A <strong>borrowed call</strong> is a call that a lent agent answers.</li>
+<li><strong>Route token</strong>: the one-time code in a lent call's address. It tells the lending cluster which agent to ring.</li>
+</ul>
 <h2 id="call-records">Call records</h2>
 <ul>
 <li><strong>CDR</strong>: the permanent record of every call, which reports and billing read. It is kept as <strong>interaction records</strong>, <strong>call records</strong> and <strong>agent call records</strong>, linked to each other. A <strong>call record</strong> is one telephone leg, in or out.</li>
