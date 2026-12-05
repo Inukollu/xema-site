@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 434 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 437 of them, as xema <command> --help describes it.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 434 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 437 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1607,6 +1607,30 @@
 <p>Change a process: <code>xema process set Renewals allowListening=on</code>. What is not named is kept.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The process, by name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
+</ul>
+<h3 id="process-setting"><code>process setting</code></h3>
+<pre><code>xema process setting &lt;process&gt;
+</code></pre>
+<p>A process's own settings: what it states, what it runs with, and whether that comes from the process, the cluster or the default: <code>xema process setting Renewals</code>.</p>
+<ul>
+<li><code>&lt;process&gt;</code>: The process, by name.</li>
+</ul>
+<h3 id="process-setting-clear"><code>process setting clear</code></h3>
+<pre><code>xema process setting clear &lt;process&gt; &lt;setting&gt;
+</code></pre>
+<p>Stop a process stating its own value for a setting, so it takes the cluster's again: <code>xema process setting clear Renewals group/name</code>.</p>
+<ul>
+<li><code>&lt;process&gt;</code>: The process, by name.</li>
+<li><code>&lt;setting&gt;</code>: The setting, as group/name; <code>xema process setting Renewals</code> lists them.</li>
+</ul>
+<h3 id="process-setting-set"><code>process setting set</code></h3>
+<pre><code>xema process setting set &lt;process&gt; &lt;setting&gt; &lt;value&gt;
+</code></pre>
+<p>State a process's own value for a setting, over the cluster's: <code>xema process setting set Renewals group/name value</code>.</p>
+<ul>
+<li><code>&lt;process&gt;</code>: The process, by name.</li>
+<li><code>&lt;setting&gt;</code>: The setting, as group/name; <code>xema process setting Renewals</code> lists them.</li>
+<li><code>&lt;value&gt;</code>: What it is set to, as its kind takes it: a whole number for an integer, a number for a decimal, true or false for a switch, yyyy-MM-dd for a date, a time of day for a time, an ISO 8601 instant for an instant, and anything for text.</li>
 </ul>
 <h3 id="process-show"><code>process show</code></h3>
 <pre><code>xema process show &lt;process&gt;
