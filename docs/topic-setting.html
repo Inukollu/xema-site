@@ -155,6 +155,14 @@ is written.</p>
   the last caller it keeps waiting expect to wait, from 0.1 to 1. Not set, 0.5 applies.</li>
 </ul>
 <p>A process may state its own value for each of these, and it comes before the cluster's.</p>
+<h2 id="support">Support</h2>
+<ul>
+<li><strong>support/url</strong> is the page that "Get support" opens in Admin UI and Process Owner. It must be a full https
+  address. Not set, Xema's support booking page applies.</li>
+<li>A site or partner can point it at its own support page: <code>xema setting set support/url https://example.com/support</code>.</li>
+<li>To hide the link, clear it: <code>xema setting set support/url ""</code>. A cleared link stays hidden. It does not go back to
+  Xema's page.</li>
+</ul>
 <h2 id="upgrades">Upgrades</h2>
 <ul>
 <li><strong>upgrade/free-space-margin-percent</strong> is the share of a filesystem that <code>xema upgrade</code> keeps free, a whole number
@@ -174,7 +182,7 @@ is written.</p>
 <li><a href="commands.html#settings"><code>xema settings</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#support">Support</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

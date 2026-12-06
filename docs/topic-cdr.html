@@ -85,12 +85,12 @@
   <article class="prose">
 <h1 id="cdr">cdr</h1>
 <p>Xema writes a call detail record (CDR) for every call. Two settings shape it: CDR variables, which fill spare
-columns from channel variables, and a post-processing script, which runs after each record is written.</p>
+columns from call variables, and a post-processing script, which runs after each record is written.</p>
 <h2 id="cdr-variables">CDR variables</h2>
 <p>In addition to the standard fields (caller, time, duration, agent), the call record has spare columns that you
-can map to channel variables.</p>
+can map to call variables.</p>
 <ul>
-<li>Enter a channel variable name against a column. When a call ends, the variable's value is written to that
+<li>Enter a call variable name against a column. When a call ends, the variable's value is written to that
   column.</li>
 <li>The variable is set during the call, by an XApp, the dial plan or another step. The name must match exactly.</li>
 <li>Unmapped columns stay empty. Each column type shows the columns in use and one spare; when you fill the

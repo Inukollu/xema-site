@@ -93,7 +93,7 @@
 <li><strong>Console administrator</strong>: someone signed in at Xema Manager's sign-in page with an account of the server's operating system, or <code>xema</code> run as root on a node. A console administrator always has the Admin role.</li>
 <li><strong>Standby</strong>: a spare server that keeps a live copy of a shared part (the database, the cache or the message broker), ready to take over if the main one fails.</li>
 <li><strong>Backup</strong>: a copy of every database that holds data, the call records, and the files that can't be downloaded again. By default it is kept in /var/backups/xema.</li>
-<li><strong>Host updates</strong>: the operating system's own updates, under Xema's control. They are installed at night, and services restart only in the site's window or when asked, with Asterisk last and never during calls unless told.</li>
+<li><strong>Host updates</strong>: the operating system's own updates, under Xema's control. They are installed at night, and services restart only in the site's window or when asked, with the Switch last and never during calls unless told.</li>
 <li><strong>Host firewall</strong>: lets only the cluster's own servers reach the database, cache and broker ports. It is off until it's turned on.</li>
 </ul>
 <h2 id="releases-and-the-xema-command">Releases and the <code>xema</code> command</h2>
@@ -130,12 +130,12 @@
 <li><strong>Phone</strong>: an extension a device registers with, and that an agent takes calls on. It belongs to one <strong>phone group</strong>, which sets the listen and coach codes, the outbound trunk, the caller ID and recording.</li>
 <li><strong>Softphone</strong>: the agent's browser acting as their phone. A <strong>desk phone</strong> is a handset with its own device ID, written on the handset.</li>
 <li><strong>XApp</strong>: something a call can be handed to: a flow, a dataset lookup, a call counter, a JSON API, a dial-out or a custom app.</li>
-<li><strong>Flow</strong>: a call script built from <strong>blocks</strong>, each a named group of <strong>steps</strong> such as Answer, Playback, Menu or Queue. A flow is edited as a <strong>draft</strong> and <strong>published</strong> as a numbered <strong>version</strong>; calls only ever run on a published version. A Script step's <strong>script line</strong> goes into Asterisk exactly as written.</li>
+<li><strong>Flow</strong>: a call script built from <strong>blocks</strong>, each a named group of <strong>steps</strong> such as Answer, Playback, Menu or Queue. A flow is edited as a <strong>draft</strong> and <strong>published</strong> as a numbered <strong>version</strong>; calls only ever run on a published version. A Script step's <strong>script line</strong> runs on the call exactly as written.</li>
 <li><strong>JSON API</strong>: an XApp that calls a web service while the caller waits, and keeps values from the reply for the rest of the call.</li>
 <li><strong>CRM link</strong>: a web address on a queue that opens the caller's record in the customer's CRM for the agent.</li>
 <li><strong>Webhook</strong>: a request Xema sends to another system when something happens.</li>
 <li><strong>Template</strong>: the one way Xema fills in a customer's text, written <code>{{ name }}</code>, in JSON APIs, CRM links and webhooks. Names ignore case.</li>
-<li><strong>Dynamic audio</strong>: the old way a flow spoke text from a web service, through a script. <code>xema flow convert-audio</code> moves one flow at a time to FastAGI, which sends the text to the speech service as data, never through the shell. The node still needs that speech service.</li>
+<li><strong>Dynamic audio</strong>: the old way a flow spoke text from a web service, through a script. <code>xema flow convert-audio</code> moves one flow at a time to Xema's own speech step, which sends the text to the speech service as data, never through the shell. The node still needs that speech service.</li>
 <li><strong>Dataset</strong>: a list of numbers for a dialer, uploaded in batches. A dataset is archived, never deleted.</li>
 </ul>
 <h2 id="calls-and-agents">Calls and agents</h2>
@@ -198,7 +198,7 @@
 <li><strong>Copy</strong>: each node keeps its own copy of the call records. The <strong>primary</strong> is the one reports come from; the <strong>ha</strong> copy follows the primary, and the <strong>dr</strong> copy follows ha.</li>
 <li><strong>Dead letter</strong>: a call-record message the recorder couldn't read. It is kept whole instead of being lost, and <code>xema cdr recover</code> sends it back once it can be read.</li>
 <li><strong>Reconcile</strong>: checks a day of calls, agent calls and interactions in a backup copy against the copy it follows, and copies in any rows it lacks. It isn't the same as Metrics' day recount.</li>
-<li><strong>Disconnected by</strong>: who ended a call, as Asterisk reports it, or, when the Dialer ends an unanswered leg, the agent's line or the dialplan.</li>
+<li><strong>Disconnected by</strong>: who ended a call, as the server reports it, or, when the Dialer ends an unanswered leg, the agent's line or the call flow.</li>
 <li><strong>Spare columns</strong>: numbered columns on a call record that each site maps to its own call values. Values that aren't mapped are kept with the call too.</li>
 </ul>
 <h2 id="figures-and-screens">Figures and screens</h2>

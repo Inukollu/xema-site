@@ -95,9 +95,10 @@ status is the same as <code>xema status</code> on the server, and starting, stop
 </ul>
 <h2 id="before-you-stop-a-service">Before you stop a service</h2>
 <ul>
-<li><strong>Calls in progress may drop.</strong> Stopping or restarting Asterisk, AsterMQ or FastAGI affects live calls
-  immediately.</li>
-<li>The infrastructure services support the whole platform. Stopping MariaDB or RabbitMQ stops Xema as well.</li>
+<li><strong>Calls in progress may drop.</strong> Stopping or restarting a service that carries calls
+  affects live calls immediately.</li>
+<li>The infrastructure services support the whole platform. Stopping the database, the cache or the message broker
+  stops Xema as well.</li>
 <li>The Manager service serves Xema Manager, so it can be restarted from Xema Manager but not stopped. To stop it, use
   the command line on the server.</li>
 </ul>

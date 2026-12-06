@@ -101,16 +101,16 @@ Every phone belongs to a phone group, which sets what the phone can do.</p>
 <li>The phone's details show the device (SIP client and address) registered on the number and the agent
   currently signed in on it.</li>
 <li><strong>Registrations</strong> lists each server the phone is registered on: the contact address and port, the address
-  the server saw it from, the phone app, and whether that server's Asterisk can reach the phone, with the round
-  trip in milliseconds when it can. <strong>Not checked</strong> means Asterisk does not check that phone. A phone can register
+  the server saw it from, the phone app, and whether that server can reach the phone, with the round
+  trip in milliseconds when it can. <strong>Not checked</strong> means the server does not check that phone. A phone can register
   on any server.</li>
-<li>When no server can reach the phone, the page says so. No agent can sign in on a phone Asterisk cannot reach.</li>
+<li>When no server can reach the phone, the page says so. No agent can sign in on a phone no server can reach.</li>
 <li>A phone registered on more than one server is shown with a warning. No agent can use it until one registration
   is removed.</li>
 <li>The status refreshes every 15 seconds. The ring shows when the next refresh is due.</li>
 </ul>
 <h2 id="names">Names</h2>
-<p>A name may hold only ASCII letters, digits, <code>-</code> and <code>_</code>, because Asterisk reads it. Older names with other characters
+<p>A name may hold only ASCII letters, digits, <code>-</code> and <code>_</code>, because the server reads it. Older names with other characters
 are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each such character becomes <code>_</code>, as in <code>Sales Team 1</code> to
 <code>Sales_Team_1</code>. A clash gets <code>_2</code>. A renamed phone's device must register with its new number, and a transfer action that named it follows.</p>
 <h2 id="commands">Commands</h2>
