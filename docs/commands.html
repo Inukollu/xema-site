@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 445 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 450 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 445 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 450 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 445 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 450 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -681,6 +681,18 @@
 <pre><code>xema highway lending show
 </code></pre>
 <p>Print what this cluster lends and borrows through Highway, as JSON: its peers by id and name, its lending groups, its lending rules, and what each process and queue says about borrowing. Edit it and give it to <code>xema highway lending set</code>. Run it on a node with the highway role, as root.</p>
+<h3 id="highway-peers"><code>highway peers</code></h3>
+<pre><code>xema highway peers
+</code></pre>
+<p>List the clusters this one is paired with: each one's name, Highway id, nodes, whether its link is paused, its cap on borrowed calls and the lending rules that lend to it. No trunk password is shown. Run it on a node with the highway role, as root.</p>
+<h3 id="highway-unpair"><code>highway unpair</code></h3>
+<pre><code>xema highway unpair &lt;peer&gt;
+</code></pre>
+<p>Unpair a cluster: it is removed here with the lending rules that lend to it, and taken off every list of clusters a queue may borrow from. The other cluster is then told, so it unpairs this one too. Run it on a node with the highway role, as root.</p>
+<ul>
+<li><code>&lt;peer&gt;</code>: The paired cluster, by its name or its Highway id.</li>
+<li><code>--yes</code>: Do not ask before unpairing.</li>
+</ul>
 <h3 id="broker-queues"><code>broker queues</code></h3>
 <pre><code>xema broker queues
 </code></pre>
@@ -1349,10 +1361,10 @@
 <h3 id="cdr-script"><code>cdr script</code></h3>
 <pre><code>xema cdr script
 </code></pre>
-<p>The SQL run against the call records once a call is written: <code>xema cdr script</code>. <code>--set script.sql</code> replaces it, an empty file stops it, and <code>--try script.sql</code> runs a script once and undoes it, saying what it would have touched.</p>
+<p>The SQL run against the call records once a call is written: <code>xema cdr script</code>. <code>--set script.sql</code> replaces it, an empty file stops it, and <code>--try script.sql</code> checks a script and says whether it breaks a rule; it is never run.</p>
 <ul>
 <li><code>--set &lt;set&gt;</code>: A file whose SQL becomes the script.</li>
-<li><code>--try &lt;try&gt;</code>: A file whose SQL is tried and undone; nothing is kept.</li>
+<li><code>--try &lt;try&gt;</code>: A file whose SQL is checked; it is not run.</li>
 </ul>
 <h3 id="cdr-setup"><code>cdr setup</code></h3>
 <pre><code>xema cdr setup
@@ -1391,7 +1403,7 @@
 <li><code>--owner &lt;owner&gt;</code>: The account each converted cdr report is owned by, by user name. It must reach every process. Needed to apply a cdr report.</li>
 </ul>
 <h2 id="people">People</h2>
-<p>Agents, teams, skills, roles and processes, as the console sets them.</p>
+<p>Agents, teams, skills, roles and processes, as the console sets them, and what each person may do.</p>
 <p>What it is: <a href="topic-agent.html">agent</a></p>
 <h3 id="agents"><code>agents</code></h3>
 <pre><code>xema agents
@@ -1877,6 +1889,33 @@
 <p>One plan, every field, and what it forecasts: <code>xema plan show 3f9c2a</code>.</p>
 <ul>
 <li><code>&lt;plan&gt;</code>: The plan, by its id or the end of it.</li>
+</ul>
+<h3 id="access-grant"><code>access grant</code></h3>
+<pre><code>xema access grant &lt;user-name&gt; &lt;kind&gt; &lt;record&gt; &lt;permissions&gt;
+</code></pre>
+<p>Give a person permissions at one record: <code>xema access grant bsnl_kolkata queue KOL_NEW_SG queues.view,queues.live,queues.listen</code>. All of them or none, as Manager gives them.</p>
+<ul>
+<li><code>&lt;user-name&gt;</code>: The person's username.</li>
+<li><code>&lt;kind&gt;</code>: queue, dialer, team or agent.</li>
+<li><code>&lt;record&gt;</code>: The record: a queue, dialer or team by name, an agent by username.</li>
+<li><code>&lt;permissions&gt;</code>: The permissions, comma-separated.</li>
+</ul>
+<h3 id="access-list"><code>access list</code></h3>
+<pre><code>xema access list &lt;user-name&gt;
+</code></pre>
+<p>What a person holds: <code>xema access list bsnl_kolkata</code>. Each permission given to them directly at a queue, dialer, team or agent, then what their roles give, as Manager reports their reach by username.</p>
+<ul>
+<li><code>&lt;user-name&gt;</code>: The person's username.</li>
+</ul>
+<h3 id="access-revoke"><code>access revoke</code></h3>
+<pre><code>xema access revoke &lt;user-name&gt; &lt;kind&gt; &lt;record&gt; [&lt;permissions&gt;]
+</code></pre>
+<p>Take permissions away from a person at one record: <code>xema access revoke bsnl_kolkata queue KOL_NEW_SG</code>, every one given to them there, or only those named after it.</p>
+<ul>
+<li><code>&lt;user-name&gt;</code>: The person's username.</li>
+<li><code>&lt;kind&gt;</code>: queue, dialer, team or agent.</li>
+<li><code>&lt;record&gt;</code>: The record: a queue, dialer or team by name, an agent by username.</li>
+<li><code>[&lt;permissions&gt;]</code>: Only these, comma-separated; every one given there when left out.</li>
 </ul>
 <h2 id="calls">Calls</h2>
 <p>Trunks, numbers, queues, dialers and the flows a call takes.</p>

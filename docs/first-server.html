@@ -212,7 +212,7 @@ sudo xema upgrade
 <li><strong><code>xema migrate</code></strong> is for another version — a V1 server becoming V2, and later V2 becoming V3.</li>
 </ul>
 <p>After an upgrade, a flow that speaks text through <code>dynamic-audio.sh</code> keeps doing so. <code>xema flow convert-audio &lt;flow&gt;</code>
-moves it to FastAGI's speech, one flow at a time, as a new version you can restore from.</p>
+moves it to Xema's own speech, one flow at a time, as a new version you can restore from.</p>
 <p>Run <code>update</code> first: a release is applied by its own <code>xema</code>, and <code>upgrade</code> says so if this one is
 older. A <code>xema</code> that answers <code>update</code> with its list of commands is from before releases had version
 numbers, and cannot replace itself: run the installer once to replace it, then <code>update</code> and <code>upgrade</code>

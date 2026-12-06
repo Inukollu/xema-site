@@ -104,11 +104,11 @@ agent. A percent-encoded placeholder such as <code>%7B%7B%20CLI%20%7D%7D</code> 
 <li><code>{{ AGENTID }}</code>: also the agent's username, kept for compatibility with V1.</li>
 <li><code>{{ QUEUE }}</code>: the queue's name.</li>
 <li><code>{{ PHONEID }}</code>: the agent's phone.</li>
-<li><code>{{ UNIQUEID }}</code>: the caller's channel ID.</li>
+<li><code>{{ UNIQUEID }}</code>: the ID of the caller's side of the call.</li>
 </ul>
 <h2 id="call-variables">Call variables</h2>
-<p>Any channel variable set on the call before it reaches the agent can be used the same way, for example
-<code>{{ CIRCLEID }}</code>, or a variable set by the call flow such as <code>{{ ACCOUNT_NO }}</code>.</p>
+<p>Any call variable set before the call reaches the agent can be used the same way, for example <code>{{ CIRCLEID }}</code>, or
+one your flow sets, such as <code>{{ ACCOUNT_NO }}</code>.</p>
 <h2 id="rules">Rules</h2>
 <ul>
 <li>Names are not case-sensitive: <code>{{ cli }}</code> and <code>{{ CLI }}</code> are the same.</li>

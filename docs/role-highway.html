@@ -84,9 +84,10 @@
   </aside>
   <article class="prose">
 <h1 id="highway">Highway</h1>
-<p>Highway lets this cluster lend its agents to a paired cluster, and borrow theirs, queue by queue.</p>
-<p><strong>It is not ready yet.</strong> It keeps its settings and says who it is, but it cannot pair with another cluster, so it
-lends and borrows nothing. Putting it on a server changes no call.</p>
+<p>Highway lets this cluster lend its agents to a paired cluster, and borrow theirs, queue by queue. A caller waiting on
+one cluster can be answered by an agent of the other.</p>
+<p>Two clusters pair once, then each says what it lends and what it borrows. Every command below runs on a server with
+the Highway role, as root.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
 <pre><code class="language-bash">sudo xema node role add highway
 sudo xema node apply
@@ -95,18 +96,51 @@ sudo xema node apply
 shows it is not installed here, install it between the two:</p>
 <pre><code class="language-bash">sudo xema component install highway
 </code></pre>
+<h2 id="pairing-two-clusters">Pairing two clusters</h2>
+<p>On the first cluster, make a ticket:</p>
+<pre><code class="language-bash">sudo xema highway invite --out ticket.txt
+</code></pre>
+<p>Take <code>ticket.txt</code> to the second cluster, and join with it:</p>
+<pre><code class="language-bash">sudo xema highway join ticket.txt
+</code></pre>
+<p>The ticket works once and expires, and it is a password until then: keep it out of chat and email. Each cluster now
+holds the other as a peer.</p>
+<h3 id="clusters-on-separate-networks">Clusters on separate networks</h3>
+<p>When the two clusters cannot reach each other's servers directly, join their networks with a VPN, then tell Highway
+the address each Highway server has on it, before pairing:</p>
+<pre><code class="language-bash">sudo xema highway address &lt;address-on-the-vpn&gt; --node &lt;server&gt;
+sudo xema highway addresses        # every Highway server and the address peers are given
+</code></pre>
+<p><code>--clear</code> in place of an address gives peers the server's own address again. Only peers paired after a change are
+given the new address.</p>
+<h2 id="lending-and-borrowing">Lending and borrowing</h2>
+<p>What a cluster lends and borrows is one document: its lending groups (which agents it will lend), its lending rules
+(which group goes to which peer's queue, when, and within what limits), and what each process and queue says about
+borrowing.</p>
+<pre><code class="language-bash">sudo xema highway lending show &gt; lending.json
+# edit lending.json
+sudo xema highway lending set lending.json
+</code></pre>
+<p><code>lending set</code> replaces the whole document. Highway checks it first, names every problem it finds, and saves nothing
+until there are none. A lent agent who is offered a call and does not answer goes back to their own cluster.</p>
+<h2 id="peers">Peers</h2>
+<pre><code class="language-bash">sudo xema highway peers                 # every paired cluster, its servers, and its lending rules
+sudo xema highway unpair &lt;peer&gt;         # by name or id; asks first unless --yes
+</code></pre>
+<p>Unpairing removes the peer with its lending rules, then tells the other cluster. If the other cluster cannot be told,
+the command says so: unpair this cluster there too.</p>
 <h2 id="taking-it-off">Taking it off</h2>
 <pre><code class="language-bash">sudo xema node role remove highway
 sudo xema node apply
 </code></pre>
-<p>Its settings stay in the cluster's database, so putting it back finds them.</p>
+<p>Its settings and peers stay in the cluster's database, so putting it back finds them.</p>
 <h2 id="checking-it">Checking it</h2>
 <pre><code class="language-bash">xema node roles          # what this server should run, beside what it runs
 xema status              # every service on this server, running or not
 xema logs highway
 </code></pre>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#putting-it-on-a-server">Putting it on a server</a><a href="#taking-it-off">Taking it off</a><a href="#checking-it">Checking it</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#putting-it-on-a-server">Putting it on a server</a><a href="#pairing-two-clusters">Pairing two clusters</a><a href="#lending-and-borrowing">Lending and borrowing</a><a href="#peers">Peers</a><a href="#taking-it-off">Taking it off</a><a href="#checking-it">Checking it</a></nav>
 </main>
 <footer>
   <div class="wrap row">
