@@ -52,7 +52,7 @@
       "name": "Reporting",
       "base": "https://<your-server>/metrics/api",
       "auth": "token",
-      "blurb": "What the floor did, live and historic. The dashboards read these; so can you.",
+      "blurb": "Queues, agents and calls, live and historic. The dashboards read these; so can you.",
       "endpoints": [
         {
           "method": "GET",

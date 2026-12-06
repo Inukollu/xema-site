@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API — Xema</title>
 <meta name="description" content="A curated selection of the Xema HTTP APIs, with the exact curl for each.">
+<link rel="canonical" href="https://www.xema.in/api/">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="API — Xema">
+<meta property="og:description" content="A curated selection of the Xema HTTP APIs, with the exact curl for each.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   .ep { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: .7rem; background: var(--paper); overflow: hidden; }
   .ep > summary { display: flex; gap: .75rem; align-items: center; padding: .85rem 1rem; cursor: pointer; list-style: none; }
@@ -18,17 +23,17 @@
   .verb { font: 600 .72rem/1 ui-monospace, monospace; letter-spacing: .06em; padding: .38rem .5rem; border-radius: 6px; color: #fff; flex: none; }
   .verb.GET { background: #2e7d5b; } .verb.POST { background: #58407c; }
   .verb.PUT { background: #b26a00; } .verb.DELETE { background: #b3261e; }
-  .ep .p { font: 500 .95rem ui-monospace, monospace; color: var(--ink); }
+  .ep .p { font: 500 .95rem ui-monospace, monospace; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
   .ep .s { color: var(--muted); font-size: .9rem; margin-left: auto; text-align: right; }
   @media (max-width: 700px) { .ep .s { display: none; } }
-  .ep .body { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .9rem; }
+  .ep .body { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr); }
   .ep .body p { margin: 0; font-size: .95rem; }
   .lbl { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 640; }
   pre.snippet { background: var(--term); color: var(--term-ink); padding: .85rem 1rem; border-radius: 10px; overflow-x: auto; font-size: .85rem; margin: .35rem 0 0; }
   .try { display: grid; gap: .6rem; grid-template-columns: 1fr; background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; margin-bottom: 2rem; }
   @media (min-width: 720px) { .try { grid-template-columns: 1fr 1fr; } }
-  .try label { display: grid; gap: .3rem; font-size: .84rem; color: var(--muted); font-weight: 600; }
-  .try input { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: .92rem; }
+  .try label { min-width: 0; display: grid; gap: .3rem; font-size: .84rem; color: var(--muted); font-weight: 600; }
+  .try input { min-width: 0; width: 100%; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: .92rem; }
   .authtag { font-size: .74rem; padding: .18rem .45rem; border-radius: 5px; background: var(--wash-deep); color: var(--plum-deep); font-weight: 600; }
   .grouphead { margin: 2.6rem 0 1rem; }
   .grouphead p { margin: .4rem 0 0; color: var(--muted); font-size: .96rem; max-width: 68ch; }
@@ -38,17 +43,24 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="26" height="26"></picture>Xema</a>
-    <nav>
-      <a href="../#what">Product</a>
-      <a href="../docs/">Docs</a>
-      <a href="./" aria-current="page">API</a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product">Product</a>
+        <a href="../docs/">Docs</a>
+        <a href="./" aria-current="page">API</a>
+        <a href="mailto:support@xema.in">Contact</a>
+      </div>
       <a class="btn btn-primary" href="../#install">Install</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </header>
 
-<main class="wrap" style="padding:3rem 0 5rem">
+<main class="wrap" id="main" style="padding:3rem 0 5rem">
   <p class="eyebrow">API</p>
   <h1 style="font-size:clamp(2rem,4vw,2.9rem)">The parts worth automating.</h1>
   <p class="lede">
@@ -75,8 +87,8 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="22" height="22"></picture>Xema</a>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
     <span>by TechSudoku</span>
     <span class="spacer"></span>
     <a href="../docs/">Docs</a>
@@ -153,6 +165,7 @@ fetch('endpoints.json')
   document.getElementById(id).addEventListener('input', function () { if (DATA.groups.length) render(); });
 });
 </script>
+<script src="../assets/site.js" defer></script>
 
 </body>
 </html>

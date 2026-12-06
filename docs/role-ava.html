@@ -5,26 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ava — Xema docs</title>
 <meta name="description" content="Ava is the AI voice agent: it answers a caller itself, through an external AI provider, and passes on what">
+<link rel="canonical" href="https://www.xema.in/docs/role-ava.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="Ava — Xema docs">
+<meta property="og:description" content="Ava is the AI voice agent: it answers a caller itself, through an external AI provider, and passes on what">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="26" height="26"></picture>Xema</a>
-    <nav>
-      <a href="../#what">Product</a>
-      <a href="./" aria-current="page">Docs</a>
-      <a href="../api/">API</a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product">Product</a>
+        <a href="./" aria-current="page">Docs</a>
+        <a href="../api/">API</a>
+        <a href="mailto:support@xema.in">Contact</a>
+      </div>
       <a class="btn btn-primary" href="../#install">Install</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </header>
-<main class="wrap doc">
+<main class="wrap doc" id="main">
   <aside>
+    <details class="docnav" open>
+      <summary>Documentation menu</summary>
+      <nav class="navlist" aria-label="Documentation">
     <h4>Documentation</h4>
     <a href="./">Overview</a>
     <a href="first-server.html">Your first server</a>
@@ -59,6 +75,8 @@
     <a href="role-redis.html">Cache</a>
     <a href="role-asterisk.html">Phone system</a>
     <a href="role-host.html">Host</a>
+      </nav>
+    </details>
   </aside>
   <article class="prose">
 <h1 id="ava">Ava</h1>
@@ -93,13 +111,15 @@ sudo xema node restart ava --node &lt;server&gt;  # on another one
   </article>
 </main>
 <footer>
-  <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="22" height="22"></picture>Xema</a>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
     <span>by TechSudoku</span>
     <span class="spacer"></span>
+    <a href="./">Docs</a>
     <a href="../api/">API</a>
     <a href="mailto:support@xema.in">support@xema.in</a>
   </div>
 </footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

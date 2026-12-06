@@ -3,248 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xema — the contact centre platform you run yourself</title>
-<meta name="description" content="Contact centre software you run yourself. Skills-based routing, IVR, outbound dialers, a browser-based agent desktop, live wallboards and reporting — with no per-seat licence.">
+<title>Xema — contact centre software you run on your own servers</title>
+<meta name="description" content="Skills-based queues, call flows, outbound dialers, AI voice agents, a browser-based agent desk, live wallboards and reporting. Installed with one command on your own Ubuntu servers, with no per-seat licence.">
+<link rel="canonical" href="https://www.xema.in/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
-<meta property="og:title" content="Xema — the contact centre platform you run yourself">
-<meta property="og:description" content="Queues, agents, dialers and reporting on servers you control. One command to install.">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="Xema — contact centre software you run on your own servers">
+<meta property="og:description" content="Queues, dialers, AI voice agents, a browser agent desk and live reporting, on servers you control. One command to install.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.xema.in/">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Xema","applicationCategory":"BusinessApplication","operatingSystem":"Ubuntu 24.04 or later","url":"https://www.xema.in/","publisher":{"@type":"Organization","name":"TechSudoku","email":"support@xema.in"}}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><picture><source srcset="assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo.svg" alt="" width="26" height="26"></picture>Xema</a>
-    <nav>
-      <a href="#what">Product</a>
-      <a href="#agents">For agents</a>
-      <a href="#scale">Scale</a>
-      <a href="docs/">Docs</a>
-      <a href="api/">API</a>
+    <a class="brand" href="/"><picture><source srcset="assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="#product">Product</a>
+        <a href="#deploy">Deployment</a>
+        <a href="docs/">Docs</a>
+        <a href="api/">API</a>
+        <a href="mailto:support@xema.in">Contact</a>
+      </div>
       <a class="btn btn-primary" href="#install">Install</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Contact centre software</p>
-    <h1>The contact centre platform you run yourself.</h1>
-    <p class="lede">
-      Queues, agents, dialers, recordings and reporting — on servers you control, with the call
-      flows your operation actually uses. No per-seat licence counting your agents, and no third
-      party between you and your calls.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#install">Install on a server</a>
-      <a class="btn btn-ghost" href="docs/">Read the docs</a>
-    </div>
-  </div>
-</section>
-
-<section class="tinted" id="what">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">What it is</p>
-      <h2>Everything a contact centre runs on, in one place.</h2>
-      <p class="lede">
-        Inbound and outbound, the agent's screen, the supervisor's view and the numbers you report
-        on afterwards — one product rather than four that have to be made to agree.
-      </p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h11"/></svg>Queues that choose</h3>
-        <p>Callers are matched to agents on skills, not just on who is free. Wrap-up, pauses and
-        ring-no-answer are handled by the queue rather than by whoever remembers to.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H7l-3 3z"/></svg>Call flows</h3>
-        <p>Menus, prompts, business hours and callbacks, drawn as a flow. Look a caller up in your
-        own data, or ask your systems a question, before anybody answers.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Outbound dialing</h3>
-        <p>Dialers dial from your own datasets at a pace you set, and hand answered calls to the
-        same queues and the same agents as everything else.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>Live and historic</h3>
-        <p>Wallboards for the cluster, and call records with the recording attached. Answered,
-        abandoned, service level and every agent's day — kept as data you can export, not a
-        screenshot of a dashboard.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5"/></svg>Your servers</h3>
-        <p>A cloud instance, a machine in your own rack, or a rack of them. Your recordings and your
-        customers' details stay where you put them, under whichever rules you answer to.</p>
-      </div>
-      <div class="card">
-        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 11V8a5 5 0 0110 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/></svg>Integrations</h3>
-        <p>Screen-pop your CRM the moment a call connects, and drive the rest from an API — so the
-        agent works in one window instead of three.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="agents">
-  <div class="wrap split">
+  <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">For agents</p>
-      <h2>A phone in the browser, and nothing to install.</h2>
-      <p>
-        Agents sign in to a web page and take calls through it. Nothing to install on their machine,
-        no handset to configure, and no particular desk they have to be sitting at — a browser and a
-        headset is the whole of it.
+      <p class="eyebrow">Contact centre software</p>
+      <h1>Run your contact centre on your own servers.</h1>
+      <p class="lede">
+        Inbound queues, outbound dialers, AI voice agents, a browser-based agent desk and live
+        reporting — one product, installed on machines you control. No per-seat licence.
       </p>
-      <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Hold, transfer, conference and hang up, beside the customer's record.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Breaks that a supervisor can see, with wrap-up time the queue enforces.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Dispositions, call history and missed calls, per agent.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Barge, whisper and coaching for whoever is running the cluster.</li>
-      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">Install on a server <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:support@xema.in?subject=Xema%20evaluation">Talk to us</a>
+      </div>
+      <p class="hero-note">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Ubuntu 24.04 or later</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Up in about ten minutes</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Any SIP carrier</span>
+      </p>
     </div>
 
-    <div class="shot" role="img" aria-label="The agent screen: a live call with hold and transfer controls, and the agent's day.">
-      <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Agent — Priya S.</span></div>
+    <div class="shot" role="img" aria-label="The agent desk during a call: the caller, their details from the CRM, call controls, and the agent's day so far.">
+      <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Agent desk</span><span class="shot-url">xema.example.com</span></div>
       <div class="shot-body">
         <div class="agentbar">
-          <span class="pill pill-live"><i class="blip"></i>On call · 02:14</span>
-          <span class="pill pill-idle">Sales · queue</span>
-          <span class="pill pill-idle">+91 98••• ••234</span>
+          <span class="pill pill-live"><i class="blip"></i>On call</span>
+          <span class="pill pill-plum">Support · Hindi</span>
+          <span class="who">Priya S.</span>
         </div>
-        <div class="rows">
-          <div class="row"><b>Hold</b><span>F2</span><span>—</span></div>
-          <div class="row"><b>Transfer to queue</b><span>F3</span><span>—</span></div>
-          <div class="row"><b>Conference</b><span>F4</span><span>—</span></div>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>28</b><span>Handled</span></div>
-          <div class="stat"><b>4:12</b><span>Avg handle</span></div>
-          <div class="stat"><b>96%</b><span>Answered</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tinted">
-  <div class="wrap split flip">
-    <div>
-      <p class="eyebrow">For the cluster</p>
-      <h2>What is happening, while it happens.</h2>
-      <p>
-        The number on the wallboard and the number in the report are the same number — so a
-        conversation about yesterday does not turn into a conversation about whose figures are right.
-      </p>
-      <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Waiting, longest wait, answered and abandoned, per queue.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Who is ready, on a call, in wrap or on a break — and for how long.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Service level against a target you set per queue.</li>
-      </ul>
-    </div>
-
-    <div class="shot" role="img" aria-label="A wallboard: calls per hour, and the state of each queue.">
-      <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Live view — Cluster</span></div>
-      <div class="shot-body">
-        <div class="stats">
-          <div class="stat"><b>7</b><span>Waiting</span></div>
-          <div class="stat"><b>0:42</b><span>Longest</span></div>
-          <div class="stat"><b>31</b><span>Ready</span></div>
-          <div class="stat"><b>91%</b><span>SLA</span></div>
-        </div>
-        <div class="bars" aria-hidden="true">
-          <i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i>
-          <i style="height:71%"></i><i style="height:88%"></i><i style="height:64%"></i>
-          <i style="height:79%"></i><i style="height:57%"></i><i style="height:41%"></i>
-          <i style="height:63%"></i><i style="height:96%"></i><i style="height:73%"></i>
-        </div>
-        <div class="rows">
-          <div class="row"><b>Sales</b><span>4 waiting</span><span class="pill pill-live"><i class="blip"></i>live</span></div>
-          <div class="row"><b>Support</b><span>3 waiting</span><span class="pill pill-live"><i class="blip"></i>live</span></div>
-          <div class="row"><b>Collections</b><span>0 waiting</span><span class="pill pill-wrap">wrap</span></div>
+        <div class="desk">
+          <div class="panel">
+            <p class="panel-h">Caller</p>
+            <div class="caller">
+              <span class="avatar">RK</span>
+              <div><b>Rahul Kumar</b><span>+91 98••• ••234</span></div>
+              <span class="timer">02:14</span>
+            </div>
+            <dl class="kv">
+              <dt>Account</dt><dd>Prepaid · since 2021</dd>
+              <dt>Last call</dt><dd>3 days ago, with you</dd>
+              <dt>Queue wait</dt><dd>0:18</dd>
+            </dl>
+            <div class="actions">
+              <span class="act">Hold</span><span class="act">Transfer</span><span class="act">Conference</span><span class="act end">End</span>
+            </div>
+          </div>
+          <div class="panel">
+            <p class="panel-h">Today</p>
+            <div class="day">
+              <div class="metric"><span>Handled</span><b>28</b></div>
+              <div class="metric"><span>Avg handle</span><b>4:12</b></div>
+              <div class="metric"><span>Talk time</span><b>1h 52m</b></div>
+              <div class="metric"><span>Breaks</span><b>24m</b></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="scale">
+<div class="facts" aria-label="At a glance">
+  <div class="wrap">
+    <div class="fact"><b>Your servers</b><span>Cloud or on-premises</span></div>
+    <div class="fact"><b>No per-seat licence</b><span>Grow without counting agents</span></div>
+    <div class="fact"><b>One to many servers</b><span>Same product throughout</span></div>
+    <div class="fact"><b>Open API</b><span>Call control and reporting</span></div>
+  </div>
+</div>
+
+<section id="product">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Scale</p>
-      <h2>Ten seats or a thousand, without starting again.</h2>
+      <p class="eyebrow">Product</p>
+      <h2>Everything a contact centre needs, in one product.</h2>
       <p class="lede">
-        The same product runs a single team and a cluster spread across buildings. Growing means
-        adding capacity, not migrating to a different edition and rebuilding what you already
-        configured.
+        Routing, the agent's screen, the supervisor's view and the reports all read from the same
+        data, so the figures always agree.
       </p>
     </div>
-    <div class="grid">
-      <div class="card">
-        <h3>One cluster, several locations</h3>
-        <p>Agents in different offices share the same queues, the same reporting and the same
-        supervisors. Where somebody is sitting stops being an operational question.</p>
+
+    <div class="feature">
+      <div>
+        <h2>Queues that route on skill.</h2>
+        <p>
+          Each queue asks for the skills a call needs — a language, a product line — and only agents
+          with all of them take its calls. When queues compete for the same agent, the more important
+          queue is served first.
+        </p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sticky agents: a returning caller reaches the agent they spoke to last.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Hold music, announcements, and keys a waiting caller can press to ask for a callback.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Wrap-up time, service-level and handle-time targets set per queue.</li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>Built to keep answering</h3>
-        <p>Capacity is spread across machines, so losing one does not take the phones down with it
-        and maintenance does not have to wait for a quiet weekend.</p>
+      <div class="shot" role="img" aria-label="A call flow: business hours checked, a menu offered, the caller looked up, then queued for support.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Flow — Main line</span><span class="shot-url">Published v12</span></div>
+        <div class="shot-body">
+          <div class="block-h"><b>First block</b><span>4 steps</span></div>
+          <div class="flow">
+            <div class="step"><span class="n">1</span><b>Time of day</b><span>mon-sat · 09:00-20:00</span></div>
+            <div class="step branch"><span class="n">↳</span><b>Closed</b><span>Closed message</span></div>
+            <div class="step"><span class="n">2</span><b>Dataset lookup</b><span>Caller's account by CLI</span></div>
+            <div class="step"><span class="n">3</span><b>Menu</b><span>1 Sales · 2 Support</span></div>
+            <div class="step"><span class="n">4</span><b>Queue</b><span>Support · skill Hindi</span></div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>No per-seat licence</h3>
-        <p>Add agents to a dialer and take them off afterwards. What it costs to run is what your
-        servers cost, not what your headcount does.</p>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h2>Live view and reports that agree.</h2>
+        <p>
+          Wallboards show every queue and every agent as it happens. Reports in Data Portal count the
+          same calls the same way, so a figure on screen today is the figure in the report tomorrow.
+        </p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Waiting, longest wait, answered, abandoned and service level, per queue.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>A staffing forecast for every 15 minutes, from the weeks before.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Standard and custom reports, exported as a spreadsheet.</li>
+        </ul>
       </div>
+      <div class="shot" role="img" aria-label="A wallboard: callers waiting, longest wait, agents ready and service level, calls per hour, and the state of each queue.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Live View</span><span class="shot-url">Today</span></div>
+        <div class="shot-body">
+          <div class="stats">
+            <div class="stat"><b>7</b><span>Waiting</span></div>
+            <div class="stat"><b>0:42</b><span>Longest wait</span></div>
+            <div class="stat"><b>31</b><span>Ready</span></div>
+            <div class="stat good"><b>91%</b><span>Service level</span></div>
+          </div>
+          <div>
+            <div class="bars" aria-hidden="true">
+              <i style="height:30%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:74%"></i>
+              <i style="height:88%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:70%"></i>
+              <i style="height:84%"></i><i style="height:96%"></i><i class="now" style="height:66%"></i><i style="height:0"></i>
+            </div>
+            <div class="axis" aria-hidden="true"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Queue</th><th class="num">Waiting</th><th class="num">Answered</th><th class="num">SLA</th></tr></thead>
+            <tbody>
+              <tr><td>Sales</td><td class="num">4</td><td class="num">312</td><td class="num">89%</td></tr>
+              <tr><td>Support</td><td class="num">3</td><td class="num">486</td><td class="num">93%</td></tr>
+              <tr><td>Collections</td><td class="num">0</td><td class="num">158</td><td class="num">96%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h2>AI voice agents in the same flow.</h2>
+        <p>
+          An AI agent can answer a caller, hold a natural conversation in the caller's language, and
+          call your own systems to look things up. When it is done, or the caller presses a key, the
+          call carries on through your flow — to a queue, an agent, or wherever you send it.
+        </p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Uses your JSON APIs and MCP servers as tools.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>OpenAI, Azure OpenAI, or a speech service on your own network.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>The full transcript is kept with the call record.</li>
+        </ul>
+      </div>
+      <div class="shot" role="img" aria-label="An AI agent conversation: the caller asks for their balance, the agent looks it up through a tool and answers.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">AI agent — Balance enquiries</span><span class="shot-url">Transcript</span></div>
+        <div class="shot-body">
+          <div class="chat">
+            <div class="msg caller-msg">Hi, what's left on my prepaid plan?</div>
+            <div class="tool">get_balance(cli = "+91 98••• ••234")</div>
+            <div class="msg ava">You have ₹412 and 6 GB left, valid until 14 December. Would you like to recharge?</div>
+            <div class="msg caller-msg">No, that's fine. Thanks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caps" style="margin-top:clamp(4rem,9vw,6rem)">
+      <div class="cap"><h3>Outbound dialers</h3><p>Dial uploaded lists at the pace and hours you set, and hand answered calls to the same queues and agents.</p></div>
+      <div class="cap"><h3>Agent desk in the browser</h3><p>Agents take calls in a web page with a headset. Hold, transfer, conference, breaks and wrap-up.</p></div>
+      <div class="cap"><h3>Listen and coach</h3><p>Supervisors listen to live calls and coach the agent, within the permissions each team allows.</p></div>
+      <div class="cap"><h3>Recordings</h3><p>Record calls per queue, and find a recording from its call record.</p></div>
+      <div class="cap"><h3>CRM screen-pop</h3><p>Open the caller's record in your CRM the moment a call is offered to an agent.</p></div>
+      <div class="cap"><h3>Webhooks and API</h3><p>Send events to your systems, and drive calls and read reports over HTTP.</p></div>
+      <div class="cap"><h3>Processes and roles</h3><p>Group agents, queues and dialers by line of business, with owners and permissions for each.</p></div>
+      <div class="cap"><h3>Languages</h3><p>Prompts recorded per language, and calls switched between them in the flow.</p></div>
+      <div class="cap"><h3>Any SIP carrier</h3><p>Connect your carriers' trunks and route each number to a flow, a queue or an AI agent.</p></div>
     </div>
   </div>
 </section>
 
-<section class="tinted" id="install">
+<section class="tinted" id="deploy">
   <div class="wrap">
     <div class="section-head">
+      <p class="eyebrow">Deployment</p>
+      <h2>Start on one server. Add more when you need them.</h2>
+      <p class="lede">
+        The same software runs a small team on one machine and a large operation across many.
+        Growing means adding a server, not migrating to a different edition.
+      </p>
+    </div>
+    <div class="shapes">
+      <div class="shape">
+        <svg viewBox="0 0 240 92" aria-hidden="true">
+          <rect class="sv-key" x="90" y="18" width="60" height="56" rx="10"/>
+          <path class="sv-link" d="M100 36h40M100 46h40M100 56h28"/>
+        </svg>
+        <h3>One server</h3>
+        <p>Calls, queues, agents, recordings and reports on a single machine. Where almost everyone starts.</p>
+        <span class="tag">Most installations</span>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 240 92" aria-hidden="true">
+          <rect class="sv-ring" x="22" y="8" width="196" height="76" rx="14"/>
+          <rect class="sv-key" x="40" y="24" width="44" height="44" rx="8"/>
+          <rect class="sv-node" x="98" y="24" width="44" height="44" rx="8"/>
+          <rect class="sv-node" x="156" y="24" width="44" height="44" rx="8"/>
+          <path class="sv-link" d="M84 46h14M142 46h14"/>
+        </svg>
+        <h3>One cluster, several servers</h3>
+        <p>More capacity for the same contact centre. A call on any server reaches an agent on any other.</p>
+        <span class="tag">When one machine is not enough</span>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 240 92" aria-hidden="true">
+          <rect class="sv-ring" x="10" y="12" width="92" height="68" rx="12"/>
+          <rect class="sv-key" x="34" y="26" width="44" height="40" rx="8"/>
+          <rect class="sv-ring" x="138" y="12" width="92" height="68" rx="12"/>
+          <rect class="sv-key" x="162" y="26" width="44" height="40" rx="8"/>
+          <path class="sv-gap" d="M102 46h36"/>
+        </svg>
+        <h3>Several clusters</h3>
+        <p>Separate locations that each keep answering their own calls if the link between them drops.</p>
+        <span class="tag">Separate cities or operations</span>
+      </div>
+    </div>
+    <p class="links-row"><a href="docs/multi-site.html">How clusters work →</a><a href="docs/roles.html">What each server can run →</a></p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap install-grid">
+    <div>
       <p class="eyebrow">Install</p>
       <h2>One command on a fresh Ubuntu server.</h2>
-      <p class="lede">
-        Evaluate it on a machine of your own this afternoon. One command puts it there. Ubuntu 24.04
-        or later.
+      <p class="lede">Evaluate it on a machine of your own this afternoon.</p>
+      <ol class="steps">
+        <li><div><b>Install</b><span>Puts the software on the machine and stops.</span></div></li>
+        <li><div><b>Initialise</b><span><code>sudo xema init</code> sets up the database and starts every service.</span></div></li>
+        <li><div><b>Configure</b><span>Open the admin pages and add a number, a queue and an agent.</span></div></li>
+      </ol>
+      <p class="links-row">
+        <a href="docs/first-server.html">Your first server</a>
+        <a href="docs/from-v1.html">Moving from V1</a>
+        <a href="docs/dev-builds.html">Dev builds</a>
       </p>
     </div>
-
-    <div class="install">
-      <span class="dollar">$</span>
-      <code id="cmd">curl -fsSL https://www.xema.in/install-xema.sh | sudo bash</code>
-      <button class="copy" type="button" data-copy="#cmd">Copy</button>
+    <div>
+      <div class="install">
+        <span class="dollar">$</span>
+        <code id="cmd">curl -fsSL https://www.xema.in/install-xema.sh | sudo bash</code>
+        <button class="copy" type="button" data-copy="#cmd">Copy</button>
+      </div>
+      <div class="terminal" style="margin-top:1rem" aria-hidden="true">
+        <div class="terminal-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>ubuntu@xema-01</span></div>
+        <div class="terminal-body">
+          <span class="line"><span class="p">$ </span>sudo xema init</span>
+          <span class="line c"># database, cluster of one, every role, started</span>
+          <span class="line"><span class="p">$ </span>sudo xema setting set locale/country IN</span>
+          <span class="line"><span class="p">$ </span>xema status</span>
+          <span class="line c"># every service, and what it is running</span>
+        </div>
+      </div>
     </div>
-
-    <p style="margin-top:1.4rem">
-      <a href="docs/first-server.html">Your first server</a> ·
-      <a href="docs/multi-site.html">A cluster of several servers</a> ·
-      <a href="docs/from-v1.html">Moving a V1 server to V2</a> ·
-      <a href="docs/dev-builds.html">Dev builds</a>
-    </p>
   </div>
 </section>
 
-<section>
-  <div class="wrap" style="text-align:center">
-    <h2>Talk to us about your operation.</h2>
-    <p class="lede" style="margin-inline:auto">
-      Xema is built by TechSudoku in India, for contact centre operators. We are happy to help with
-      an evaluation.
-    </p>
-    <p style="margin-top:1.8rem">
-      <a class="btn btn-primary" href="mailto:support@xema.in">support@xema.in</a>
-    </p>
+<section class="cta">
+  <div class="wrap">
+    <div class="box">
+      <h2>Talk to us about your operation.</h2>
+      <p class="lede">
+        Xema is built in India by TechSudoku, for contact centre operators. We can help you plan an
+        evaluation and size your servers.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:support@xema.in?subject=Xema%20evaluation">Email support@xema.in</a>
+        <a class="btn btn-ghost" href="docs/">Read the docs</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -252,27 +346,28 @@
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="/"><picture><source srcset="assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo.svg" alt="" width="22" height="22"></picture>Xema</a>
-    <span>by TechSudoku</span>
-    <span class="spacer"></span>
-    <a href="docs/">Docs</a>
-    <a href="api/">API</a>
-    <a href="mailto:support@xema.in">support@xema.in</a>
+    <div class="foot">
+      <div>
+        <a class="brand" href="/"><picture><source srcset="assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+        <p>Contact centre software you run on your own servers.</p>
+      </div>
+      <div>
+        <p class="foot-h">Product</p>
+        <ul><li><a href="#product">Features</a></li><li><a href="#deploy">Deployment</a></li><li><a href="#install">Install</a></li></ul>
+      </div>
+      <div>
+        <p class="foot-h">Developers</p>
+        <ul><li><a href="docs/">Documentation</a></li><li><a href="docs/commands.html">Commands</a></li><li><a href="api/">API</a></li></ul>
+      </div>
+      <div>
+        <p class="foot-h">Company</p>
+        <ul><li><a href="mailto:support@xema.in">support@xema.in</a></li></ul>
+      </div>
+    </div>
+    <div class="legal"><span>© TechSudoku</span><span>Made in India</span></div>
   </div>
 </footer>
 
-<script>
-document.querySelectorAll('.copy').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var text = document.querySelector(button.dataset.copy).textContent.trim();
-    navigator.clipboard.writeText(text).then(function () {
-      var was = button.textContent;
-      button.textContent = 'Copied';
-      setTimeout(function () { button.textContent = was; }, 1400);
-    });
-  });
-});
-</script>
-
+<script src="assets/site.js" defer></script>
 </body>
 </html>
