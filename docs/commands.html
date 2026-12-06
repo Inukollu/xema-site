@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 443 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 445 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 443 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 445 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 443 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 445 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -641,6 +641,21 @@
 <li><code>--to &lt;to&gt;</code>: The node to move to, by name. Needed where more than one other node holds the bff role.</li>
 <li><code>--yes</code>: Do not ask before moving it.</li>
 </ul>
+<h3 id="highway-address"><code>highway address</code></h3>
+<pre><code>xema highway address [&lt;host&gt;]
+</code></pre>
+<p>Set where peers reach a Highway node, when they cannot reach its cluster address: its address on a VPN that joins the two clusters. Calls cross as plain SIP, so not a public address. Only peers paired after this are given it. Run it on a node with the highway role, as root.</p>
+<ul>
+<li><code>[&lt;host&gt;]</code>: The host name or address peers connect to. Leave it out with --clear.</li>
+<li><code>--node &lt;node&gt;</code>: The Highway node, by name; this one when not given.</li>
+<li><code>--port &lt;port&gt;</code>: Where peers reach the node's HTTPS for Highway.</li>
+<li><code>--sip-port &lt;sip-port&gt;</code>: Where peers reach the node's Highway SIP listener.</li>
+<li><code>--clear</code>: Give peers the node's cluster address again.</li>
+</ul>
+<h3 id="highway-addresses"><code>highway addresses</code></h3>
+<pre><code>xema highway addresses
+</code></pre>
+<p>List this cluster's Highway nodes and where peers are told to reach each: its own advertised address, or its cluster address when it has none. Run it on a node with the highway role, as root.</p>
 <h3 id="highway-invite"><code>highway invite</code></h3>
 <pre><code>xema highway invite
 </code></pre>
