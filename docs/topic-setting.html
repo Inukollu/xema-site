@@ -149,10 +149,8 @@ is written.</p>
 <li>Before it writes anything, <code>xema upgrade</code> estimates what its backup and its releases will write on each
   filesystem. It stops where the free space is less than that, plus the larger of the two margins. It names the
   filesystem, and it deletes nothing. <code>xema upgrade --dry-run</code> shows the estimate and the verdict for each one.</li>
-<li><strong>upgrade/backups-kept</strong> is how many of its own backups <code>xema upgrade</code> keeps on the node that takes them, a whole
-  number from 1 to 1,000. Not set, 3 applies. Once an upgrade succeeds, it removes its older backups and names each
-  one. It never removes a backup it did not take, and removes nothing after an upgrade that failed.
-  <code>xema upgrade --dry-run</code> lists what would be removed.</li>
+<li><code>xema upgrade</code> never deletes a backup. When there is not enough room, it stops and lists every backup with its size,
+  date and state, so you can choose what to remove. <code>sudo xema backup prune --keep N</code> removes all but the newest N.</li>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>
