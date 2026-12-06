@@ -77,7 +77,7 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
@@ -97,7 +97,7 @@ xema flags set &lt;switch&gt;=on       # turn one on (off, true, false, yes and 
 turned on again with <code>xema flags set</code>. Run <code>xema flags</code> before upgrading and note what is on.</p>
 <h2 id="queue-recovery">Queue recovery</h2>
 <p>There is no switch for this. When the queue service restarts while callers are waiting (during an upgrade, after a
-crash, or when its connection to the phone system drops and comes back), each waiting caller goes back into the queue
+crash, or when its connection to the server drops and comes back), each waiting caller goes back into the queue
 they were in, in the place they had, and their waiting time carries on from when they first joined.</p>
 <p>A caller goes back to the call flow that put them in the queue only when Xema cannot tell which queue they were in, or
 when they joined it. A caller whose call an agent had already answered is left to be connected to that agent. A caller

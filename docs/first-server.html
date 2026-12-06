@@ -77,7 +77,7 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
@@ -133,7 +133,7 @@ it does not switch anything on — those are yours, and they are the next two co
 <li>fetches every part of Xema this server will run;</li>
 <li>makes the server a <strong>cluster of one</strong>, named after the machine (<code>--cluster &lt;name&gt;</code> names it
   yourself), holding every role;</li>
-<li>gives the machine its own passwords for the phone system's control interfaces;</li>
+<li>gives the machine its own passwords for the system's control interfaces;</li>
 <li>starts everything, and restarts only what is running an older build or older settings.</li>
 </ul>
 <p>It finds the server's address on its local network — how other servers would reach this one —
@@ -184,7 +184,7 @@ first queue and your first agent.</p>
 <h2 id="keep-a-backup">Keep a backup</h2>
 <pre><code class="language-bash">sudo xema backup
 </code></pre>
-<p>Every database, and the files that cannot be downloaded again — settings, the phone system's
+<p>Every database, and the files that cannot be downloaded again — settings, the call
 configuration, the web server's — in one folder per run under <code>/var/backups/xema/</code>, a folder inside
 it for each: <code>mariadb</code>, <code>xema</code>, <code>asterisk</code>, <code>nginx</code>, <code>systemd</code>. A file archive restores with
 <code>tar -xzf &lt;archive&gt; -C /</code>. Call recordings are not included; copy them separately.</p>

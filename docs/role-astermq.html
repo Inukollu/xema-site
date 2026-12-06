@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AsterMQ — Xema docs</title>
-<meta name="description" content="AsterMQ carries the phone system's events on its server to the rest of the cluster.">
+<meta name="description" content="AsterMQ carries the call events on its server to the rest of the cluster.">
 <link rel="canonical" href="https://www.xema.in/docs/role-astermq.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="AsterMQ — Xema docs">
-<meta property="og:description" content="AsterMQ carries the phone system's events on its server to the rest of the cluster.">
+<meta property="og:description" content="AsterMQ carries the call events on its server to the rest of the cluster.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -77,18 +77,18 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
   </aside>
   <article class="prose">
 <h1 id="astermq">AsterMQ</h1>
-<p>AsterMQ carries the phone system's events on its server to the rest of the cluster. Every other service
+<p>AsterMQ carries the call events on its server to the rest of the cluster. Every other service
 learns what happened on a call through it.</p>
 <p><strong>Given automatically to a server that carries a trunk.</strong> When a trunk is assigned to a server
-(<code>sudo xema trunk assign &lt;trunk&gt; --node &lt;server&gt;</code>), that server is given every service a phone system's
-server runs, this one among them. It is given once and kept: unassigning the server's last trunk does not take
+(<code>sudo xema trunk assign &lt;trunk&gt; --node &lt;server&gt;</code>), that server is given every service a server
+that carries calls runs, this one among them. It is given once and kept: unassigning the server's last trunk does not take
 it away again. <code>xema node service remove</code> does.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
 <pre><code class="language-bash">sudo xema node service add astermq

@@ -77,7 +77,7 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
@@ -103,6 +103,19 @@ answered calls to a queue's agents.</p>
 <li>If the Dialer service does not answer, the page says so rather than showing every dialer as idle.</li>
 <li><code>xema dialers status</code> shows the same for every dialer: dialing, waiting and why, outside its hours, or stopped.</li>
 </ul>
+<h2 id="now">Now</h2>
+<p>A running dialer's page shows its figures as they change, to anyone allowed to see dialers live:</p>
+<ul>
+<li><strong>Calls a minute</strong>: the calls it placed in the last minute, of the number it aimed for.</li>
+<li><strong>Waiting to dial</strong>: the numbers it still has to call in this run. An agentless dialer does not show it.</li>
+<li><strong>Placed this run</strong>: the calls it has placed since it was last started, answered or not. It starts again from
+  nought when the dialer is restarted, so it is not a count for the day.</li>
+<li><strong>Dropped calls</strong>: for a predictive dialer, the share of answered calls that found no free agent, once it has
+  enough answered calls to measure.</li>
+<li>A predictive dialer also says what paced it, and when it is holding itself back to keep dropped calls down.</li>
+</ul>
+<p>When a list has made its last redial pass (number 999), the page says so. Its numbers are not dialled again until a
+new list is loaded.</p>
 <h2 id="dialing">Dialing</h2>
 <ul>
 <li>Pace depends on the type. For an agentless dialer it is the calls placed each minute. For a power dialer it
@@ -171,7 +184,7 @@ are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each suc
 <li><a href="commands.html#dialers-status"><code>xema dialers status</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#status">Status</a><a href="#dialing">Dialing</a><a href="#dialing-hours">Dialing hours</a><a href="#datasets">Datasets</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#status">Status</a><a href="#now">Now</a><a href="#dialing">Dialing</a><a href="#dialing-hours">Dialing hours</a><a href="#datasets">Datasets</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

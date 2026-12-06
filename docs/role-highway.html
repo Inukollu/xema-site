@@ -77,7 +77,7 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
@@ -89,10 +89,10 @@ one cluster can be answered by an agent of the other.</p>
 <p>Two clusters pair once, then each says what it lends and what it borrows. Every command below runs on a server with
 the Highway role, as root.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
-<pre><code class="language-bash">sudo xema node role add highway
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service add highway
+sudo xema node sync-services
 </code></pre>
-<p><code>node role add</code> records that this server should run it, and <code>node apply</code> starts it. If <code>xema component list</code>
+<p><code>node service add</code> records that this server should run it, and <code>node sync-services</code> starts it. If <code>xema component list</code>
 shows it is not installed here, install it between the two:</p>
 <pre><code class="language-bash">sudo xema component install highway
 </code></pre>
@@ -130,12 +130,12 @@ sudo xema highway unpair &lt;peer&gt;         # by name or id; asks first unless
 <p>Unpairing removes the peer with its lending rules, then tells the other cluster. If the other cluster cannot be told,
 the command says so: unpair this cluster there too.</p>
 <h2 id="taking-it-off">Taking it off</h2>
-<pre><code class="language-bash">sudo xema node role remove highway
-sudo xema node apply
+<pre><code class="language-bash">sudo xema node service remove highway
+sudo xema node sync-services
 </code></pre>
 <p>Its settings and peers stay in the cluster's database, so putting it back finds them.</p>
 <h2 id="checking-it">Checking it</h2>
-<pre><code class="language-bash">xema node roles          # what this server should run, beside what it runs
+<pre><code class="language-bash">xema node services       # what this server should run, beside what it runs
 xema status              # every service on this server, running or not
 xema logs highway
 </code></pre>

@@ -77,7 +77,7 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
@@ -133,6 +133,17 @@ is written.</p>
 <li><strong>reports/max-rows</strong> is the most rows a grouped report may have, from 1,000 to 10,000,000. A plain listing of
   calls has no limit. Not set, 50,000 applies.</li>
 </ul>
+<h2 id="calls">Calls</h2>
+<ul>
+<li><strong>calls/passed-flow-values</strong> names the values a flow gathers that are passed to the agent who takes the call, and
+  shown in the call's history. Separate the names with commas, such as <code>account_number,customer_tier</code>.</li>
+<li>Write each name exactly as the flow saves the value, using only the letters A to Z, digits and underscores. Any other
+  name is refused, and nothing is saved.</li>
+<li>Not set, no value is passed. A value is passed only once it is named here, because a flow is where callers type card
+  numbers and PINs. Never name one of those.</li>
+<li><code>xema setting set calls/passed-flow-values ""</code> passes none again.</li>
+<li>Set here, it reaches calls the next time a queue or a flow is saved, or when a server's Xema services restart.</li>
+</ul>
 <h2 id="dialers">Dialers</h2>
 <ul>
 <li><strong>dialer/ring-seconds</strong> is how long a campaign call rings before it counts as not answered, a whole number of
@@ -163,7 +174,7 @@ is written.</p>
 <li><a href="commands.html#settings"><code>xema settings</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#dialers">Dialers</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

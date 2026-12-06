@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 450 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 452 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 450 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 452 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -77,14 +77,14 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 450 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 452 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1235,6 +1235,17 @@
 <p>Change the daily backup schedule: <code>xema backup schedule set time=02:30 keep=10</code>, <code>… enabled=no</code> to stop it, or <code>… enabled=yes</code> to start it again. What is not named stays as it is; the first schedule needs a time and a keep.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: <code>time=HH:mm</code> (24-hour), <code>keep=1..365</code>, <code>enabled=yes|no</code>.</li>
+</ul>
+<h3 id="setup"><code>setup</code></h3>
+<pre><code>xema setup
+</code></pre>
+<p>The built-in starting records kept deleted, if any: <code>xema setup</code>. Changes nothing.</p>
+<h3 id="setup-restore"><code>setup restore</code></h3>
+<pre><code>xema setup restore
+</code></pre>
+<p>Bring back the built-in starting records kept deleted, so Manager can start: <code>xema setup restore</code>. Each is listed, then restored once you say yes, or at once with <code>--yes</code>.</p>
+<ul>
+<li><code>--yes</code>: Restore without asking.</li>
 </ul>
 <h3 id="files-backup"><code>files backup</code></h3>
 <pre><code>xema files backup

@@ -77,7 +77,7 @@
     <a href="role-database.html">Database</a>
     <a href="role-broker.html">Broker</a>
     <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
       </nav>
     </details>
@@ -87,8 +87,8 @@
 <p>Tone answers a desk phone: it works out whether the handset dialled a number or a feature code, and acts on
 it.</p>
 <p><strong>Given automatically to a server that carries a trunk.</strong> When a trunk is assigned to a server
-(<code>sudo xema trunk assign &lt;trunk&gt; --node &lt;server&gt;</code>), that server is given every service a phone system's
-server runs, this one among them. It is given once and kept: unassigning the server's last trunk does not take
+(<code>sudo xema trunk assign &lt;trunk&gt; --node &lt;server&gt;</code>), that server is given every service a server
+that carries calls runs, this one among them. It is given once and kept: unassigning the server's last trunk does not take
 it away again. <code>xema node service remove</code> does.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
 <pre><code class="language-bash">sudo xema node service add tone
