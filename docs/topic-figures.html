@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>figures — Xema docs</title>
+<meta name="description" content="How Xema works out the figures it shows in Live View, Data Portal, the standard reports and the agent's day.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="26" height="26"></picture>Xema</a>
+    <nav>
+      <a href="../#what">Product</a>
+      <a href="./" aria-current="page">Docs</a>
+      <a href="../api/">API</a>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <aside>
+    <h4>Documentation</h4>
+    <a href="./">Overview</a>
+    <a href="first-server.html">Your first server</a>
+    <a href="multi-site.html">Clusters</a>
+    <a href="roles.html">Roles</a>
+    <a href="from-v1.html">Moving a V1 server to V2</a>
+    <a href="backups.html">Backups</a>
+    <a href="dev-builds.html">Dev builds</a>
+    <a href="switches.html">Switches</a>
+    <a href="commands.html">Commands</a>
+    <a href="topics.html" aria-current="page">Topics</a>
+    <h4>Roles</h4>
+    <a href="role-manager.html">Manager</a>
+    <a href="role-bff.html">BFF</a>
+    <a href="role-queue.html">Queue</a>
+    <a href="role-bridge.html">Bridge</a>
+    <a href="role-park.html">Park</a>
+    <a href="role-recorder.html">Recorder</a>
+    <a href="role-tone.html">Tone</a>
+    <a href="role-astermq.html">AsterMQ</a>
+    <a href="role-fastlane.html">Fastlane</a>
+    <a href="role-fastagi.html">FastAGI</a>
+    <a href="role-sipper.html">Sipper</a>
+    <a href="role-dialer.html">Dialer</a>
+    <a href="role-simplecdr.html">Call record</a>
+    <a href="role-metrics.html">Metrics</a>
+    <a href="role-integrations.html">Integrations</a>
+    <a href="role-highway.html">Highway</a>
+    <a href="role-ava.html">Ava</a>
+    <a href="role-database.html">Database</a>
+    <a href="role-broker.html">Broker</a>
+    <a href="role-redis.html">Cache</a>
+    <a href="role-asterisk.html">Phone system</a>
+    <a href="role-host.html">Host</a>
+  </aside>
+  <article class="prose">
+<h1 id="figures">figures</h1>
+<p>How Xema works out the figures it shows in Live View, Data Portal, the standard reports and the agent's day. Each
+figure has one meaning, and every screen that shows it uses that meaning.</p>
+<h2 id="when-a-figure-counts">When a figure counts</h2>
+<ul>
+<li><strong>A call is counted in the interval it began in.</strong> Offered, answered, abandoned, answered within the target and
+  missed all belong to the 15 minutes, hour or day the call started in, even when it ended later.</li>
+<li><strong>Time is counted where it was spent.</strong> Waiting, talk, hold, wrap-up and an agent's time in each state are split
+  across the intervals they ran through.</li>
+<li><strong>A finished call is counted when its wrap-up ends.</strong> Average handle time and its talk, hold and wrap-up are
+  counted together, for the same finished calls, so the parts always add up to the whole.</li>
+</ul>
+<h2 id="which-day">Which day</h2>
+<ul>
+<li>Live View uses the cluster's own day, from midnight in the cluster's time zone.</li>
+<li>Data Portal, its standard reports included, cuts days in the time zone of the person viewing it.</li>
+<li>An agent's own day, on the desk, is cut in the time zone of the person viewing it.</li>
+</ul>
+<h2 id="calls">Calls</h2>
+<ul>
+<li><strong>Offered</strong> is each time a caller joins a queue. A caller sent on to a second queue is offered to both. The
+  cluster's totals count each call once.</li>
+<li><strong>Answered</strong> is a call an agent took from the queue.</li>
+<li><strong>Abandoned</strong> is a caller who hung up while waiting in the queue, before an agent took the call.</li>
+<li><strong>Missed</strong> is a call offered to an agent that rang out without an answer. It counts against the agent and their
+  team, and the caller stays in the queue. It is not the same as a missed call on a trunk.</li>
+</ul>
+<h2 id="service-level">Service level</h2>
+<ul>
+<li><strong>Service level = calls answered within the target ÷ calls offered</strong>, for each queue, as a percentage.</li>
+<li>The target is the queue's answer time, set on the queue. A call answered at exactly the target counts as within it.
+  A queue with no target has no service level.</li>
+<li>A caller who hangs up counts against the service level, however soon they hang up.</li>
+<li>Each call is judged against the target in force when it was answered or abandoned, so changing the target does not
+  change past days.</li>
+<li>Dialer queues are left out, because their calls are placed, not offered.</li>
+</ul>
+<h2 id="abandon-rate">Abandon rate</h2>
+<ul>
+<li><strong>Abandon rate = abandoned ÷ offered</strong>, for each queue, as a percentage.</li>
+<li>Across the whole cluster each call counts once: calls abandoned ÷ calls that reached a queue.</li>
+</ul>
+<h2 id="waiting">Waiting</h2>
+<ul>
+<li><strong>Wait</strong> is the time a caller spent in the queue, whether they were answered or hung up.</li>
+<li><strong>Average wait</strong> is the total wait ÷ the calls that waited.</li>
+<li><strong>Average wait before abandoning</strong> is the wait of callers who hung up ÷ the callers who hung up.</li>
+<li><strong>Longest waits</strong> lists the 50 inbound calls that waited longest in the period.</li>
+</ul>
+<h2 id="handle-time">Handle time</h2>
+<ul>
+<li><strong>Average handle time = (talk + hold + wrap-up) ÷ calls handled.</strong> A call is handled once its wrap-up ends.</li>
+<li>Talk, hold and wrap-up in a handle time report are each divided by the same calls handled, so they add up to the
+  average handle time.</li>
+</ul>
+<h2 id="agent-time">Agent time</h2>
+<ul>
+<li><strong>Staffed</strong> is the time an agent was signed in, in any state, on a call or not.</li>
+<li><strong>Ready</strong> (also called <strong>idle</strong>) is the time an agent was signed in and waiting for a call.</li>
+<li><strong>Break</strong> is the time on a break. Time an agent was banned from work counts as break where their process says so, on agent rows and on the row of the team the agent was in at the time.</li>
+<li><strong>Wrap-up</strong> is the time after a call, finishing its work, before the agent is ready again.</li>
+<li><strong>Utilisation = (talk + hold + wrap-up) ÷ staffed.</strong> It is the share of signed-in time spent on calls. On Data
+  Portal's Trends and Busy hours, the cluster's totals hold no hold time, so there it is (talk + wrap-up) ÷ staffed.</li>
+<li><strong>Occupancy = (talk + hold + wrap-up) ÷ (talk + hold + wrap-up + ready).</strong> It is the share of available time spent
+  on calls, so break time does not lower it.</li>
+</ul>
+<h2 id="callers">Callers</h2>
+<ul>
+<li><strong>Repeat callers</strong> are inbound caller numbers that called more than once in the period.</li>
+</ul>
+<h2 id="busy-hour-and-forecast">Busy hour and forecast</h2>
+<ul>
+<li>How the busy hour is found is in the <strong>busyhours</strong> topic.</li>
+<li>The <strong>Peak hour</strong> standard report finds the hour with the most calls received across the whole day, on every day in
+  the period. It does not use the busy hour settings.</li>
+<li>How calls and required agents are forecast is in the <strong>forecast</strong> topic.</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/logo.svg" alt="" width="22" height="22"></picture>Xema</a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="../api/">API</a>
+    <a href="mailto:support@xema.in">support@xema.in</a>
+  </div>
+</footer>
+</body>
+</html>
