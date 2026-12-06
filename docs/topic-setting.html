@@ -163,6 +163,16 @@ is written.</p>
 <li>To hide the link, clear it: <code>xema setting set support/url ""</code>. A cleared link stays hidden. It does not go back to
   Xema's page.</li>
 </ul>
+<h2 id="firewall">Firewall</h2>
+<ul>
+<li><strong>firewall/confirm-seconds</strong> is how long a firewall change waits to be confirmed before it undoes itself, a whole
+  number of seconds from 10 to 3,600. Not set, 120 applies.</li>
+<li>When the firewall changes, the server keeps what was in place, applies the change, and checks at once that it still
+  reaches the database, the cache and the broker. If not, it undoes the change straight away.</li>
+<li>Confirm it from a new connection with the command it prints, <code>sudo xema node firewall confirm &lt;session&gt;</code>. Left
+  unconfirmed, the server puts back what was in place, even after a restart. <code>sudo xema node firewall status</code> shows
+  what is waiting.</li>
+</ul>
 <h2 id="upgrades">Upgrades</h2>
 <ul>
 <li><strong>upgrade/free-space-margin-percent</strong> is the share of a filesystem that <code>xema upgrade</code> keeps free, a whole number
@@ -182,7 +192,7 @@ is written.</p>
 <li><a href="commands.html#settings"><code>xema settings</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#support">Support</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#support">Support</a><a href="#firewall">Firewall</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

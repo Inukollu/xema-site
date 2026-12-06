@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 453 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 456 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 453 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 456 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 453 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 456 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -353,6 +353,25 @@
 <ul>
 <li><code>--dry-run</code>: Say what would change and change nothing.</li>
 </ul>
+<h3 id="node-firewall-confirm"><code>node firewall confirm</code></h3>
+<pre><code>xema node firewall confirm &lt;session&gt;
+</code></pre>
+<p>Keep the firewall change waiting on this server: <code>xema node firewall confirm 3fa9c1d2e0</code>. Run it from a new connection, which proves the server is still reachable. The session is the one the change printed, so a confirm meant for an earlier change keeps nothing.</p>
+<ul>
+<li><code>&lt;session&gt;</code>: The session the change printed.</li>
+</ul>
+<h3 id="node-firewall-revert"><code>node firewall revert</code></h3>
+<pre><code>xema node firewall revert
+</code></pre>
+<p>Undo the firewall change waiting on this server: <code>xema node firewall revert</code>. With <code>--expired</code>, only once its time has run out, as xema-host asks every few seconds.</p>
+<ul>
+<li><code>--expired</code>: Only where its time has run out.</li>
+<li><code>--yes</code>: Undo without asking.</li>
+</ul>
+<h3 id="node-firewall-status"><code>node firewall status</code></h3>
+<pre><code>xema node firewall status
+</code></pre>
+<p>Whether a firewall change on this server is waiting to be confirmed, and for how long: <code>xema node firewall status</code>.</p>
 <h3 id="node-hostname"><code>node hostname</code></h3>
 <pre><code>xema node hostname [&lt;name&gt;]
 </code></pre>
@@ -458,6 +477,7 @@
 <li><code>--yes</code>: Don't ask. Required when there is nobody to answer.</li>
 <li><code>--restart</code>: Restart this node's Xema services afterwards. Drops any calls it is carrying.</li>
 <li><code>--database &lt;database&gt;</code>: Read the cluster from the database at this address rather than the one this node's settings name: the main one, found by this node's agent when its own stopped being it.</li>
+<li><code>--automatic</code>: Run by xema-host, with nobody there to confirm a firewall change: one that passes its check is kept at once.</li>
 </ul>
 <p>What it is: <a href="topic-cluster.html">cluster</a></p>
 <h3 id="cluster"><code>cluster</code></h3>

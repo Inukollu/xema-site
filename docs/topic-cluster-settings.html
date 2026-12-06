@@ -89,8 +89,8 @@
 moment later gets the new setting without any restart.</p>
 <h2 id="the-manual-dialer">The manual dialer</h2>
 <p>A manual dialer places the calls agents make themselves: their own calls, call backs and conference parties.
-Xema uses the one named on the agent's queue, then their team, then their process, and last the one named
-in these settings. With none named anywhere, those calls are refused. Only a dialer of the Manual type can be
+Xema uses the one named on the agent's queue, then their team, then their process, then their phone's group,
+and last the one named in these settings. With none named anywhere, those calls are refused. Only a dialer of the Manual type can be
 chosen.</p>
 <h2 id="scheduled-calls">Scheduled calls</h2>
 <p>Scheduled calls are calls an agent books for later. These settings are for calls booked outside any
@@ -110,6 +110,8 @@ hear a beep.</p>
 <p>A queue can name its own alert. A process can name one as a preference, which plays where the queue names none, or
 as a policy, which plays for every queue in the process. The cluster's alert also covers dialled calls. A change
 applies to the next call that reaches an agent.</p>
+<p>On a dialled call the alert plays over the customer as they start talking, so keep it to a short beep, under
+about a second.</p>
   </article>
   <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-manual-dialer">The manual dialer</a><a href="#scheduled-calls">Scheduled calls</a><a href="#agent-alert">Agent alert</a></nav>
 </main>

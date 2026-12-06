@@ -114,6 +114,16 @@ answered calls to a queue's agents.</p>
   enough answered calls to measure.</li>
 <li>A predictive dialer also says what paced it, and when it is holding itself back to keep dropped calls down.</li>
 </ul>
+<p><strong>Lists</strong> shows each list the dialer works through, and its test list where it has one:</p>
+<ul>
+<li><strong>Pass</strong>: the redial pass the list is on, from 1. A dialer that re-dials moves to the next pass each time it
+  starts the list again.</li>
+<li><strong>Left</strong>: numbers of this pass not yet dialed, including any the dialer is holding back for now.</li>
+<li><strong>Dialed</strong>: numbers of this pass already called, whatever came of the call.</li>
+<li><strong>Not valid</strong>: numbers that cannot be dialed, so they are skipped.</li>
+</ul>
+<p>A list the dialer has not read yet says so. Where the numbers cannot be counted, the page says why instead of
+showing nought.</p>
 <p>When a list has made its last redial pass (number 999), the page says so. Its numbers are not dialled again until a
 new list is loaded.</p>
 <h2 id="dialing">Dialing</h2>
@@ -140,8 +150,8 @@ new list is loaded.</p>
   the cluster's settings, or the dialer's process, allow dialers to use test datasets. Where they do not, the field is
   hidden, and a test dataset already chosen is kept but not dialed.</li>
 <li>A manual dialer places the calls agents make themselves: their own calls, call backs and conference parties.
-  It has no pace, dataset or hours, and is never started. Name it on a queue, a team, a process or the
-  cluster settings.</li>
+  It has no pace, dataset or hours, and is never started. Name it on a queue, a team, a process, a phone
+  group or the cluster settings.</li>
 </ul>
 <h2 id="dialing-hours">Dialing hours</h2>
 <ul>
