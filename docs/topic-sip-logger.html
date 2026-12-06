@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -131,6 +135,7 @@ not recorded anywhere else.</p>
 <li>If SIP Logger is not responding, its service is not running. Start it under <strong>Services</strong>.</li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#recording">Recording</a><a href="#call-list">Call list</a><a href="#message-exchange">Message exchange</a><a href="#notes">Notes</a></nav>
 </main>
 <footer>
   <div class="wrap row">

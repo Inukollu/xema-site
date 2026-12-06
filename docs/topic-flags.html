@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -140,6 +144,7 @@ cluster's.</p>
 <li><a href="commands.html#flags-set"><code>xema flags set</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-agents-screen">The agent's screen</a><a href="#signing-in-to-a-phone">Signing in to a phone</a><a href="#softphone-audio">Softphone audio</a><a href="#agent-pauses">Agent pauses</a><a href="#dialers">Dialers</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

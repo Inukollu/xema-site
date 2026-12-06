@@ -68,7 +68,7 @@
       </p>
     </div>
 
-    <div class="shot" role="img" aria-label="The agent desk during a call: the caller, their details from the CRM, call controls, and the agent's day so far.">
+    <div class="shot" data-feature="agent-desk" role="img" aria-label="The agent desk during a call: the caller, their details from the CRM, call controls, and the agent's day so far.">
       <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Agent desk</span><span class="shot-url">xema.example.com</span></div>
       <div class="shot-body">
         <div class="agentbar">
@@ -104,7 +104,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> <!-- /shot -->
   </div>
 </section>
 
@@ -141,8 +141,9 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Hold music, announcements, and keys a waiting caller can press to ask for a callback.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Wrap-up time, service-level and handle-time targets set per queue.</li>
         </ul>
+        <p class="more-link"><a href="features/routing.html">Call routing →</a></p>
       </div>
-      <div class="shot" role="img" aria-label="A call flow: business hours checked, a menu offered, the caller looked up, then queued for support.">
+      <div class="shot" data-feature="routing" role="img" aria-label="A call flow: business hours checked, a menu offered, the caller looked up, then queued for support.">
         <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Flow — Main line</span><span class="shot-url">Published v12</span></div>
         <div class="shot-body">
           <div class="block-h"><b>First block</b><span>4 steps</span></div>
@@ -154,7 +155,7 @@
             <div class="step"><span class="n">4</span><b>Queue</b><span>Support · skill Hindi</span></div>
           </div>
         </div>
-      </div>
+      </div> <!-- /shot -->
     </div>
 
     <div class="feature flip">
@@ -169,8 +170,9 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>A staffing forecast for every 15 minutes, from the weeks before.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Standard and custom reports, exported as a spreadsheet.</li>
         </ul>
+        <p class="more-link"><a href="features/reporting.html">Live view and reporting →</a></p>
       </div>
-      <div class="shot" role="img" aria-label="A wallboard: callers waiting, longest wait, agents ready and service level, calls per hour, and the state of each queue.">
+      <div class="shot" data-feature="reporting" role="img" aria-label="A wallboard: callers waiting, longest wait, agents ready and service level, calls per hour, and the state of each queue.">
         <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Live View</span><span class="shot-url">Today</span></div>
         <div class="shot-body">
           <div class="stats">
@@ -196,7 +198,7 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </div> <!-- /shot -->
     </div>
 
     <div class="feature">
@@ -212,8 +214,9 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>OpenAI, Azure OpenAI, or a speech service on your own network.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>The full transcript is kept with the call record.</li>
         </ul>
+        <p class="more-link"><a href="features/ai-agents.html">AI voice agents →</a></p>
       </div>
-      <div class="shot" role="img" aria-label="An AI agent conversation: the caller asks for their balance, the agent looks it up through a tool and answers.">
+      <div class="shot" data-feature="ai-agents" role="img" aria-label="An AI agent conversation: the caller asks for their balance, the agent looks it up through a tool and answers.">
         <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">AI agent — Balance enquiries</span><span class="shot-url">Transcript</span></div>
         <div class="shot-body">
           <div class="chat">
@@ -223,19 +226,54 @@
             <div class="msg caller-msg">No, that's fine. Thanks.</div>
           </div>
         </div>
+      </div> <!-- /shot -->
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h2>Outbound dialers that know your agents.</h2>
+        <p>
+          Predictive, power, progressive, preview and agentless dialers work through the lists you upload, within
+          the hours you set, and hand every answered call to a queue — so outbound is routed, recorded and reported
+          like inbound.
+        </p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Dialing hours of its own, in its own time zone.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trunks tried in order, with caller IDs from your own number pools.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Says what it is waiting for when it is not dialing.</li>
+        </ul>
+        <p class="more-link"><a href="features/dialers.html">Outbound dialers →</a></p>
       </div>
+      <div class="shot" data-feature="dialers" role="img" aria-label="Dialers: two dialing, one waiting for a free agent, one outside its hours.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Dialers</span><span class="shot-url">Live</span></div>
+        <div class="shot-body">
+          <table class="table">
+            <thead><tr><th>Dialer</th><th>Mode</th><th>Status</th><th class="num">Today</th></tr></thead>
+            <tbody>
+              <tr><td>Renewals</td><td>Predictive</td><td><span class="pill pill-live"><i class="blip"></i>Dialing</span></td><td class="num">1,284</td></tr>
+              <tr><td>Collections</td><td>Power · 3</td><td><span class="pill pill-live"><i class="blip"></i>Dialing</span></td><td class="num">962</td></tr>
+              <tr><td>Welcome calls</td><td>Progressive</td><td><span class="pill pill-wrap">No idle agent</span></td><td class="num">318</td></tr>
+              <tr><td>Survey</td><td>Agentless</td><td><span class="pill pill-idle">Outside hours</span></td><td class="num">2,040</td></tr>
+            </tbody>
+          </table>
+          <div class="hours" aria-hidden="true">
+            <span>Mon–Fri</span><i style="left:12.5%;width:25%"></i><i style="left:45.8%;width:29.2%"></i>
+          </div>
+          <div class="axis" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        </div>
+      </div> <!-- /shot -->
     </div>
 
     <div class="caps" style="margin-top:clamp(4rem,9vw,6rem)">
-      <div class="cap"><h3>Outbound dialers</h3><p>Dial uploaded lists at the pace and hours you set, and hand answered calls to the same queues and agents.</p></div>
-      <div class="cap"><h3>Agent desk in the browser</h3><p>Agents take calls in a web page with a headset. Hold, transfer, conference, breaks and wrap-up.</p></div>
-      <div class="cap"><h3>Listen and coach</h3><p>Supervisors listen to live calls and coach the agent, within the permissions each team allows.</p></div>
-      <div class="cap"><h3>Recordings</h3><p>Record calls per queue, and find a recording from its call record.</p></div>
-      <div class="cap"><h3>CRM screen-pop</h3><p>Open the caller's record in your CRM the moment a call is offered to an agent.</p></div>
-      <div class="cap"><h3>Webhooks and API</h3><p>Send events to your systems, and drive calls and read reports over HTTP.</p></div>
+            <div class="cap"><h3><a href="features/agent-desk.html">Agent desk in the browser</a></h3><p>Agents take calls in a web page with a headset. Hold, transfer, conference, breaks and wrap-up.</p></div>
+      <div class="cap"><h3><a href="features/agent-desk.html#listen-coach-and-join">Listen and coach</a></h3><p>Supervisors listen to live calls and coach the agent, within the permissions each team allows.</p></div>
+      <div class="cap"><h3>Recordings</h3><p>Record calls per queue, and play or download them beside their calls in Data Portal.</p></div>
+      <div class="cap"><h3><a href="features/agent-desk.html#your-crm-already-open">CRM screen-pop</a></h3><p>Open the caller's record in your CRM the moment a call is offered to an agent.</p></div>
+      <div class="cap"><h3><a href="api/">Webhooks and API</a></h3><p>Send events to your systems, and drive calls and read reports over HTTP.</p></div>
+      <div class="cap"><h3>Staffing forecast</h3><p>The calls each queue should expect every 15 minutes, and the agents it needs to meet its service level.</p></div>
       <div class="cap"><h3>Processes and roles</h3><p>Group agents, queues and dialers by line of business, with owners and permissions for each.</p></div>
-      <div class="cap"><h3>Languages</h3><p>Prompts recorded per language, and calls switched between them in the flow.</p></div>
-      <div class="cap"><h3>Any SIP carrier</h3><p>Connect your carriers' trunks and route each number to a flow, a queue or an AI agent.</p></div>
+      <div class="cap"><h3><a href="features/routing.html#call-flows-you-can-read">Languages</a></h3><p>Prompts recorded per language, and calls switched between them in the flow.</p></div>
+      <div class="cap"><h3><a href="features/routing.html#numbers-and-carriers">Any SIP carrier</a></h3><p>Connect your carriers' trunks and route each number to a flow, a queue or an AI agent.</p></div>
     </div>
   </div>
 </section>
@@ -353,11 +391,11 @@
       </div>
       <div>
         <p class="foot-h">Product</p>
-        <ul><li><a href="#product">Features</a></li><li><a href="#deploy">Deployment</a></li><li><a href="#install">Install</a></li></ul>
+        <ul><li><a href="features/routing.html">Call routing</a></li><li><a href="features/dialers.html">Outbound dialers</a></li><li><a href="features/ai-agents.html">AI voice agents</a></li><li><a href="features/reporting.html">Reporting</a></li><li><a href="features/agent-desk.html">Agent desk</a></li></ul>
       </div>
       <div>
         <p class="foot-h">Developers</p>
-        <ul><li><a href="docs/">Documentation</a></li><li><a href="docs/commands.html">Commands</a></li><li><a href="api/">API</a></li></ul>
+        <ul><li><a href="docs/">Documentation</a></li><li><a href="docs/commands.html">Commands</a></li><li><a href="api/">API</a></li><li><a href="#install">Install</a></li></ul>
       </div>
       <div>
         <p class="foot-h">Company</p>

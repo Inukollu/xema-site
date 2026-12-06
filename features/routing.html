@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call routing — Xema</title>
+<meta name="description" content="Skills-based queues and visual call flows in Xema — business hours, menus, caller lookups, callbacks and sticky agents.">
+<link rel="canonical" href="https://www.xema.in/features/routing.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="Call routing — Xema">
+<meta property="og:description" content="Skills-based queues and visual call flows in Xema — business hours, menus, caller lookups, callbacks and sticky agents.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product" aria-current="page">Product</a>
+        <a href="../#deploy">Deployment</a>
+        <a href="../docs/">Docs</a>
+        <a href="../api/">API</a>
+        <a href="mailto:support@xema.in">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="hero feature-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Queues and call flows</p>
+      <h1>Call routing</h1>
+      <p class="lede">Every caller reaches the agent who can help them, through call flows you design and queues that route on skill.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../#install">Install on a server <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:support@xema.in?subject=Xema%20evaluation">Talk to us</a>
+      </div>
+    </div>
+    <div class="shot" data-feature="routing" role="img" aria-label="A call flow: business hours checked, a menu offered, the caller looked up, then queued for support.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Flow — Main line</span><span class="shot-url">Published v12</span></div>
+        <div class="shot-body">
+          <div class="block-h"><b>First block</b><span>4 steps</span></div>
+          <div class="flow">
+            <div class="step"><span class="n">1</span><b>Time of day</b><span>mon-sat · 09:00-20:00</span></div>
+            <div class="step branch"><span class="n">↳</span><b>Closed</b><span>Closed message</span></div>
+            <div class="step"><span class="n">2</span><b>Dataset lookup</b><span>Caller's account by CLI</span></div>
+            <div class="step"><span class="n">3</span><b>Menu</b><span>1 Sales · 2 Support</span></div>
+            <div class="step"><span class="n">4</span><b>Queue</b><span>Support · skill Hindi</span></div>
+          </div>
+        </div>
+      </div> <!-- /shot -->
+  </div>
+</section>
+<section class="feature-body">
+  <div class="wrap">
+    <article class="prose">
+<h2 id="queues-that-route-on-skill">Queues that route on skill</h2>
+<p>A queue holds callers until an agent with the right skills is free. A queue can require several skills — a language
+and a product, for example — and only agents who have every one of them take its calls. When several queues need the
+same agent, the queue with the higher weight is served first.</p>
+<ul>
+<li><strong>Sticky agents.</strong> A returning caller is routed to the agent they last spoke to.</li>
+<li><strong>While they wait.</strong> Hold music, announcements and promotions, and keys a waiting caller can press to leave a
+  callback number or move to another flow.</li>
+<li><strong>After the call.</strong> A maximum wrap-up time, when an agent may close the call themselves, and service-level and
+  handle-time targets for every queue.</li>
+<li><strong>Recording.</strong> Each queue decides whether its calls are recorded; a process can make it mandatory.</li>
+</ul>
+<h2 id="call-flows-you-can-read">Call flows you can read</h2>
+<p>A flow decides what happens to a call before it reaches a queue: greetings, menus, business hours, lookups and
+transfers. It is built from named blocks of steps, in a visual editor or as text, and is shown as a diagram so it can
+be reviewed safely while it is handling calls.</p>
+<ul>
+<li><strong>Business hours.</strong> Send calls one way inside your hours and another outside them — by time of day, day of the
+  week, day of the month or month.</li>
+<li><strong>Know the caller.</strong> Look the caller's number up in your own dataset, or ask one of your systems over HTTP, and use
+  what comes back for the rest of the call.</li>
+<li><strong>Draft, then publish.</strong> Changes are saved as a draft and reach callers only when published. Every published
+  version is kept and can be restored.</li>
+<li><strong>Languages.</strong> Prompts are recorded once per language, and a flow can switch a call's language part-way through.</li>
+</ul>
+<h2 id="numbers-and-carriers">Numbers and carriers</h2>
+<p>Connect any SIP carrier as a trunk. Each number on a trunk is routed to a flow, a queue, an AI agent or a custom
+dial plan. Calls to numbers a trunk does not route are kept as missed calls, so none disappear without a trace.</p>
+<p><a href="../docs/topic-flow.html">Read about flows</a> · <a href="../docs/topic-queue.html">Read about queues</a></p>
+    </article>
+  </div>
+</section>
+<section class="tinted more">
+  <div class="wrap">
+    <p class="eyebrow">More features</p>
+    <div class="grid">
+      <a class="card" href="dialers.html" style="text-decoration:none"><h3>Outbound dialers</h3><p>Dial your lists at the pace and hours you set, and hand every answered call to the same queues and agents as inbound.</p></a>
+      <a class="card" href="ai-agents.html" style="text-decoration:none"><h3>AI voice agents</h3><p>An AI agent answers the caller, holds a natural conversation in their language, and looks things up in your own systems — then hands the call back to your flow.</p></a>
+      <a class="card" href="reporting.html" style="text-decoration:none"><h3>Live view and reporting</h3><p>Wallboards that show every queue and agent as it happens, and reports that count the same calls the same way.</p></a>
+      <a class="card" href="agent-desk.html" style="text-decoration:none"><h3>Agent desk</h3><p>Agents take calls in a web page with a headset. Supervisors listen, coach and join from their own screens.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="../docs/">Docs</a>
+    <a href="../api/">API</a>
+    <a href="mailto:support@xema.in">support@xema.in</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

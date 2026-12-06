@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -214,6 +218,7 @@ sudo xema node restart simplecdr --node &lt;server&gt;  # on another one
 </code></pre>
 <p>A recorder that is stopped loses nothing: its calls wait in its queue until it starts again.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-primary">The primary</a><a href="#an-ha-or-dr-copy">An HA or DR copy</a><a href="#checking-the-copies">Checking the copies</a><a href="#moving-a-copy-to-another-server">Moving a copy to another server</a><a href="#servers-moved-from-v1">Servers moved from V1</a><a href="#checking-and-restarting-the-recorder">Checking and restarting the recorder</a></nav>
 </main>
 <footer>
   <div class="wrap row">

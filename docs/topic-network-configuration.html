@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -94,6 +98,7 @@ server reads them together with the generated files, but Xema does not change th
 <p><code>xema network yaml</code> shows these files. <code>xema network apply</code> applies the staged changes, and <code>xema network confirm</code>
 keeps them. Run the confirmation from a session that reached the server over the new settings.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#staged-changes">Staged changes</a><a href="#not-managed-here">Not managed here</a><a href="#sip-realms">SIP realms</a><a href="#at-the-command-line">At the command line</a></nav>
 </main>
 <footer>
   <div class="wrap row">

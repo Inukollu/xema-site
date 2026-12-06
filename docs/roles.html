@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -202,6 +206,7 @@ each role has a page of its own on how to put it on a server, take it off, check
 <h2 id="every-server">Every server</h2>
 <p><a href="role-host.html">Host</a> is on every server, and is not a role you add or remove.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#how-a-role-is-placed">How a role is placed</a><a href="#services">Services</a><a href="#infrastructure">Infrastructure</a><a href="#every-server">Every server</a></nav>
 </main>
 <footer>
   <div class="wrap row">

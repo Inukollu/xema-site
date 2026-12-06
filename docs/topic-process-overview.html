@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -105,6 +109,7 @@ cluster</strong>, <strong>On</strong> or <strong>Off</strong>, and As the cluste
 <li>Only a manager or an administrator adds an existing queue or dialer to a process.</li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-the-cards">Reading the cards</a><a href="#now">Now</a><a href="#agent-pauses-agent-ui-panels-and-dialers">Agent pauses, Agent UI panels and Dialers</a><a href="#what-a-process-owner-may-change">What a process owner may change</a></nav>
 </main>
 <footer>
   <div class="wrap row">

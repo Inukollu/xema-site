@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -113,6 +117,7 @@ busiest hour. Changes apply within a minute; users with the dashboard open see t
 <li><a href="commands.html#busyhours-set"><code>xema busyhours set</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#method">Method</a><a href="#declared-busy-window">Declared busy window</a><a href="#computed-busy-hour">Computed busy hour</a><a href="#where-it-is-shown">Where it is shown</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

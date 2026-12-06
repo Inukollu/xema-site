@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live view and reporting — Xema</title>
+<meta name="description" content="Live View wallboards, staffing forecasts, standard and custom reports, recordings and busy-hour analysis in Xema.">
+<link rel="canonical" href="https://www.xema.in/features/reporting.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="Live view and reporting — Xema">
+<meta property="og:description" content="Live View wallboards, staffing forecasts, standard and custom reports, recordings and busy-hour analysis in Xema.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product" aria-current="page">Product</a>
+        <a href="../#deploy">Deployment</a>
+        <a href="../docs/">Docs</a>
+        <a href="../api/">API</a>
+        <a href="mailto:support@xema.in">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="hero feature-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Reporting</p>
+      <h1>Live view and reporting</h1>
+      <p class="lede">Wallboards that show every queue and agent as it happens, and reports that count the same calls the same way.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../#install">Install on a server <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:support@xema.in?subject=Xema%20evaluation">Talk to us</a>
+      </div>
+    </div>
+    <div class="shot" data-feature="reporting" role="img" aria-label="A wallboard: callers waiting, longest wait, agents ready and service level, calls per hour, and the state of each queue.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Live View</span><span class="shot-url">Today</span></div>
+        <div class="shot-body">
+          <div class="stats">
+            <div class="stat"><b>7</b><span>Waiting</span></div>
+            <div class="stat"><b>0:42</b><span>Longest wait</span></div>
+            <div class="stat"><b>31</b><span>Ready</span></div>
+            <div class="stat good"><b>91%</b><span>Service level</span></div>
+          </div>
+          <div>
+            <div class="bars" aria-hidden="true">
+              <i style="height:30%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:74%"></i>
+              <i style="height:88%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:70%"></i>
+              <i style="height:84%"></i><i style="height:96%"></i><i class="now" style="height:66%"></i><i style="height:0"></i>
+            </div>
+            <div class="axis" aria-hidden="true"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Queue</th><th class="num">Waiting</th><th class="num">Answered</th><th class="num">SLA</th></tr></thead>
+            <tbody>
+              <tr><td>Sales</td><td class="num">4</td><td class="num">312</td><td class="num">89%</td></tr>
+              <tr><td>Support</td><td class="num">3</td><td class="num">486</td><td class="num">93%</td></tr>
+              <tr><td>Collections</td><td class="num">0</td><td class="num">158</td><td class="num">96%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div> <!-- /shot -->
+  </div>
+</section>
+<section class="feature-body">
+  <div class="wrap">
+    <article class="prose">
+<h2 id="one-meaning-for-every-figure">One meaning for every figure</h2>
+<p>Each figure in Xema has one definition, and every screen uses it — Live View, Data Portal, the standard reports and
+the agent's own day. A call is counted in the interval it began in, and time is counted where it was spent, so the
+figure on the wallboard this afternoon is the figure in tomorrow's report.</p>
+<h2 id="live-view">Live View</h2>
+<ul>
+<li><strong>Every queue.</strong> Callers waiting, the longest wait, calls answered and abandoned, and service level against the
+  target you set.</li>
+<li><strong>Every agent.</strong> Who is ready, on a call, wrapping up or on a break, and for how long.</li>
+<li><strong>Staffing forecast.</strong> For every 15 minutes, the calls each queue should expect — worked out from the same time in
+  previous weeks — and the agents needed to meet its service level, beside the agents you have.</li>
+</ul>
+<h2 id="reports-in-data-portal">Reports in Data Portal</h2>
+<ul>
+<li><strong>Standard reports</strong>, ready from the first day.</li>
+<li><strong>Your own reports</strong>, built by choosing what to count and how to group it, or written in SQL and tested before
+  they are saved.</li>
+<li><strong>Recordings</strong> alongside the calls they belong to, with playback and download.</li>
+<li><strong>Export</strong> any table as a spreadsheet.</li>
+<li><strong>Busy hours</strong>: the busiest hour of the day, worked out from your traffic, compared with the hours you plan for.</li>
+</ul>
+<h2 id="who-sees-what">Who sees what</h2>
+<p>Reports are shared with the users and roles who need them, and processes decide whose queues, agents and dialers
+each manager and owner can see.</p>
+<p><a href="../docs/topic-figures.html">Read about figures</a> · <a href="../docs/topic-report.html">Read about reports</a> ·
+<a href="../docs/topic-forecast.html">Read about the forecast</a></p>
+    </article>
+  </div>
+</section>
+<section class="tinted more">
+  <div class="wrap">
+    <p class="eyebrow">More features</p>
+    <div class="grid">
+      <a class="card" href="routing.html" style="text-decoration:none"><h3>Call routing</h3><p>Every caller reaches the agent who can help them, through call flows you design and queues that route on skill.</p></a>
+      <a class="card" href="dialers.html" style="text-decoration:none"><h3>Outbound dialers</h3><p>Dial your lists at the pace and hours you set, and hand every answered call to the same queues and agents as inbound.</p></a>
+      <a class="card" href="ai-agents.html" style="text-decoration:none"><h3>AI voice agents</h3><p>An AI agent answers the caller, holds a natural conversation in their language, and looks things up in your own systems — then hands the call back to your flow.</p></a>
+      <a class="card" href="agent-desk.html" style="text-decoration:none"><h3>Agent desk</h3><p>Agents take calls in a web page with a headset. Supervisors listen, coach and join from their own screens.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="../docs/">Docs</a>
+    <a href="../api/">API</a>
+    <a href="mailto:support@xema.in">support@xema.in</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

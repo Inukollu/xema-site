@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -119,6 +123,7 @@ of every database, and <code>xema</code>, <code>asterisk</code>, <code>nginx</co
 <li>each file archive: <code>tar -xzf &lt;archive&gt; -C /</code></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#from-the-admin-pages">From the admin pages</a><a href="#from-the-command-line">From the command line</a><a href="#putting-a-backup-back">Putting a backup back</a></nav>
 </main>
 <footer>
   <div class="wrap row">

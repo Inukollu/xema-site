@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -106,6 +110,7 @@ and a flow sends calls to other XApps with an <strong>Exec XApp</strong> step.</
 <li><a href="commands.html#xapps"><code>xema xapps</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#types">Types</a><a href="#type-and-name">Type and name</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -109,6 +113,7 @@ sudo xema node restart fastagi --node &lt;server&gt;  # on another one
 </code></pre>
 <p>Restarting drops the calls it is carrying.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#putting-it-on-a-server">Putting it on a server</a><a href="#taking-it-off">Taking it off</a><a href="#checking-it">Checking it</a><a href="#restarting-it">Restarting it</a></nav>
 </main>
 <footer>
   <div class="wrap row">

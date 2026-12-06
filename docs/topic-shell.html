@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -98,6 +102,7 @@ terminal resizes with the window.</p>
 <p><strong>End session</strong> closes the shell and its transcript. Leaving the shell, closing the tab or typing <code>exit</code> also
 ends the session.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#user">User</a><a href="#logging">Logging</a><a href="#ending-a-session">Ending a session</a></nav>
 </main>
 <footer>
   <div class="wrap row">

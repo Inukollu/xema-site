@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -97,6 +101,7 @@ configuration assigns it.</p>
 <h2 id="deleting-a-binding">Deleting a binding</h2>
 <p>A binding used by a trunk cannot be deleted. Assign other bindings to those trunks first.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#purposes">Purposes</a><a href="#server">Server</a><a href="#deleting-a-binding">Deleting a binding</a></nav>
 </main>
 <footer>
   <div class="wrap row">

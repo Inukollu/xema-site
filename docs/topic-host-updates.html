@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -120,6 +124,7 @@ only at a time the site chooses, or when someone asks.</p>
 <li><a href="commands.html#host-updates-setup"><code>xema host-updates setup</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-sites-window">The site's window</a><a href="#what-a-run-does">What a run does</a><a href="#commands">Commands</a><a href="#commands_1">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

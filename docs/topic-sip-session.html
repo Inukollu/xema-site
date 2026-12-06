@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -119,6 +123,7 @@ with its time and direction. The messages are shown exactly as captured.</p>
 <li>The exchange contains callers' numbers and addresses, so handle it as you would any call record.</li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#colours">Colours</a><a href="#call-sequence">Call sequence</a><a href="#common-rejections">Common rejections</a><a href="#sharing">Sharing</a></nav>
 </main>
 <footer>
   <div class="wrap row">

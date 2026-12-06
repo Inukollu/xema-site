@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -151,6 +155,7 @@ the release's database changes, within the installed version) — see <a href="f
 <p>V1's call history is copied after the move, while V2 serves: <code>sudo xema v1cdr migrate</code>, as in
 <a href="role-simplecdr.html#servers-moved-from-v1">call record</a>.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#before-you-start">Before you start</a><a href="#install-the-new-tooling">Install the new tooling</a><a href="#see-what-it-finds">See what it finds</a><a href="#rehearse-it">Rehearse it</a><a href="#move-it">Move it</a><a href="#a-second-v1-server">A second V1 server</a><a href="#if-it-stops-partway">If it stops partway</a><a href="#going-back">Going back</a><a href="#after-the-move">After the move</a></nav>
 </main>
 <footer>
   <div class="wrap row">

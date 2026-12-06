@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -166,6 +170,7 @@ hidden.</p>
 <li><a href="commands.html#trunks"><code>xema trunks</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#registration">Registration</a><a href="#connection">Connection</a><a href="#carrier-limits">Carrier limits</a><a href="#health">Health</a><a href="#dnis-and-missed-calls">DNIs and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

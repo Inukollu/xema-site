@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -111,6 +115,7 @@ level and text. How much a service logs is set by its log level.</p>
 <li><a href="commands.html#logs-backup"><code>xema logs backup</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#time-range">Time range</a><a href="#filtering">Filtering</a><a href="#reading-the-log">Reading the log</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

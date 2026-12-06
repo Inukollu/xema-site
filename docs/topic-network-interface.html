@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -135,6 +139,7 @@ leave it blank on the others.</p>
 <p>Needed only when a network is reached through a router other than the default gateway. Enter the destination
 network in CIDR notation and the gateway router for it.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#automatic-rollback">Automatic rollback</a><a href="#status">Status</a><a href="#pending-changes">Pending changes</a><a href="#wait-at-boot">Wait at boot</a><a href="#ipv4-addressing">IPv4 addressing</a><a href="#address-source">Address source</a><a href="#address-format">Address format</a><a href="#default-gateway">Default gateway</a><a href="#dns-servers">DNS servers</a><a href="#static-routes">Static routes</a></nav>
 </main>
 <footer>
   <div class="wrap row">

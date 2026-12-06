@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -157,6 +161,7 @@ figure has one meaning, and every screen that shows it uses that meaning.</p>
 <li>How calls and required agents are forecast is in the <strong>forecast</strong> topic.</li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#when-a-figure-counts">When a figure counts</a><a href="#which-day">Which day</a><a href="#calls">Calls</a><a href="#service-level">Service level</a><a href="#abandon-rate">Abandon rate</a><a href="#waiting">Waiting</a><a href="#handle-time">Handle time</a><a href="#agent-time">Agent time</a><a href="#callers">Callers</a><a href="#busy-hour-and-forecast">Busy hour and forecast</a></nav>
 </main>
 <footer>
   <div class="wrap row">

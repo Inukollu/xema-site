@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -92,10 +96,14 @@
 <li><strong>Gave up, last 10 min</strong> counts callers who hung up while waiting in the last ten minutes.</li>
 <li><strong>Today, hour by hour</strong> shows the calls answered and abandoned in each hour.</li>
 </ul>
-<h2 id="agents-and-the-last-half-hour">Agents and the last half hour</h2>
+<h2 id="last-half-hour">Last half hour</h2>
 <ul>
-<li><strong>Agents now</strong>, on the overview and on its own <strong>Agents</strong> tab, lists the agents signed in to the queue and what each is doing. <strong>Listen</strong> on a call lets you hear it without being heard, where you are allowed to listen.</li>
 <li><strong>Last 30 minutes</strong> draws the callers waiting and the longest wait.</li>
+</ul>
+<h2 id="agents-tab">Agents tab</h2>
+<ul>
+<li>The <strong>Agents</strong> tab lists the agents signed in to the queue, what each is doing, and the caller of each call from the queue.</li>
+<li>Point at an agent on a call to see its buttons. <strong>Listen</strong> lets you hear the call without being heard, where you are allowed to listen. <strong>Coach</strong> lets you speak to the agent alone, and <strong>Join</strong> speaks to both sides. Coach and Join are only for people allowed to coach.</li>
 </ul>
 <h2 id="last-30-days">Last 30 days</h2>
 <ul>
@@ -103,6 +111,7 @@
 </ul>
 <p>Each part shows only to people allowed to see it.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#now">Now</a><a href="#today">Today</a><a href="#last-half-hour">Last half hour</a><a href="#agents-tab">Agents tab</a><a href="#last-30-days">Last 30 days</a></nav>
 </main>
 <footer>
   <div class="wrap row">

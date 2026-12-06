@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.xema.in/</loc></url>
   <url><loc>https://www.xema.in/api/</loc></url>
+  <url><loc>https://www.xema.in/features/routing.html</loc></url>
+  <url><loc>https://www.xema.in/features/dialers.html</loc></url>
+  <url><loc>https://www.xema.in/features/ai-agents.html</loc></url>
+  <url><loc>https://www.xema.in/features/reporting.html</loc></url>
+  <url><loc>https://www.xema.in/features/agent-desk.html</loc></url>
   <url><loc>https://www.xema.in/docs/</loc></url>
   <url><loc>https://www.xema.in/docs/backups.html</loc></url>
   <url><loc>https://www.xema.in/docs/commands.html</loc></url>

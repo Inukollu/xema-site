@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -95,6 +99,7 @@ server requires a specific name.</p>
 <p>A VLAN definition holds only the VLAN and the port it uses. VLAN addresses are set on the <strong>Addresses</strong> tab,
 together with the addresses of all other interfaces.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#required-information">Required information</a><a href="#interface-name">Interface name</a><a href="#addresses">Addresses</a></nav>
 </main>
 <footer>
   <div class="wrap row">

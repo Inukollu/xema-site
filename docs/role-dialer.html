@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -120,6 +124,7 @@ sudo xema dialer manual &lt;dialer&gt;       # name one; it must be a manual dia
 sudo xema dialer manual --clear        # name none
 </code></pre>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#putting-it-on-a-server">Putting it on a server</a><a href="#taking-it-off">Taking it off</a><a href="#checking-it">Checking it</a><a href="#restarting-it">Restarting it</a><a href="#running-a-dialer">Running a dialer</a><a href="#the-clusters-manual-dialer">The cluster's manual dialer</a></nav>
 </main>
 <footer>
   <div class="wrap row">

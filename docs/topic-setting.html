@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -159,6 +163,7 @@ is written.</p>
 <li><a href="commands.html#settings"><code>xema settings</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#dialers">Dialers</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

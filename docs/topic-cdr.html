@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -127,6 +131,7 @@ call, such as filling a column from other fields or from another table.</p>
 <li><a href="commands.html#cdr-setup"><code>xema cdr setup</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#cdr-variables">CDR variables</a><a href="#post-processing-script">Post-processing script</a><a href="#when-changes-apply">When changes apply</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

@@ -38,6 +38,10 @@
 </header>
 <main class="wrap doc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -95,6 +99,7 @@ sudo xema broker queues migrate --dry-run
 sudo xema broker queues migrate           # move them to the type that survives a broker server going away
 </code></pre>
   </article>
+  
 </main>
 <footer>
   <div class="wrap row">

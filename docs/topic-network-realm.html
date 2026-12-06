@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -104,6 +108,7 @@ through that carrier are dropped.</p>
 does. They only save; <code>sudo xema carrier-link apply</code> applies them, as <strong>Apply</strong> does here. <code>xema carrier-link fields</code> lists what can
 be set.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#information-required-from-the-carrier">Information required from the carrier</a><a href="#assigned-automatically">Assigned automatically</a><a href="#sending-calls-through-a-carrier">Sending calls through a carrier</a><a href="#applying">Applying</a><a href="#from-the-command-line">From the command line</a></nav>
 </main>
 <footer>
   <div class="wrap row">

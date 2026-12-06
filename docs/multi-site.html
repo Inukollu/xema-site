@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -227,6 +231,7 @@ sudo xema init                        # then, on it, if it is to be a cluster of
 <p>Anything the departing machine was responsible for moves to a machine that stays, rather than being
 left pointing at something that has gone.</p>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#more-servers-one-contact-centre">More servers, one contact centre</a><a href="#several-contact-centres">Several contact centres</a><a href="#choosing">Choosing</a><a href="#taking-one-out">Taking one out</a></nav>
 </main>
 <footer>
   <div class="wrap row">

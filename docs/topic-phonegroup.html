@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -111,6 +115,7 @@ are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each suc
 <li><a href="commands.html#phonegroups"><code>xema phonegroups</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#settings">Settings</a><a href="#in-the-list">In the list</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

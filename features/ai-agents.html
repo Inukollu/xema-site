@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI voice agents — Xema</title>
+<meta name="description" content="AI voice agents in Xema — open conversations in the caller's language, tools from your own APIs and MCP servers, guardrails and full transcripts.">
+<link rel="canonical" href="https://www.xema.in/features/ai-agents.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="AI voice agents — Xema">
+<meta property="og:description" content="AI voice agents in Xema — open conversations in the caller's language, tools from your own APIs and MCP servers, guardrails and full transcripts.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product" aria-current="page">Product</a>
+        <a href="../#deploy">Deployment</a>
+        <a href="../docs/">Docs</a>
+        <a href="../api/">API</a>
+        <a href="mailto:support@xema.in">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="hero feature-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI</p>
+      <h1>AI voice agents</h1>
+      <p class="lede">An AI agent answers the caller, holds a natural conversation in their language, and looks things up in your own systems — then hands the call back to your flow.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../#install">Install on a server <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:support@xema.in?subject=Xema%20evaluation">Talk to us</a>
+      </div>
+    </div>
+    <div class="shot" data-feature="ai-agents" role="img" aria-label="An AI agent conversation: the caller asks for their balance, the agent looks it up through a tool and answers.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">AI agent — Balance enquiries</span><span class="shot-url">Transcript</span></div>
+        <div class="shot-body">
+          <div class="chat">
+            <div class="msg caller-msg">Hi, what's left on my prepaid plan?</div>
+            <div class="tool">get_balance(cli = "+91 98••• ••234")</div>
+            <div class="msg ava">You have ₹412 and 6 GB left, valid until 14 December. Would you like to recharge?</div>
+            <div class="msg caller-msg">No, that's fine. Thanks.</div>
+          </div>
+        </div>
+      </div> <!-- /shot -->
+  </div>
+</section>
+<section class="feature-body">
+  <div class="wrap">
+    <article class="prose">
+<h2 id="a-step-in-your-call-flow">A step in your call flow</h2>
+<p>An AI agent is another place a call can go, like a menu or a queue. It greets the caller and holds an open
+conversation. When the caller hangs up, or presses one of the exit keys you set, the call carries on through the
+rest of your flow — to a queue, an agent, or wherever you send it next.</p>
+<ul>
+<li><strong>In the caller's language.</strong> It starts in the line's language and switches to the caller's.</li>
+<li><strong>Interruptible.</strong> Callers can always talk over it, as they would with a person.</li>
+<li><strong>Guardrails.</strong> You set the persona and its limits, including what it must not discuss.</li>
+<li><strong>A safety limit.</strong> A timeout ends the conversation if it runs too long.</li>
+</ul>
+<h2 id="tools-from-your-own-systems">Tools from your own systems</h2>
+<p>The agent answers questions by calling your systems while it talks.</p>
+<ul>
+<li><strong>Your HTTP APIs.</strong> Any JSON API you have described to Xema can become a tool. The caller's number and the call's
+  ID are filled in automatically; the model fills in the rest.</li>
+<li><strong>MCP servers.</strong> Connect a Model Context Protocol server, and all of its tools are available to the agent.</li>
+</ul>
+<h2 id="your-choice-of-provider">Your choice of provider</h2>
+<p>Use OpenAI, Azure OpenAI, or a speech service running on your own network. A provider can be tested from the admin
+pages or the command line before any caller reaches it.</p>
+<h2 id="a-record-of-every-conversation">A record of every conversation</h2>
+<p>The full transcript is stored with the call record, under the call's ID, and up to 8,000 characters of it are kept in
+a variable the rest of your flow can use.</p>
+<p><a href="../docs/topic-aiagent.html">Read about AI agents</a> · <a href="../docs/topic-aiprovider.html">Read about AI providers</a></p>
+    </article>
+  </div>
+</section>
+<section class="tinted more">
+  <div class="wrap">
+    <p class="eyebrow">More features</p>
+    <div class="grid">
+      <a class="card" href="routing.html" style="text-decoration:none"><h3>Call routing</h3><p>Every caller reaches the agent who can help them, through call flows you design and queues that route on skill.</p></a>
+      <a class="card" href="dialers.html" style="text-decoration:none"><h3>Outbound dialers</h3><p>Dial your lists at the pace and hours you set, and hand every answered call to the same queues and agents as inbound.</p></a>
+      <a class="card" href="reporting.html" style="text-decoration:none"><h3>Live view and reporting</h3><p>Wallboards that show every queue and agent as it happens, and reports that count the same calls the same way.</p></a>
+      <a class="card" href="agent-desk.html" style="text-decoration:none"><h3>Agent desk</h3><p>Agents take calls in a web page with a headset. Supervisors listen, coach and join from their own screens.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="../docs/">Docs</a>
+    <a href="../api/">API</a>
+    <a href="mailto:support@xema.in">support@xema.in</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

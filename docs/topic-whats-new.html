@@ -38,6 +38,10 @@
 </header>
 <main class="wrap doc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -89,9 +93,11 @@
 <li>Changes that need something from you come first. <strong>Action needed</strong> says what to do. <strong>Changed behaviour</strong> says
   what now works differently.</li>
 <li>Each change shows its version, its date and the parts of Xema it changed.</li>
+<li>Changes that make no difference to you, such as test fixes, are left out, unless they need something from you.</li>
 <li>If no release notes are installed, the page says so.</li>
 </ul>
   </article>
+  
 </main>
 <footer>
   <div class="wrap row">

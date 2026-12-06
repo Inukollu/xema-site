@@ -36,8 +36,12 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -160,6 +164,7 @@ and QAs lose access to it. A process with workload plans cannot be deleted; dele
 <li><a href="commands.html#processes"><code>xema processes</code></a></li>
 </ul>
   </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#settings">Settings</a><a href="#calls-in">Calls in</a><a href="#now">Now</a><a href="#in-this-process">In this process</a><a href="#scheduled-calls">Scheduled calls</a><a href="#owners-and-qas">Owners and QAs</a><a href="#agent-alert">Agent alert</a><a href="#agent-pauses-agent-ui-panels-and-dialers">Agent pauses, Agent UI panels and Dialers</a><a href="#processes-you-look-after">Processes you look after</a><a href="#deleting-a-process">Deleting a process</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

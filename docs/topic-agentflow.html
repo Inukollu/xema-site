@@ -38,6 +38,10 @@
 </header>
 <main class="wrap doc" id="main">
   <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
     <details class="docnav" open>
       <summary>Documentation menu</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -94,6 +98,7 @@ move them to another flow.</p>
 <li><strong>Flow</strong>: the flow the caller moves to. The caller starts at the flow's first block.</li>
 </ul>
   </article>
+  
 </main>
 <footer>
   <div class="wrap row">
