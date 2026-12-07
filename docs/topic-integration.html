@@ -84,29 +84,39 @@
   </aside>
   <article class="prose">
 <h1 id="integration">integration</h1>
-<p>An integration is another system Xema works with, such as a CRM or a ticketing system. Xema sends it events, such
-as a call being answered, and its system may ask Xema to do things, such as close a call.</p>
+<p>An integration is another system Xema works with, such as a CRM or a ticketing system. Xema sends it messages when
+things happen, such as a call being answered, and its system may ask Xema to do things, such as end a call.</p>
 <h2 id="the-list">The list</h2>
 <ul>
-<li>Each integration shows whether it is on, how many events it is sent and how many kinds of request it takes.</li>
-<li><strong>Send nothing</strong> counts the integrations that no event is sent to.</li>
-<li><strong>Test</strong> sends one test event to each webhook of the integration. The page asks before sending, because some
-  systems may save the test as a record.</li>
+<li>Each integration shows how it is doing: <strong>Delivering</strong>, <strong>Failing</strong>, <strong>Nothing sent yet</strong> or <strong>Off</strong>.</li>
+<li>Under it, how many messages wait to be sent, and when it last delivered or failed.</li>
+<li><strong>New</strong> makes an integration. Its type and key are chosen once and cannot be changed after.</li>
+<li><strong>Delivery records</strong> sets how many days Xema keeps the record of each message sent, from 1 to 3650. It is 30 days
+  until you change it. Leave it empty to keep every record.</li>
 </ul>
 <h2 id="an-integrations-page">An integration's page</h2>
 <ul>
-<li><strong>Overview</strong> says what the integration sends and takes, and has <strong>Test</strong>. After a test, each webhook shows the
-  answer it gave, such as "Answered 200 in 340 ms", or why there was none. The answers stay until you leave the
-  page.</li>
-<li><strong>Deliveries</strong> are not recorded yet, so the page cannot show whether events are reaching the system between tests.</li>
-<li><strong>Sends</strong> lists the events sent, each with the webhook it uses, and whether it is narrowed to one queue, trunk,
-  process or dialer. Open a row to see its webhook.</li>
-<li><strong>Takes</strong> lists the requests its system may make, and whether a caller needs a key.</li>
-<li><strong>Settings</strong> has the name, the description and whether it is on. While it is off, none of its events is sent and
-  none of its requests is taken. Delete removes its events, with their webhooks, and the requests it takes.</li>
+<li><strong>Overview</strong> shows its health, what it sends and takes, and the triggers that are failing. <strong>Test</strong> sends one test
+  message to each trigger that is on, and shows each system's answer, such as "Answered 200 in 340 ms". The page asks
+  before sending, because some systems may save a test as a record.</li>
+<li><strong>Sends</strong> lists its triggers: what Xema sends the system. Each shows its last try and, when it failed, why and how
+  many times in a row. <strong>Test</strong> sends one test message to a trigger that is on, in an integration that is on.
+  <strong>History</strong> lists its tries, newest first; <strong>Older</strong> shows more. <strong>Resend</strong> sends again what
+  the trigger sent in a period you choose, such as while the system was down. The page asks first, because the system
+  may record those messages twice.</li>
+<li><strong>Takes</strong> lists its actions: what the system may ask Xema to do. Each says whether anyone may call it or a caller
+  needs a key.</li>
+<li><strong>Settings</strong> has the name, the description, the settings its type asks for, the key it presents and the most calls
+  a minute. Delete removes the integration with its triggers and actions.</li>
 </ul>
+<p>A trigger or an action has its own switch. It works only while it and its integration are both on.</p>
+<h2 id="keys">Keys</h2>
+<p>Keys are added from the command line. The page lets you pick one by name, but never shows it.</p>
+<h2 id="when-someone-else-changed-it-first">When someone else changed it first</h2>
+<p>If someone saved a change while you had the page open, your save is refused. The page reloads with their change, so
+you can make yours again.</p>
 <h2 id="who-can-use-it">Who can use it</h2>
-<p>Only administrators can change integrations or send a test.</p>
+<p>Only administrators can see and change integrations or send a test.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#integration-add"><code>xema integration add</code></a></li>
@@ -119,7 +129,7 @@ as a call being answered, and its system may ask Xema to do things, such as clos
 <li><a href="commands.html#integrations"><code>xema integrations</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-list">The list</a><a href="#an-integrations-page">An integration's page</a><a href="#who-can-use-it">Who can use it</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-list">The list</a><a href="#an-integrations-page">An integration's page</a><a href="#keys">Keys</a><a href="#when-someone-else-changed-it-first">When someone else changed it first</a><a href="#who-can-use-it">Who can use it</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
