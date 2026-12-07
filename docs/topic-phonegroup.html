@@ -89,14 +89,39 @@ phones can do. The listen and coach codes, outbound dialling (with its trunk and
 group, not on the individual phone. A change to a group applies to every phone in it.</p>
 <h2 id="settings">Settings</h2>
 <ul>
-<li><strong>Allow listen and coach codes</strong> lets phones in this group dial 61 to listen to a call, or 60 to coach the
-  agent, followed by the agent's extension. The person dialling then keys their sign-in number and PIN. They need an
-  agent record and the coach permission, and the agent's team must allow it. There is no code to join a call.</li>
+<li><strong>Allow listen and coach codes</strong> lets phones in this group dial <code>*75</code> to listen to an agent's call or coach the
+  agent. See Desk phone codes below. The person needs the listen or coach permission, and the agent's
+  team must allow it. There is no code to join a call.</li>
 <li><strong>Enable dial</strong> allows outbound calls and shows the related settings: the <strong>Trunk</strong> used for the calls, the
   <strong>CLI</strong> presented to the called party, and whether calls are recorded.</li>
 <li><strong>Manual dialer</strong> places the calls its agents make themselves, call backs and conference parties, where the
   agent's queue, team and process name none. None leaves it to the cluster settings. Only a dialer of the Manual
   type can be chosen.</li>
+</ul>
+<h2 id="desk-phone-codes">Desk phone codes</h2>
+<p>A desk phone works with no computer. Every code starts with <code>*</code>. Once you are signed in at the phone, nothing asks
+for your PIN again.</p>
+<ul>
+<li><code>*70</code>, your sign-in number, then <code>#</code>: signs you in at this phone. Type your PIN and <code>#</code> when asked.</li>
+<li><code>*71</code>: signs you out.</li>
+<li><code>*72</code>: makes you ready again, back from a break or at the end of your wrap-up. If the call has outcomes, the phone
+  reads them out, such as "Press 1 for Sale, 2 for Callback", and you press the one that fits.</li>
+<li><code>*73</code>: takes a break. The phone reads out the break types, such as "Press 1 for Lunch, 2 for Tea", and you press one.</li>
+<li>
+<p><code>*75</code>: listens to or coaches an agent. Type the agent's four-digit number. The phone says the agent's name, then
+  "Press 1 to listen, 2 to coach." Hang up to stop.</p>
+</li>
+<li>
+<p><code>*72</code> and <code>*73</code> work only when you are signed in at that phone. Otherwise the phone says "Please sign in first with
+  star seven zero."</p>
+</li>
+<li>In a list of more than nine, the phone reads eight, then "9 for more". A wrong key reads the list once more, and a
+  second wrong key ends the call.</li>
+<li><code>*75</code> works only on phones in a group that allows the listen and coach codes. If you are signed in at that
+  phone, it asks for no PIN. Otherwise it asks for your number and PIN first.</li>
+<li>If the agent is not on a call, the phone says "That agent is not on a call." and ends the call. It listens to the agent's current call only. If you cannot listen to that
+  agent, for any reason, the phone says "You can't listen to that agent." and ends the call.</li>
+<li>The older codes, <code>61</code> and <code>60</code> followed by the agent's number, still work, but <code>*75</code> is the way to use.</li>
 </ul>
 <h2 id="in-the-list">In the list</h2>
 <ul>
@@ -118,7 +143,7 @@ are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each suc
 <li><a href="commands.html#phonegroups"><code>xema phonegroups</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#settings">Settings</a><a href="#in-the-list">In the list</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#settings">Settings</a><a href="#desk-phone-codes">Desk phone codes</a><a href="#in-the-list">In the list</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
