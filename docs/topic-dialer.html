@@ -112,7 +112,8 @@ answered calls to a queue's agents.</p>
   nought when the dialer is restarted, so it is not a count for the day.</li>
 <li><strong>In calls now</strong>: calls it has placed that have not ended yet. A preview dialer does not show it.</li>
 <li><strong>Lines in use</strong>: the lines its calls take now, of the most its trunks allow. Where a trunk has no limit, only the
-  lines in use are shown; where they cannot be counted, the figure is left out.</li>
+  lines in use are shown. Where a server did not answer and they cannot be counted, the tile says so in place of the
+  figure.</li>
 <li><strong>Agents</strong>: its queue's agents who are free, on a call or wrapping up, of those signed in. An agentless dialer does
   not show it.</li>
 <li><strong>Running since</strong>: when it was last started.</li>
@@ -132,6 +133,11 @@ answered calls to a queue's agents.</p>
 showing nought.</p>
 <p>When a list has made its last redial pass (number 999), the page says so. Its numbers are not dialled again until a
 new list is loaded.</p>
+<h2 id="today">Today</h2>
+<p>Anyone allowed to see dialer history sees what the dialer's calls came to today: <strong>Placed</strong>, then <strong>Answered</strong>, <strong>No
+answer</strong>, <strong>Busy</strong> and <strong>Failed</strong>, each with its share of the calls placed, and <strong>Dropped</strong>, as a share of the calls
+answered. Numbers it did not dial because they are on the do-not-call list, or because a number limit held them, are
+shown when there are some. A dialer that placed nothing today says so.</p>
 <h2 id="dialing">Dialing</h2>
 <ul>
 <li>Pace depends on the type. For an agentless dialer it is the calls placed each minute. For a power dialer it
@@ -200,7 +206,7 @@ are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each suc
 <li><a href="commands.html#dialers-status"><code>xema dialers status</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#status">Status</a><a href="#now">Now</a><a href="#dialing">Dialing</a><a href="#dialing-hours">Dialing hours</a><a href="#datasets">Datasets</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#status">Status</a><a href="#now">Now</a><a href="#today">Today</a><a href="#dialing">Dialing</a><a href="#dialing-hours">Dialing hours</a><a href="#datasets">Datasets</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

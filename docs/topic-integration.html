@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>integration — Xema docs</title>
+<meta name="description" content="An integration is another system Xema works with, such as a CRM or a ticketing system.">
+<link rel="canonical" href="https://www.xema.in/docs/topic-integration.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="integration — Xema docs">
+<meta property="og:description" content="An integration is another system Xema works with, such as a CRM or a ticketing system.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product">Product</a>
+        <a href="./" aria-current="page">Docs</a>
+        <a href="../api/">API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
+      </div>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap doc has-toc" id="main">
+  <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <details class="docnav" open>
+      <summary>Documentation menu</summary>
+      <nav class="navlist" aria-label="Documentation">
+    <h4>Documentation</h4>
+    <a href="./">Overview</a>
+    <a href="first-server.html">Your first server</a>
+    <a href="multi-site.html">Clusters</a>
+    <a href="roles.html">Roles</a>
+    <a href="from-v1.html">Moving a V1 server to V2</a>
+    <a href="backups.html">Backups</a>
+    <a href="dev-builds.html">Dev builds</a>
+    <a href="switches.html">Switches</a>
+    <a href="commands.html">Commands</a>
+    <a href="topics.html" aria-current="page">Topics</a>
+    <h4>Roles</h4>
+    <a href="role-manager.html">Manager</a>
+    <a href="role-bff.html">BFF</a>
+    <a href="role-queue.html">Queue</a>
+    <a href="role-bridge.html">Bridge</a>
+    <a href="role-park.html">Park</a>
+    <a href="role-recorder.html">Recorder</a>
+    <a href="role-tone.html">Tone</a>
+    <a href="role-astermq.html">AsterMQ</a>
+    <a href="role-fastlane.html">Fastlane</a>
+    <a href="role-fastagi.html">FastAGI</a>
+    <a href="role-sipper.html">Sipper</a>
+    <a href="role-dialer.html">Dialer</a>
+    <a href="role-simplecdr.html">Call record</a>
+    <a href="role-metrics.html">Metrics</a>
+    <a href="role-integrations.html">Integrations</a>
+    <a href="role-highway.html">Highway</a>
+    <a href="role-ava.html">Ava</a>
+    <a href="role-database.html">Database</a>
+    <a href="role-broker.html">Broker</a>
+    <a href="role-redis.html">Cache</a>
+    <a href="role-asterisk.html">Switch</a>
+    <a href="role-host.html">Host</a>
+      </nav>
+    </details>
+  </aside>
+  <article class="prose">
+<h1 id="integration">integration</h1>
+<p>An integration is another system Xema works with, such as a CRM or a ticketing system. Xema sends it events, such
+as a call being answered, and its system may ask Xema to do things, such as close a call.</p>
+<h2 id="the-list">The list</h2>
+<ul>
+<li>Each integration shows whether it is on, how many events it is sent and how many kinds of request it takes.</li>
+<li><strong>Send nothing</strong> counts the integrations that no event is sent to.</li>
+<li><strong>Test</strong> sends one test event to each webhook of the integration. The page asks before sending, because some
+  systems may save the test as a record.</li>
+</ul>
+<h2 id="an-integrations-page">An integration's page</h2>
+<ul>
+<li><strong>Overview</strong> says what the integration sends and takes, and has <strong>Test</strong>. After a test, each webhook shows the
+  answer it gave, such as "Answered 200 in 340 ms", or why there was none. The answers stay until you leave the
+  page.</li>
+<li><strong>Deliveries</strong> are not recorded yet, so the page cannot show whether events are reaching the system between tests.</li>
+<li><strong>Sends</strong> lists the events sent, each with the webhook it uses, and whether it is narrowed to one queue, trunk,
+  process or dialer. Open a row to see its webhook.</li>
+<li><strong>Takes</strong> lists the requests its system may make, and whether a caller needs a key.</li>
+<li><strong>Settings</strong> has the name, the description and whether it is on. While it is off, none of its events is sent and
+  none of its requests is taken. Delete removes its events, with their webhooks, and the requests it takes.</li>
+</ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<p>Only administrators can change integrations or send a test.</p>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-list">The list</a><a href="#an-integrations-page">An integration's page</a><a href="#who-can-use-it">Who can use it</a></nav>
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="./">Docs</a>
+    <a href="../api/">API</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
