@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 456 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 466 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 456 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 466 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 456 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 466 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -2764,45 +2764,114 @@
 </ul>
 <h2 id="integrations-and-ai">Integrations and AI</h2>
 <p>Webhooks, CRMs, lookups and the other apps a call can reach, and the AI behind them.</p>
+<p>What it is: <a href="topic-integration.html">integration</a></p>
+<h3 id="integrations"><code>integrations</code></h3>
+<pre><code>xema integrations
+</code></pre>
+<p>The integrations, each with whether it is on and how its webhooks are doing: <code>xema integrations</code>.</p>
+<ul>
+<li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
+</ul>
+<h3 id="integration-add"><code>integration add</code></h3>
+<pre><code>xema integration add [&lt;words&gt;…]
+</code></pre>
+<p>Connect a system: <code>xema integration add CRM description="Sales CRM"</code>. It starts on.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema integration fields</code> lists the fields.</li>
+</ul>
+<h3 id="integration-fields"><code>integration fields</code></h3>
+<pre><code>xema integration fields
+</code></pre>
+<p>What can be set on an integration.</p>
+<h3 id="integration-off"><code>integration off</code></h3>
+<pre><code>xema integration off &lt;integration&gt;
+</code></pre>
+<p>Switch an integration off: none of its webhooks sends, and each keeps its own switch.</p>
+<ul>
+<li><code>&lt;integration&gt;</code>: The integration, by name.</li>
+</ul>
+<h3 id="integration-on"><code>integration on</code></h3>
+<pre><code>xema integration on &lt;integration&gt;
+</code></pre>
+<p>Switch an integration on: its webhooks that are on send again.</p>
+<ul>
+<li><code>&lt;integration&gt;</code>: The integration, by name.</li>
+</ul>
+<h3 id="integration-remove"><code>integration remove</code></h3>
+<pre><code>xema integration remove [&lt;words&gt;…]
+</code></pre>
+<p>Remove an integration, with its webhooks and actions.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
+</ul>
+<h3 id="integration-set"><code>integration set</code></h3>
+<pre><code>xema integration set [&lt;words&gt;…]
+</code></pre>
+<p>Change an integration: <code>xema integration set CRM description="Sales CRM"</code>. What is not named is kept.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
+</ul>
+<h3 id="integration-show"><code>integration show</code></h3>
+<pre><code>xema integration show &lt;integration&gt;
+</code></pre>
+<p>One integration, every field: <code>xema integration show crm</code>.</p>
+<ul>
+<li><code>&lt;integration&gt;</code>: The integration, by name.</li>
+</ul>
 <p>What it is: <a href="topic-webhook.html">webhook</a></p>
 <h3 id="webhooks"><code>webhooks</code></h3>
-<pre><code>xema webhooks
+<pre><code>xema webhooks &lt;integration&gt;
 </code></pre>
-<p>The webhooks: <code>xema webhooks</code>.</p>
+<p>An integration's webhooks: <code>xema webhooks crm</code>.</p>
 <ul>
+<li><code>&lt;integration&gt;</code>: The integration, by name.</li>
 <li><code>--fields &lt;fields&gt;</code>: Fields to show beside the name, comma-separated, in place of the usual columns: the names <code>show</code> prints.</li>
 </ul>
 <h3 id="webhook-add"><code>webhook add</code></h3>
 <pre><code>xema webhook add [&lt;words&gt;…]
 </code></pre>
-<p>Add a webhook: <code>xema webhook add crm-push verb=post url=https://crm.example/hook</code>.</p>
+<p>Send an integration an event: <code>xema webhook add crm answered event=call.answered verb=post url=https://crm.example/hook</code>. It starts on.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: Its name, then field=value; <code>xema webhook fields</code> lists the fields.</li>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, the webhook's name, then field=value; <code>xema webhook fields</code> lists them.</li>
 </ul>
 <h3 id="webhook-fields"><code>webhook fields</code></h3>
 <pre><code>xema webhook fields
 </code></pre>
 <p>What can be set on a webhook.</p>
+<h3 id="webhook-off"><code>webhook off</code></h3>
+<pre><code>xema webhook off [&lt;words&gt;…]
+</code></pre>
+<p>Switch a webhook off: <code>xema webhook off crm answered</code>.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook.</li>
+</ul>
+<h3 id="webhook-on"><code>webhook on</code></h3>
+<pre><code>xema webhook on [&lt;words&gt;…]
+</code></pre>
+<p>Switch a webhook on: <code>xema webhook on crm answered</code>. It sends while its integration is on too.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook.</li>
+</ul>
 <h3 id="webhook-remove"><code>webhook remove</code></h3>
 <pre><code>xema webhook remove [&lt;words&gt;…]
 </code></pre>
-<p>Remove a webhook. Several can be named, and each is removed in turn.</p>
+<p>Remove a webhook: <code>xema webhook remove crm answered</code>. Several can be named after the integration.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The webhook, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook, or several; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
 <h3 id="webhook-set"><code>webhook set</code></h3>
 <pre><code>xema webhook set [&lt;words&gt;…]
 </code></pre>
-<p>Change a webhook: <code>xema webhook set crm-push url=https://crm.example/v2</code>. What is not named is kept.</p>
+<p>Change a webhook: <code>xema webhook set crm answered url=https://crm.example/v2</code>. What is not named is kept.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The webhook, by name, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, the webhook, or several, or <code>--all</code>, then field=value; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
 <h3 id="webhook-show"><code>webhook show</code></h3>
-<pre><code>xema webhook show &lt;webhook&gt;
+<pre><code>xema webhook show [&lt;words&gt;…]
 </code></pre>
-<p>One webhook, every field: <code>xema webhook show crm-push</code>.</p>
+<p>One webhook, every field: <code>xema webhook show crm answered</code>.</p>
 <ul>
-<li><code>&lt;webhook&gt;</code>: The webhook, by name.</li>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook.</li>
 </ul>
 <p>What it is: <a href="topic-crm.html">crm</a></p>
 <h3 id="crms"><code>crms</code></h3>
