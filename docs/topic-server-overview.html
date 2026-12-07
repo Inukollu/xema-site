@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>server-overview — Xema docs</title>
+<meta name="description" content="One server at a glance: the calls it carried today, how busy it got, and whether it stayed up.">
+<link rel="canonical" href="https://www.xema.in/docs/topic-server-overview.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="server-overview — Xema docs">
+<meta property="og:description" content="One server at a glance: the calls it carried today, how busy it got, and whether it stayed up.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product">Product</a>
+        <a href="./" aria-current="page">Docs</a>
+        <a href="../api/">API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
+      </div>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap doc" id="main">
+  <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <details class="docnav" open>
+      <summary>Documentation menu</summary>
+      <nav class="navlist" aria-label="Documentation">
+    <h4>Documentation</h4>
+    <a href="./">Overview</a>
+    <a href="first-server.html">Your first server</a>
+    <a href="multi-site.html">Clusters</a>
+    <a href="roles.html">Roles</a>
+    <a href="from-v1.html">Moving a V1 server to V2</a>
+    <a href="backups.html">Backups</a>
+    <a href="dev-builds.html">Dev builds</a>
+    <a href="switches.html">Switches</a>
+    <a href="commands.html">Commands</a>
+    <a href="topics.html" aria-current="page">Topics</a>
+    <h4>Roles</h4>
+    <a href="role-manager.html">Manager</a>
+    <a href="role-bff.html">BFF</a>
+    <a href="role-queue.html">Queue</a>
+    <a href="role-bridge.html">Bridge</a>
+    <a href="role-park.html">Park</a>
+    <a href="role-recorder.html">Recorder</a>
+    <a href="role-tone.html">Tone</a>
+    <a href="role-astermq.html">AsterMQ</a>
+    <a href="role-fastlane.html">Fastlane</a>
+    <a href="role-fastagi.html">FastAGI</a>
+    <a href="role-sipper.html">Sipper</a>
+    <a href="role-dialer.html">Dialer</a>
+    <a href="role-simplecdr.html">Call record</a>
+    <a href="role-metrics.html">Metrics</a>
+    <a href="role-integrations.html">Integrations</a>
+    <a href="role-highway.html">Highway</a>
+    <a href="role-ava.html">Ava</a>
+    <a href="role-database.html">Database</a>
+    <a href="role-broker.html">Broker</a>
+    <a href="role-redis.html">Cache</a>
+    <a href="role-asterisk.html">Switch</a>
+    <a href="role-host.html">Host</a>
+      </nav>
+    </details>
+  </aside>
+  <article class="prose">
+<h1 id="server-overview">server-overview</h1>
+<p>One server at a glance: the calls it carried today, how busy it got, and whether it stayed up.</p>
+<h2 id="today">Today</h2>
+<ul>
+<li><strong>Calls carried</strong> counts the calls that went through this server today.</li>
+<li><strong>Most at once</strong> is the most calls it carried at the same moment, and when.</li>
+<li><strong>Of the day up</strong> is the share of today it was running. Any time it was down shows in amber.</li>
+<li><strong>Calls parked</strong> counts the calls parked on this server today.</li>
+</ul>
+<h2 id="charts">Charts</h2>
+<ul>
+<li><strong>Today, hour by hour</strong> shows the calls carried in each hour.</li>
+<li><strong>Last 7 days</strong> shows the calls carried each day, and the most at once.</li>
+</ul>
+<p>These figures show to people allowed to see the system. Open a server from its name on the Servers tab.</p>
+  </article>
+  
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="./">Docs</a>
+    <a href="../api/">API</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

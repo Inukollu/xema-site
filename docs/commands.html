@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 466 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 468 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 466 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 468 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 466 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 468 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -2858,6 +2858,15 @@
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook, or several; <code>--yes</code> answers the confirmation up front.</li>
 </ul>
+<h3 id="webhook-resend"><code>webhook resend</code></h3>
+<pre><code>xema webhook resend [&lt;words&gt;…]
+</code></pre>
+<p>Queue again what a webhook sent in a period: <code>xema webhook resend crm answered --from 2026-12-07T09:00 --to 2026-12-07T10:00</code>. A message still waiting is left alone; a period with nothing kept queues nothing and says so.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook.</li>
+<li><code>--from &lt;from&gt;</code>: The start of the period, a date and time; its offset is the server's where none is given.</li>
+<li><code>--to &lt;to&gt;</code>: The end of the period, not in the future.</li>
+</ul>
 <h3 id="webhook-set"><code>webhook set</code></h3>
 <pre><code>xema webhook set [&lt;words&gt;…]
 </code></pre>
@@ -2869,6 +2878,13 @@
 <pre><code>xema webhook show [&lt;words&gt;…]
 </code></pre>
 <p>One webhook, every field: <code>xema webhook show crm answered</code>.</p>
+<ul>
+<li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook.</li>
+</ul>
+<h3 id="webhook-test"><code>webhook test</code></h3>
+<pre><code>xema webhook test [&lt;words&gt;…]
+</code></pre>
+<p>Send a webhook one test delivery now: <code>xema webhook test crm answered</code>. Manager has this server's Integrations send it and answers the attempt, marked as a test. A webhook or integration switched off is refused, saying so.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: The integration, by name, then the webhook.</li>
 </ul>

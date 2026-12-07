@@ -147,11 +147,18 @@ answers without opening it.</p>
 <h2 id="built-reports">Built reports</h2>
 <p>A built report counts calls without SQL. Choose what it counts (interactions, calls or agent calls) and the
 columns to group by, such as a queue, a disposition or a value set by a flow. Each group becomes a row with
-the figures available for that source, such as calls answered or average handling time. With no columns
-selected, the report lists every row with every column.</p>
-<p>A filter keeps only the rows where the column has the given value, as shown in the report.</p>
-<p>You own a built report, and only you can edit it. It counts calls in the processes you own, or all calls if
-your role covers every process. Share it from the reports list, and view it in Data Portal.</p>
+the figures available for that source, such as calls answered or average handling time.</p>
+<p>With no columns to group by, the report lists every row. It shows every column, unless you add the columns you
+want under <strong>Columns</strong>. They are shown in the order you choose, and each can have its own heading. Some columns,
+such as long texts, can only be shown in a list, not grouped or filtered by.</p>
+<p>A filter keeps only the rows where the column has the given value, as shown in the report. Choose a queue, agent or
+process by name: the list shows those your own calls had in the last 30 days, the most common first, with how many
+calls each had. For a text, the values your calls had are suggested as you type. A number can also be
+compared: above, at least, below or at most a value. A date can be compared too: after, on or after, before, or on
+or before a day.</p>
+<p>You can build reports in Data Portal, under <strong>Build a report</strong>, as well as here. You own a built report, and only
+you can edit it: open it in Data Portal and choose <strong>Edit</strong>. It counts calls in the processes you own, or all
+calls if your role covers every process. Share it from the reports list or in Data Portal.</p>
 <p>From the command line, <code>xema report build &lt;file&gt;</code> saves a built report written to a JSON file. In the file,
 <code>source</code> is a number: 1 for interactions, 2 for calls, 3 for agent calls. <code>xema report columns calls</code> lists the columns a
 source can group by and filter on. <code>xema report run</code> runs a built report
