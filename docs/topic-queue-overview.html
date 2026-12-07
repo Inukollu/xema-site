@@ -92,7 +92,11 @@
 </ul>
 <h2 id="today">Today</h2>
 <ul>
-<li><strong>Offered</strong> is every call that reached the queue today. <strong>Answered</strong> and <strong>abandoned</strong> split it, and the percentages show the share answered and the share answered within the target.</li>
+<li><strong>Offered</strong> is every call that reached the queue today. <strong>Answered</strong> and <strong>abandoned</strong> split it, and the first
+  percentage is the share answered.</li>
+<li><strong>Within the target</strong> is the share of callers answered within the queue's answer target, out of all those offered,
+  so a caller who gave up waiting counts against it. Callers who hung up almost at once, under the queue's short-abandon
+  time, are left out. A queue with no target shows a dash.</li>
 <li><strong>Gave up, last 10 min</strong> counts callers who hung up while waiting in the last ten minutes.</li>
 <li><strong>Today, hour by hour</strong> shows the calls answered and abandoned in each hour.</li>
 </ul>

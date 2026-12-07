@@ -109,8 +109,8 @@ figure has one meaning, and every screen that shows it uses that meaning.</p>
 <li><strong>Abandoned</strong> is a caller who hung up while waiting in the queue, before an agent took the call.</li>
 <li><strong>Short abandoned</strong> is an abandoned caller who hung up after waiting less than the queue's short-abandon time. A
   caller who waited exactly that long is not short. The time is 5 seconds unless the cluster or the queue's process
-  sets another, from 0 to 60 seconds. A change to it starts at the next midnight UTC, so no day is counted against two
-  times.</li>
+  sets another, from 0 to 60 seconds; at 0 no call is short. A change to it starts at the next midnight UTC, so no day
+  is counted against two times.</li>
 <li><strong>Missed</strong> is a call offered to an agent that rang out without an answer. It counts against the agent and their
   team, and the caller stays in the queue. It is not the same as a missed call on a trunk.</li>
 </ul>
