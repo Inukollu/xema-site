@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-shift — Xema docs</title>
+<meta name="description" content="The agent's last 24 hours: when they were signed in and when they were on a break, with what their calls came to in">
+<link rel="canonical" href="https://www.xema.in/docs/topic-agent-shift.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="Xema">
+<meta property="og:title" content="agent-shift — Xema docs">
+<meta property="og:description" content="The agent's last 24 hours: when they were signed in and when they were on a break, with what their calls came to in">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product">Product</a>
+        <a href="./" aria-current="page">Docs</a>
+        <a href="../api/">API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
+      </div>
+      <a class="btn btn-primary" href="../#install">Install</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap doc" id="main">
+  <aside>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <details class="docnav" open>
+      <summary>Documentation menu</summary>
+      <nav class="navlist" aria-label="Documentation">
+    <h4>Documentation</h4>
+    <a href="./">Overview</a>
+    <a href="first-server.html">Your first server</a>
+    <a href="multi-site.html">Clusters</a>
+    <a href="roles.html">Roles</a>
+    <a href="from-v1.html">Moving a V1 server to V2</a>
+    <a href="backups.html">Backups</a>
+    <a href="dev-builds.html">Dev builds</a>
+    <a href="switches.html">Switches</a>
+    <a href="commands.html">Commands</a>
+    <a href="topics.html" aria-current="page">Topics</a>
+    <h4>Roles</h4>
+    <a href="role-manager.html">Manager</a>
+    <a href="role-bff.html">BFF</a>
+    <a href="role-queue.html">Queue</a>
+    <a href="role-bridge.html">Bridge</a>
+    <a href="role-park.html">Park</a>
+    <a href="role-recorder.html">Recorder</a>
+    <a href="role-tone.html">Tone</a>
+    <a href="role-astermq.html">AsterMQ</a>
+    <a href="role-fastlane.html">Fastlane</a>
+    <a href="role-fastagi.html">FastAGI</a>
+    <a href="role-sipper.html">Sipper</a>
+    <a href="role-dialer.html">Dialer</a>
+    <a href="role-simplecdr.html">Call record</a>
+    <a href="role-metrics.html">Metrics</a>
+    <a href="role-integrations.html">Integrations</a>
+    <a href="role-highway.html">Highway</a>
+    <a href="role-ava.html">Ava</a>
+    <a href="role-database.html">Database</a>
+    <a href="role-broker.html">Broker</a>
+    <a href="role-redis.html">Cache</a>
+    <a href="role-asterisk.html">Switch</a>
+    <a href="role-host.html">Host</a>
+      </nav>
+    </details>
+  </aside>
+  <article class="prose">
+<h1 id="agent-shift">agent-shift</h1>
+<p>The agent's last 24 hours: when they were signed in and when they were on a break, with what their calls came to in
+between.</p>
+<h2 id="timeline">Timeline</h2>
+<ul>
+<li><strong>Signed in</strong> shows each stretch the agent was signed in. <strong>On break</strong> shows each break.</li>
+<li>A stretch still going runs to the right edge, which is when you opened the tab.</li>
+<li>Point at a bar to see when it started and ended.</li>
+</ul>
+<h2 id="shift-log">Shift log</h2>
+<ul>
+<li>Each sign-in, break and sign-out is a line, oldest first. A break shows its name, how long it lasted and the reason
+  the agent gave, if any. Where the site has more than one break type of the same kind, such as two meal breaks, the
+  break is named by its kind, such as "Meal".</li>
+<li>A call still going may count as taken rather than placed until it ends.</li>
+<li>Between those lines is what the agent's calls came to in that stretch: how many, how many were answered and
+  placed, and the time spent on calls.</li>
+<li>A stretch with no calls has no calls line.</li>
+</ul>
+<p>The Shift tab shows to people allowed to read agents' history.</p>
+  </article>
+  
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <span>by TechSudoku</span>
+    <span class="spacer"></span>
+    <a href="./">Docs</a>
+    <a href="../api/">API</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
