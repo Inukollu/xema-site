@@ -91,14 +91,21 @@ things happen, such as a call being answered, and its system may ask Xema to do 
 <li>Each integration shows how it is doing: <strong>Delivering</strong>, <strong>Failing</strong>, <strong>Nothing sent yet</strong> or <strong>Off</strong>.</li>
 <li>Under it, how many messages wait to be sent, and when it last delivered or failed.</li>
 <li><strong>New</strong> makes an integration. Its type and key are chosen once and cannot be changed after.</li>
+<li>Tick integrations to <strong>Enable</strong>, <strong>Disable</strong> or <strong>Delete</strong> them together. While an integration is off, nothing is
+  sent to its system.</li>
 <li><strong>Delivery records</strong> sets how many days Xema keeps the record of each message sent, from 1 to 3650. It is 30 days
   until you change it. Leave it empty to keep every record.</li>
 </ul>
 <h2 id="an-integrations-page">An integration's page</h2>
 <ul>
-<li><strong>Overview</strong> shows its health, what it sends and takes, and the triggers that are failing. <strong>Test</strong> sends one test
+<li>
+<p><strong>Enabled</strong>, at the top of every tab, turns the integration on or off.</p>
+</li>
+<li>
+<p><strong>Overview</strong> shows its health, what it sends and takes, and the triggers that are failing. <strong>Test</strong> sends one test
   message to each trigger that is on, and shows each system's answer, such as "Answered 200 in 340 ms". The page asks
-  before sending, because some systems may save a test as a record.</li>
+  before sending, because some systems may save a test as a record.</p>
+</li>
 <li><strong>Sends</strong> lists its triggers: what Xema sends the system. Each shows its last try and, when it failed, why and how
   many times in a row. <strong>Test</strong> sends one test message to a trigger that is on, in an integration that is on.
   <strong>History</strong> lists its tries, newest first; <strong>Older</strong> shows more. <strong>Resend</strong> sends again what
