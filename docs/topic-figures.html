@@ -88,8 +88,8 @@
 figure has one meaning, and every screen that shows it uses that meaning.</p>
 <h2 id="when-a-figure-counts">When a figure counts</h2>
 <ul>
-<li><strong>A call is counted in the interval it began in.</strong> Offered, answered, abandoned, answered within the target and
-  missed all belong to the 15 minutes, hour or day the call started in, even when it ended later.</li>
+<li><strong>A call is counted in the interval it began in.</strong> Offered, answered, abandoned, short abandoned, answered within
+  the target and missed all belong to the 15 minutes, hour or day the call started in, even when it ended later.</li>
 <li><strong>Time is counted where it was spent.</strong> Waiting, talk, hold, wrap-up and an agent's time in each state are split
   across the intervals they ran through.</li>
 <li><strong>A finished call is counted when its wrap-up ends.</strong> Average handle time and its talk, hold and wrap-up are
@@ -107,15 +107,21 @@ figure has one meaning, and every screen that shows it uses that meaning.</p>
   cluster's totals count each call once.</li>
 <li><strong>Answered</strong> is a call an agent took from the queue.</li>
 <li><strong>Abandoned</strong> is a caller who hung up while waiting in the queue, before an agent took the call.</li>
+<li><strong>Short abandoned</strong> is an abandoned caller who hung up after waiting less than the queue's short-abandon time. A
+  caller who waited exactly that long is not short. The time is 5 seconds unless the cluster or the queue's process
+  sets another, from 0 to 60 seconds. A change to it starts at the next midnight UTC, so no day is counted against two
+  times.</li>
 <li><strong>Missed</strong> is a call offered to an agent that rang out without an answer. It counts against the agent and their
   team, and the caller stays in the queue. It is not the same as a missed call on a trunk.</li>
 </ul>
 <h2 id="service-level">Service level</h2>
 <ul>
-<li><strong>Service level = calls answered within the target ÷ calls offered</strong>, for each queue, as a percentage.</li>
+<li><strong>Service level = calls answered within the target ÷ (calls offered − short abandoned)</strong>, for each queue, as a
+  percentage.</li>
 <li>The target is the queue's answer time, set on the queue. A call answered at exactly the target counts as within it.
   A queue with no target has no service level.</li>
-<li>A caller who hangs up counts against the service level, however soon they hang up.</li>
+<li>A short abandon is left out of both sides: a caller who hung up before the queue's short-abandon time neither counts
+  for the service level nor against it. A caller who hung up after waiting that long or longer counts against it.</li>
 <li>Each call is judged against the target in force when it was answered or abandoned, so changing the target does not
   change past days.</li>
 <li>Dialer queues are left out, because their calls are placed, not offered.</li>
