@@ -133,6 +133,8 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   service its own certificate, naming the service's host name, this server's name and its cluster address.</li>
 <li>The CA's key and every service's key stay on this server, readable by root and the service that uses it. Nothing
   is printed.</li>
+<li>The CA's certificate, which is public, is recorded with the cluster, so the console on any server can check it is
+  talking to this stack. It is recorded again whenever it changes.</li>
 <li>A certificate is made again when it is within 60 days of its end, or when the server's name or address changes.
   Run <code>xema telemetry install</code> again to renew them.</li>
 <li>The settings file names no TLS files and no OpenSearch distinguished names. If it names them, the install refuses them.</li>
