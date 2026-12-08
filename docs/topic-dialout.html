@@ -92,7 +92,7 @@ destination.</p>
 trunk, not on the XApp.</p>
 <h2 id="where-it-is-used">Where it is used</h2>
 <ul>
-<li>As the target of a DNI, to forward calls to that number straight back out.</li>
+<li>As the target of a number, to forward calls to that number straight back out.</li>
 <li>In a flow, with an <strong>Exec XApp</strong> step, when a menu option should send the call off the system.</li>
 </ul>
 <h2 id="behaviour">Behaviour</h2>
@@ -100,7 +100,7 @@ trunk, not on the XApp.</p>
 <li>If nobody answers, or the trunk cannot place the call, the call returns to the step after the one that sent
   it. Add a step there, or the caller reaches the end of the block and is hung up.</li>
 <li>The outgoing call counts against the trunk's limits like any other call.</li>
-<li>The name cannot be changed later; flows and DNIs refer to this XApp by name.</li>
+<li>The name cannot be changed later; flows and numbers refer to this XApp by name.</li>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>

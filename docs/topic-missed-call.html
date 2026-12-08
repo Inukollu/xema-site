@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>missed-call — Xema docs</title>
-<meta name="description" content="A missed call is a call that arrived on a trunk for a number the trunk does not route: the number has no DNI">
+<meta name="description" content="A missed call is a call that arrived on a trunk for a number the trunk does not route: the number is not">
 <link rel="canonical" href="https://www.xema.in/docs/topic-missed-call.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="missed-call — Xema docs">
-<meta property="og:description" content="A missed call is a call that arrived on a trunk for a number the trunk does not route: the number has no DNI">
+<meta property="og:description" content="A missed call is a call that arrived on a trunk for a number the trunk does not route: the number is not">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,15 +84,15 @@
   </aside>
   <article class="prose">
 <h1 id="missed-call">missed-call</h1>
-<p>A missed call is a call that arrived on a trunk for a number the trunk does not route: the number has no DNI
-on that trunk, or its DNI is disabled. These calls went no further than the trunk.</p>
+<p>A missed call is a call that arrived on a trunk for a number the trunk does not route: the number is not
+set up on that trunk, or it is disabled. These calls went no further than the trunk.</p>
 <p>They are <em>not</em> calls abandoned in a queue or not answered by an agent. Those calls reached a routed number and
 entered its flow, so they appear in the call records with their outcome.</p>
 <h2 id="fields">Fields</h2>
 <ul>
-<li><strong>DNIS number</strong> is the number the caller dialled; <strong>CLI number</strong> is the caller's number.</li>
+<li><strong>Number called</strong> is the number the caller dialled; <strong>CLI number</strong> is the caller's number.</li>
 <li>Use the CLI to call the caller back.</li>
-<li>A number that appears repeatedly as a missed call usually needs a DNI.</li>
+<li>A number that appears repeatedly as a missed call usually needs adding to the trunk.</li>
 </ul>
   </article>
   

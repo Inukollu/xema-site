@@ -85,9 +85,9 @@
   <article class="prose">
 <h1 id="trunk">trunk</h1>
 <p>A trunk is the SIP connection between Xema and a carrier. Calls come in and go out through it. Each trunk has
-one or more DNIs that route incoming calls.</p>
-<p>A trunk's details show its reachability, its latency, its DNIs and its missed calls. In the list of trunks, the
-large number is the trunk's count of DNIs. Its type (SIP client, carrier, or carrier behind a SIP realm) and
+one or more numbers that route incoming calls.</p>
+<p>A trunk's details show its reachability, its latency, its numbers and its missed calls. In the list of trunks, the
+large number is the trunk's count of numbers. Its type (SIP client, carrier, or carrier behind a SIP realm) and
 its description are shown below the name.</p>
 <h2 id="type">Type</h2>
 <p>The kind of connection at the other end. The type decides which fields apply; fields a type does not use are
@@ -138,9 +138,9 @@ hidden.</p>
   unreachable.</li>
 <li>Health refreshes every 15 seconds.</li>
 </ul>
-<h2 id="dnis-and-missed-calls">DNIs and missed calls</h2>
+<h2 id="numbers-and-missed-calls">Numbers and missed calls</h2>
 <ul>
-<li>The DNIs are the numbers that arrive on the trunk, each with the XApp it routes to.</li>
+<li>The numbers are the dialled numbers that arrive on the trunk, each with the XApp it routes to.</li>
 <li>A pulsing green dot means the number accepts calls; red means it is disabled. Only a disabled number can be
   enabled again or deleted.</li>
 <li><strong>Missed calls</strong> are calls that arrived on the trunk but were not routed. The count covers the last 5
@@ -172,7 +172,7 @@ turn, and if one is refused, the tab shows what was saved.</p>
 <li><a href="commands.html#trunks"><code>xema trunks</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#registration">Registration</a><a href="#connection">Connection</a><a href="#carrier-limits">Carrier limits</a><a href="#health">Health</a><a href="#dnis-and-missed-calls">DNIs and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#registration">Registration</a><a href="#connection">Connection</a><a href="#carrier-limits">Carrier limits</a><a href="#health">Health</a><a href="#numbers-and-missed-calls">Numbers and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
