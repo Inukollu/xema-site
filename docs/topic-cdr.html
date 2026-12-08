@@ -108,6 +108,8 @@ call, such as filling a column from other fields or from another table.</p>
 <li>A script without <code>{CallId}</code> does not run. This prevents a script from changing the whole table.</li>
 <li>Leave it empty to run nothing.</li>
 <li><strong>Check</strong> looks for problems in the script without running it. The script runs only once saved, call by call.</li>
+<li>Check also lists anything in the script worth a second look, such as an update with no condition. These are
+  advice: they never stop the script being saved or run.</li>
 <li>Keep it fast. It runs once per call while records are being written, so a slow script delays the calls after
   it.</li>
 </ul>

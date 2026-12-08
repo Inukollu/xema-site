@@ -109,6 +109,18 @@ nothing.</p>
 <p>A new process starts with the three owner settings enabled and listening disabled. In the list of processes,
 <strong>Owners may add</strong> shows what the owners can add themselves, and <strong>Listening</strong> shows whether calls can be
 listened to.</p>
+<h2 id="numbers">Numbers</h2>
+<p>Available after the process is created. It lists the calls from outside the process takes: every call on a trunk, or
+the numbers dialled on a trunk that processes share. A call that matches none of these is in no process.</p>
+<ul>
+<li><strong>Change</strong> shows every trunk. For each one, choose <strong>Nothing</strong>, <strong>Every call</strong>, or <strong>Some numbers</strong> and tick them.</li>
+<li>A number another process takes shows that process's name and can't be ticked. A trunk another process takes whole
+  says so. <strong>Every call</strong> can't be chosen while another process takes any of the trunk's numbers.</li>
+<li><strong>Save</strong> sends only the trunks you changed. If another process claims the same number at the same moment, the page
+  says so and shows what this process takes now.</li>
+<li>Only a manager or an administrator can change these. An administrator can set the same thing from the trunk's
+  <strong>Used by</strong> tab; both change the same setting.</li>
+</ul>
 <h2 id="scheduled-calls">Scheduled calls</h2>
 <p>Available after the process is created. These are calls an agent books for later, such as at the end of a
 call.</p>
@@ -164,7 +176,7 @@ and QAs lose access to it. A process with workload plans cannot be deleted; dele
 <li><a href="commands.html#processes"><code>xema processes</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#settings">Settings</a><a href="#now">Now</a><a href="#in-this-process">In this process</a><a href="#scheduled-calls">Scheduled calls</a><a href="#owners-and-qas">Owners and QAs</a><a href="#agent-alert">Agent alert</a><a href="#agent-pauses-agent-ui-panels-and-dialers">Agent pauses, Agent UI panels and Dialers</a><a href="#processes-you-look-after">Processes you look after</a><a href="#deleting-a-process">Deleting a process</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#settings">Settings</a><a href="#now">Now</a><a href="#in-this-process">In this process</a><a href="#numbers">Numbers</a><a href="#scheduled-calls">Scheduled calls</a><a href="#owners-and-qas">Owners and QAs</a><a href="#agent-alert">Agent alert</a><a href="#agent-pauses-agent-ui-panels-and-dialers">Agent pauses, Agent UI panels and Dialers</a><a href="#processes-you-look-after">Processes you look after</a><a href="#deleting-a-process">Deleting a process</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
