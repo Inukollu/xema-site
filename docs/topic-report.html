@@ -148,11 +148,14 @@ answers without opening it.</p>
 <p>A built report counts calls without SQL. Choose what it counts (interactions, calls or agent calls) and the
 columns to group by, such as a queue, a disposition or a value set by a flow. Each group becomes a row with
 the figures available for that source, such as calls answered or average handling time.</p>
+<p>A queue, agent, process, trunk, dialer or flow is shown by its name. An agent is shown by name and user name, as in
+the standard reports. Beside each agent column is <strong>AgentId.TeamId</strong>, the agent's team, which you can group, filter
+or list by. It is the team the agent is in now, so past calls count under the agent's team today.</p>
 <p>With no columns to group by, the report lists every row. It shows every column, unless you add the columns you
 want under <strong>Columns</strong>. They are shown in the order you choose, and each can have its own heading. Some columns,
 such as long texts, can only be shown in a list, not grouped or filtered by.</p>
-<p>A filter keeps only the rows where the column has the given value, as shown in the report. Choose a queue, agent or
-process by name: the list shows those your own calls had in the last 30 days, the most common first, with how many
+<p>A filter keeps only the rows where the column has the given value, as shown in the report. Choose a queue, agent,
+process, team, trunk, dialer or flow by name: the list shows those your own calls had in the last 30 days, the most common first, with how many
 calls each had. For a text, the values your calls had are suggested as you type. A number can also be
 compared: above, at least, below or at most a value. A date can be compared too: after, on or after, before, or on
 or before a day.</p>
