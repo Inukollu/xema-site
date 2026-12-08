@@ -103,7 +103,12 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li>The section holds <strong>Retention</strong>, how long logs and traces are kept, and one part for each service:
   <strong>Collector</strong>, <strong>Prometheus</strong>, <strong>Jaeger</strong> and <strong>OpenSearch</strong>. Each part names the server's host name, the address
   and ports it listens on, its TLS certificate, key and CA files, and the most memory it may use.</li>
-<li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by, such as <code>https://node.example:9090/</code>.
+<li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by: <code>https://</code> the server's name on port 9090,
+  with no path, such as <code>https://node.example:9090/</code>. Manager reads Prometheus there, so another port, <code>http</code> or a
+  path is refused. <strong>Prometheus.Port</strong> can be left out, and is 9090 when it is. <strong>Prometheus.BindAddress</strong> is the
+  server's own cluster address; <code>0.0.0.0</code> or a loopback address is refused.</li>
+<li>One server of the site runs the stack. The install records that server, so Manager can find it, and refuses to
+  run on a second server.
   <strong>Jaeger.QueryBasePath</strong> is the path Jaeger's pages are served under, <code>/</code> when they are at the root.</li>
 <li><strong>OpenSearch.TransportTls</strong> names the certificate, key and CA files OpenSearch's nodes use between them. It is always
   needed, even for one node. A self-signed certificate will do.</li>
@@ -119,6 +124,9 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. Xema adds its
   own job, <strong>xema</strong>, which reads the targets <code>xema node files</code> places.</li>
 <li><strong>Prometheus.ConfigDirectory</strong> cannot be <code>/etc/prometheus</code>, because <code>xema node files</code> writes there.</li>
+<li><strong>Prometheus.RuleFiles</strong> lists the site's own alert rule files, and can be left out. Xema adds its own rules, in
+  <code>rules</code> under Prometheus' configuration folder. Each rule file is checked before Prometheus starts, and one it
+  refuses stops the install, naming the file and line.</li>
 </ul>
 <h2 id="passwords">Passwords</h2>
 <ul>
