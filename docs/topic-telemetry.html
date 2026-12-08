@@ -102,7 +102,7 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   setting that is left out is refused, by name, and nothing is installed.</li>
 <li>The section holds <strong>Retention</strong>, how long logs and traces are kept, and one part for each service:
   <strong>Collector</strong>, <strong>Prometheus</strong>, <strong>Jaeger</strong> and <strong>OpenSearch</strong>. Each part names the server's host name, the address
-  and ports it listens on, its TLS certificate, key and CA files, and the most memory it may use.</li>
+  and ports it listens on, and the most memory it may use.</li>
 <li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by: <code>https://</code> the server's name on port 9090,
   with no path, such as <code>https://node.example:9090/</code>. Manager reads Prometheus there, so another port, <code>http</code> or a
   path is refused. <strong>Prometheus.Port</strong> can be left out, and is 9090 when it is. <strong>Prometheus.BindAddress</strong> is the
@@ -110,23 +110,28 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li>One server of the site runs the stack. The install records that server, so Manager can find it, and refuses to
   run on a second server.
   <strong>Jaeger.QueryBasePath</strong> is the path Jaeger's pages are served under, <code>/</code> when they are at the root.</li>
-<li><strong>OpenSearch.TransportTls</strong> names the certificate, key and CA files OpenSearch's nodes use between them. It is always
-  needed, even for one node. A self-signed certificate will do.</li>
 <li><strong>OpenSearch.MaxMapCount</strong> is the server's <code>vm.max_map_count</code>, at least 262144. The setting is the whole server's, so
   give the server's own value where it is already high enough: Ubuntu 24.04 has 1048576.</li>
-<li>A service that listens only on the loopback address, such as <code>127.0.0.1</code>, may leave its TLS files out.</li>
 <li>Durations are written as days, hours, minutes and seconds, such as <code>30.00:00:00</code> for 30 days.</li>
 <li>The ports each project documents are a good choice: the Collector's OTLP on 4317 (gRPC) and 4318 (HTTP),
   Prometheus on 9090, Jaeger's query on 16686, and OpenSearch on 9200 (HTTP) and 9300 (transport). Where Jaeger and the
   Collector share a server, give Jaeger's OTLP HTTP receiver a port of its own.</li>
-<li>The TLS files must already be on the server. Each service needs its own copy of its key, because a key is readable
-  by one service only. The certificates can be shared.</li>
 <li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. Xema adds its
   own job, <strong>xema</strong>, which reads the targets <code>xema node files</code> places.</li>
 <li><strong>Prometheus.ConfigDirectory</strong> cannot be <code>/etc/prometheus</code>, because <code>xema node files</code> writes there.</li>
 <li><strong>Prometheus.RuleFiles</strong> lists the site's own alert rule files, and can be left out. Xema adds its own rules, in
   <code>rules</code> under Prometheus' configuration folder. Each rule file is checked before Prometheus starts, and one it
   refuses stops the install, naming the file and line.</li>
+</ul>
+<h2 id="certificates">Certificates</h2>
+<ul>
+<li>Xema makes the stack's certificates. It keeps a certificate authority for the stack on this server, and gives each
+  service its own certificate, naming the service's host name, this server's name and its cluster address.</li>
+<li>The CA's key and every service's key stay on this server, readable by root and the service that uses it. Nothing
+  is printed.</li>
+<li>A certificate is made again when it is within 60 days of its end, or when the server's name or address changes.
+  Run <code>xema telemetry install</code> again to renew them.</li>
+<li>The settings file names no TLS files and no OpenSearch distinguished names. If it names them, the install refuses them.</li>
 </ul>
 <h2 id="passwords">Passwords</h2>
 <ul>
@@ -140,7 +145,7 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li><a href="commands.html#telemetry-install"><code>xema telemetry install</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#installing-it">Installing it</a><a href="#settings">Settings</a><a href="#passwords">Passwords</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#installing-it">Installing it</a><a href="#settings">Settings</a><a href="#certificates">Certificates</a><a href="#passwords">Passwords</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
