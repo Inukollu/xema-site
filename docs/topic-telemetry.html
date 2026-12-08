@@ -119,6 +119,10 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. Xema adds its
   own job, <strong>xema</strong>, which reads the targets <code>xema node files</code> places.</li>
 <li><strong>Prometheus.ConfigDirectory</strong> cannot be <code>/etc/prometheus</code>, because <code>xema node files</code> writes there.</li>
+<li><strong>OpenSearch.RetentionSizeBytes</strong> is the most the stored logs and traces may take on disk, at least 256 MiB. Every 10
+  minutes the oldest day is deleted while the total is over it, never the newest. <strong>Retention</strong> still applies;
+  whichever limit comes first deletes a day. A pruner that keeps failing in the journal means the limit is too small
+  for a day's logs and traces.</li>
 <li><strong>Prometheus.RuleFiles</strong> lists the site's own alert rule files, and can be left out. Xema adds its own rules, in
   <code>rules</code> under Prometheus' configuration folder. Each rule file is checked before Prometheus starts, and one it
   refuses stops the install, naming the file and line.</li>
