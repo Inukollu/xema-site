@@ -126,10 +126,24 @@ figure has one meaning, and every screen that shows it uses that meaning.</p>
   change past days.</li>
 <li>Dialer queues are left out, because their calls are placed, not offered.</li>
 </ul>
+<h2 id="answer-rate">Answer rate</h2>
+<ul>
+<li><strong>Answer rate = answered ÷ offered</strong>, for each queue, as a percentage.</li>
+<li>Across the whole cluster each call counts once: calls answered ÷ calls that reached a queue.</li>
+</ul>
 <h2 id="abandon-rate">Abandon rate</h2>
 <ul>
 <li><strong>Abandon rate = abandoned ÷ offered</strong>, for each queue, as a percentage.</li>
 <li>Across the whole cluster each call counts once: calls abandoned ÷ calls that reached a queue.</li>
+</ul>
+<h2 id="calls-and-visits">Calls and visits</h2>
+<ul>
+<li>A queue's own figures count each visit to that queue. A caller who left Support for Sales and then hung up is offered
+  once to each queue, and abandons in Sales only.</li>
+<li>The cluster's rates count each call once, however many queues it visited.</li>
+<li>Dialer queues are left out of the cluster's answer and abandon rates, because their calls are placed, not offered.
+  For a dialer, the abandon rate is abandoned ÷ answered: the share of picked-up calls that left before an agent took
+  them.</li>
 </ul>
 <h2 id="waiting">Waiting</h2>
 <ul>
@@ -167,7 +181,7 @@ figure has one meaning, and every screen that shows it uses that meaning.</p>
 <li>How calls and required agents are forecast is in the <strong>forecast</strong> topic.</li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#when-a-figure-counts">When a figure counts</a><a href="#which-day">Which day</a><a href="#calls">Calls</a><a href="#service-level">Service level</a><a href="#abandon-rate">Abandon rate</a><a href="#waiting">Waiting</a><a href="#handle-time">Handle time</a><a href="#agent-time">Agent time</a><a href="#callers">Callers</a><a href="#busy-hour-and-forecast">Busy hour and forecast</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#when-a-figure-counts">When a figure counts</a><a href="#which-day">Which day</a><a href="#calls">Calls</a><a href="#service-level">Service level</a><a href="#answer-rate">Answer rate</a><a href="#abandon-rate">Abandon rate</a><a href="#calls-and-visits">Calls and visits</a><a href="#waiting">Waiting</a><a href="#handle-time">Handle time</a><a href="#agent-time">Agent time</a><a href="#callers">Callers</a><a href="#busy-hour-and-forecast">Busy hour and forecast</a></nav>
 </main>
 <footer>
   <div class="wrap row">
