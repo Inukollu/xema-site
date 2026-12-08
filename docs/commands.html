@@ -2293,10 +2293,11 @@
 <h3 id="flow-add"><code>flow add</code></h3>
 <pre><code>xema flow add &lt;name&gt;
 </code></pre>
-<p>Make an empty flow, unpublished: <code>xema flow add Welcome</code>. Its blocks come from <code>xema flow draft</code>.</p>
+<p>Make an empty flow, unpublished: <code>xema flow add Welcome</code>. Its blocks come from <code>xema flow draft</code>. With <code>--process</code>, the flow belongs to that process, as one a Process Owner makes on their console does; without it, it is the cluster's.</p>
 <ul>
 <li><code>&lt;name&gt;</code>: Its name.</li>
 <li><code>--description &lt;description&gt;</code>: What it is for.</li>
+<li><code>--process &lt;process&gt;</code>: The process it belongs to, by name.</li>
 </ul>
 <h3 id="flow-convert-audio"><code>flow convert-audio</code></h3>
 <pre><code>xema flow convert-audio &lt;flow&gt;
