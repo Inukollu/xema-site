@@ -171,6 +171,14 @@ is written.</p>
 <li>To keep every record, clear it: <code>xema setting set integrations/delivery-retention-days ""</code>. A cleared setting keeps
   them all. It does not go back to 30 days.</li>
 </ul>
+<h2 id="calls_1">Calls</h2>
+<ul>
+<li><strong>calls/queue-entry</strong> says how calls are handed to the queues: <code>xema-queue</code>, as Xema always has, or <code>xema-queue2</code>.
+  Not set, <code>xema-queue</code> applies.</li>
+<li><strong>An upgrade sets it</strong>, once every server that runs queues can take calls the new way. Leave it to the upgrade.</li>
+<li><strong>Setting it early sends calls nowhere.</strong> With <code>xema-queue2</code> set, any server whose queues cannot take calls the new way
+  loses every call handed to it. Set it by hand on a test site only: <code>xema setting set calls/queue-entry xema-queue2</code>.</li>
+</ul>
 <h2 id="firewall">Firewall</h2>
 <ul>
 <li><strong>firewall/confirm-seconds</strong> is how long a firewall change waits to be confirmed before it undoes itself, a whole
@@ -200,7 +208,7 @@ is written.</p>
 <li><a href="commands.html#settings"><code>xema settings</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#support">Support</a><a href="#integrations">Integrations</a><a href="#firewall">Firewall</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-and-changing-settings">Reading and changing settings</a><a href="#locale">Locale</a><a href="#events">Events</a><a href="#standby">Standby</a><a href="#host-updates">Host updates</a><a href="#reports">Reports</a><a href="#calls">Calls</a><a href="#dialers">Dialers</a><a href="#support">Support</a><a href="#integrations">Integrations</a><a href="#calls_1">Calls</a><a href="#firewall">Firewall</a><a href="#upgrades">Upgrades</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
