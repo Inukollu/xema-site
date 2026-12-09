@@ -96,6 +96,13 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li>Prometheus replaces the distribution's Prometheus package, where the server has one. Its data is kept.</li>
 <li><code>xema telemetry install --dry-run</code> checks the settings and lists what it would do, without changing anything.</li>
 </ul>
+<h2 id="asking-it">Asking it</h2>
+<ul>
+<li><code>sudo xema telemetry query '&lt;PromQL&gt;'</code> asks the stack's Prometheus on this server one question, such as <code>up</code>, and prints
+  each series with its value. <code>--json</code> prints Prometheus' own answer instead.</li>
+<li>It only reads, and it signs in with Manager's login without showing it, so nobody needs the login to read figures.
+  Run it on the server that runs the stack.</li>
+</ul>
 <h2 id="settings">Settings</h2>
 <ul>
 <li>The settings are read from the <strong>Telemetry</strong> section of <code>/etc/xema/telemetry.yaml</code>. Nothing has a default: a
@@ -159,9 +166,10 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#telemetry-install"><code>xema telemetry install</code></a></li>
+<li><a href="commands.html#telemetry-query"><code>xema telemetry query</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#installing-it">Installing it</a><a href="#settings">Settings</a><a href="#certificates">Certificates</a><a href="#passwords">Passwords</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#installing-it">Installing it</a><a href="#asking-it">Asking it</a><a href="#settings">Settings</a><a href="#certificates">Certificates</a><a href="#passwords">Passwords</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

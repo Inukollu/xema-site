@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — Xema docs</title>
-<meta name="description" content="Every xema command, 468 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 469 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="Xema">
 <meta property="og:title" content="Commands — Xema docs">
-<meta property="og:description" content="Every xema command, 468 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 469 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 468 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 469 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put Xema on a server, join it to a cluster, and keep it current.</p>
@@ -1189,6 +1189,14 @@
 <p>Install, configure and start the telemetry stack on this node: OpenSearch, Jaeger, Prometheus and the OpenTelemetry Collector, at the versions Bricks pins. Reads its settings from /etc/xema/telemetry.yaml. Run it on one node per site.</p>
 <ul>
 <li><code>--dry-run</code>: Check the settings and say what would be done, and change nothing.</li>
+</ul>
+<h3 id="telemetry-query"><code>telemetry query</code></h3>
+<pre><code>xema telemetry query &lt;query&gt;
+</code></pre>
+<p>Ask this node's Prometheus one PromQL question and print each series and its value. Read-only. Run it with sudo on the node that runs the telemetry stack.</p>
+<ul>
+<li><code>&lt;query&gt;</code>: The PromQL expression, such as 'up' or 'count by (<strong>name</strong>)({<strong>name</strong>=~"metrics_.*"})'.</li>
+<li><code>--json</code>: Print Prometheus' own JSON answer instead of a table.</li>
 </ul>
 <p>What it is: <a href="topic-host-updates.html">host-updates</a></p>
 <h3 id="host-updates"><code>host-updates</code></h3>
