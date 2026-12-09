@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>host-updates — XEMA docs</title>
-<meta name="description" content="Ubuntu installs updates on every XEMA server at night.">
+<meta name="description" content="Ubuntu installs updates on every xema server at night.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-host-updates.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="host-updates — XEMA docs">
-<meta property="og:description" content="Ubuntu installs updates on every XEMA server at night.">
+<meta property="og:description" content="Ubuntu installs updates on every xema server at night.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="host-updates">host-updates</h1>
-<p>Ubuntu installs updates on every <span class="xema">X<span class="e">e</span>MA</span> server at night. Left to itself, it then restarts the services that use an
+<p>Ubuntu installs updates on every xema server at night. Left to itself, it then restarts the services that use an
 updated library, and that drops calls. Host updates stop that. Ubuntu still installs at night, but services restart
 only at a time the site chooses, or when someone asks.</p>
 <h2 id="the-sites-window">The site's window</h2>
@@ -99,7 +99,7 @@ only at a time the site chooses, or when someone asks.</p>
 <h2 id="what-a-run-does">What a run does</h2>
 <ul>
 <li>It upgrades the packages held back from the nightly run: Asterisk, MariaDB, RabbitMQ, Redis, nginx and coturn.</li>
-<li>It restarts the services still using an old library, in this order: <span class="xema">X<span class="e">e</span>MA</span>'s services, nginx, Redis, RabbitMQ,
+<li>It restarts the services still using an old library, in this order: xema's services, nginx, Redis, RabbitMQ,
   MariaDB, coturn, and Asterisk last. Any other service is listed and left for the next reboot.</li>
 <li>It never reboots the server. <code>xema host-updates</code> says when the kernel needs one.</li>
 <li>It does not run while calls are live on the server. A run in the window waits for the next window.</li>

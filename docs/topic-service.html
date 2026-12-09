@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>service — XEMA docs</title>
-<meta name="description" content="Services are the systemd units on a server: XEMA's own services and the infrastructure they depend on.">
+<meta name="description" content="Services are the systemd units on a server: xema's own services and the infrastructure they depend on.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-service.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="service — XEMA docs">
-<meta property="og:description" content="Services are the systemd units on a server: XEMA's own services and the infrastructure they depend on.">
+<meta property="og:description" content="Services are the systemd units on a server: xema's own services and the infrastructure they depend on.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="service">service</h1>
-<p>Services are the systemd units on a server: <span class="xema">X<span class="e">e</span>MA</span>'s own services and the infrastructure they depend on. The
+<p>Services are the systemd units on a server: xema's own services and the infrastructure they depend on. The
 status is the same as <code>xema status</code> on the server, and starting, stopping and restarting a service runs
 <code>xema start</code>, <code>stop</code> and <code>restart</code>. The list refreshes every 15 seconds.</p>
 <h2 id="status">Status</h2>
@@ -98,8 +98,8 @@ status is the same as <code>xema status</code> on the server, and starting, stop
 <li><strong>Calls in progress may drop.</strong> Stopping or restarting a service that carries calls
   affects live calls immediately.</li>
 <li>The infrastructure services support the whole platform. Stopping the database, the cache or the message broker
-  stops <span class="xema">X<span class="e">e</span>MA</span> as well.</li>
-<li>The Manager service serves <span class="xema">X<span class="e">e</span>MA</span> Manager, so it can be restarted from <span class="xema">X<span class="e">e</span>MA</span> Manager but not stopped. To stop it, use
+  stops xema as well.</li>
+<li>The Manager service serves xema Manager, so it can be restarted from xema Manager but not stopped. To stop it, use
   the command line on the server.</li>
 </ul>
   </article>

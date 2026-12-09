@@ -89,10 +89,10 @@ OpenSearch stores logs and traces, Jaeger shows traces, Prometheus stores metric
 takes everything in and passes it on. Each site has one Prometheus.</p>
 <h2 id="installing-it">Installing it</h2>
 <ul>
-<li><code>xema telemetry install</code>, run as root on the server, installs the four services at the versions <span class="xema">X<span class="e">e</span>MA</span> pins,
+<li><code>xema telemetry install</code>, run as root on the server, installs the four services at the versions xema pins,
   writes their settings, and starts them in order: OpenSearch, Jaeger, Prometheus, then the Collector. It stops at
   the first one that does not start, and says why.</li>
-<li>Each download is checked against the checksum <span class="xema">X<span class="e">e</span>MA</span> pins before it is used.</li>
+<li>Each download is checked against the checksum xema pins before it is used.</li>
 <li>Prometheus replaces the distribution's Prometheus package, where the server has one. Its data is kept.</li>
 <li><code>xema telemetry install --dry-run</code> checks the settings and lists what it would do, without changing anything.</li>
 </ul>
@@ -131,7 +131,7 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li>The ports each project documents are a good choice: the Collector's OTLP on 4317 (gRPC) and 4318 (HTTP),
   Prometheus on 9090, Jaeger's query on 16686, and OpenSearch on 9200 (HTTP) and 9300 (transport). Where Jaeger and the
   Collector share a server, give Jaeger's OTLP HTTP receiver a port of its own.</li>
-<li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. <span class="xema">X<span class="e">e</span>MA</span> adds its
+<li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. xema adds its
   own job, <strong>xema</strong>, which reads the targets <code>xema node files</code> places.</li>
 <li><strong>Prometheus.ConfigDirectory</strong> cannot be <code>/etc/prometheus</code>, because <code>xema node files</code> writes there.</li>
 <li><strong>OpenSearch.RetentionSizeBytes</strong> is the most the stored logs and traces may take on disk, at least 256 MiB. Every 10
@@ -140,13 +140,13 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   for a day's logs and traces.</li>
 <li><strong>OpenSearch.StartTimeoutSeconds</strong> is how long the server waits for OpenSearch to start, at least 75 seconds. A
   small or busy server needs more: 300 seconds suits a small office machine.</li>
-<li><strong>Prometheus.RuleFiles</strong> lists the site's own alert rule files, and can be left out. <span class="xema">X<span class="e">e</span>MA</span> adds its own rules, in
+<li><strong>Prometheus.RuleFiles</strong> lists the site's own alert rule files, and can be left out. xema adds its own rules, in
   <code>rules</code> under Prometheus' configuration folder. Each rule file is checked before Prometheus starts, and one it
   refuses stops the install, naming the file and line.</li>
 </ul>
 <h2 id="certificates">Certificates</h2>
 <ul>
-<li><span class="xema">X<span class="e">e</span>MA</span> makes the stack's certificates. It keeps a certificate authority for the stack on this server, and gives each
+<li>xema makes the stack's certificates. It keeps a certificate authority for the stack on this server, and gives each
   service its own certificate, naming the service's host name, this server's name and its cluster address.</li>
 <li>The CA's key and every service's key stay on this server, readable by root and the service that uses it. Nothing
   is printed.</li>
@@ -158,7 +158,7 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 </ul>
 <h2 id="passwords">Passwords</h2>
 <ul>
-<li><span class="xema">X<span class="e">e</span>MA</span> makes every password the stack uses, and the Collector's token, once for the cluster, and keeps them as
+<li>xema makes every password the stack uses, and the Collector's token, once for the cluster, and keeps them as
   cluster secrets. It writes each one to a file under <code>/etc/xema/telemetry</code>, readable only by root and the service
   that uses it. Each file and folder the stack places gets the owner and mode the stack states for it. They are never printed.</li>
 <li>The logins are not set in the settings file. A login set there is refused.</li>
