@@ -84,23 +84,23 @@
   </aside>
   <article class="prose">
 <h1 id="glossary">glossary</h1>
-<p>The words <span class="xema">X<span class="e">e</span>MA</span> uses, and what each one means. Where two words are often mixed up, both entries say so.</p>
+<p>The words XEMA uses, and what each one means. Where two words are often mixed up, both entries say so.</p>
 <h2 id="the-cluster-and-its-servers">The cluster and its servers</h2>
 <ul>
 <li><strong>Cluster</strong>: the servers at one location working as one contact centre. They share settings and records. One server on its own is a cluster of one. Older notes call it a <em>site</em>; that word is retired.</li>
 <li><strong>Node</strong>: one server in a cluster. Its roles decide which services it runs. The help pages say <em>server</em>; the code says <em>node</em>.</li>
 <li><strong>Cluster setting</strong>: a value stated once for the whole cluster, such as the time zone or the most rows a report may have. Flags are cluster settings too.</li>
-<li><strong>Console administrator</strong>: someone signed in at <span class="xema">X<span class="e">e</span>MA</span> Manager's sign-in page with an account of the server's operating system, or <code>xema</code> run as root on a node. A console administrator always has the Admin role.</li>
+<li><strong>Console administrator</strong>: someone signed in at XEMA Manager's sign-in page with an account of the server's operating system, or <code>xema</code> run as root on a node. A console administrator always has the Admin role.</li>
 <li><strong>Standby</strong>: a spare server that keeps a live copy of a shared part (the database, the cache or the message broker), ready to take over if the main one fails.</li>
 <li><strong>Backup</strong>: a copy of every database that holds data, the call records, and the files that can't be downloaded again. By default it is kept in /var/backups/xema.</li>
-<li><strong>Host updates</strong>: the operating system's own updates, under <span class="xema">X<span class="e">e</span>MA</span>'s control. They are installed at night, and services restart only in the site's window or when asked, with the Switch last and never during calls unless told.</li>
+<li><strong>Host updates</strong>: the operating system's own updates, under XEMA's control. They are installed at night, and services restart only in the site's window or when asked, with the Switch last and never during calls unless told.</li>
 <li><strong>Host firewall</strong>: lets only the cluster's own servers reach the database, cache and broker ports. It is off until it's turned on.</li>
 </ul>
 <h2 id="releases-and-the-xema-command">Releases and the <code>xema</code> command</h2>
 <ul>
 <li><strong>Release channel</strong>: which releases a server takes. <em>dev</em> is the rolling build of every change; <em>stable</em> is the published release.</li>
 <li><strong>xema update</strong>: replaces only the <code>xema</code> command with the channel's copy. No service or database is touched.</li>
-<li><strong>xema upgrade</strong>: brings <span class="xema">X<span class="e">e</span>MA</span>'s services to the channel's versions and applies the release's database changes. It takes a backup first on the database server, and restarts only what changed. Run <code>xema update</code> first.</li>
+<li><strong>xema upgrade</strong>: brings XEMA's services to the channel's versions and applies the release's database changes. It takes a backup first on the database server, and restarts only what changed. Run <code>xema update</code> first.</li>
 <li><strong>xema init</strong>: sets up the first server of a new installation.</li>
 <li><strong>Cluster invite</strong> and <strong>join</strong>: an invite is a one-time token; <code>xema join</code> uses it to add a server to the cluster.</li>
 <li><strong>Node sync</strong>: points a server's services at the cluster's shared parts, then starts the services the server should run and stops the rest.</li>
@@ -133,9 +133,9 @@
 <li><strong>Flow</strong>: a call script built from <strong>blocks</strong>, each a named group of <strong>steps</strong> such as Answer, Playback, Menu or Queue. A flow is edited as a <strong>draft</strong> and <strong>published</strong> as a numbered <strong>version</strong>; calls only ever run on a published version. A Script step's <strong>script line</strong> runs on the call exactly as written.</li>
 <li><strong>JSON API</strong>: an XApp that calls a web service while the caller waits, and keeps values from the reply for the rest of the call.</li>
 <li><strong>CRM link</strong>: a web address on a queue that opens the caller's record in the customer's CRM for the agent.</li>
-<li><strong>Webhook</strong>: a request <span class="xema">X<span class="e">e</span>MA</span> sends to another system when something happens.</li>
-<li><strong>Template</strong>: the one way <span class="xema">X<span class="e">e</span>MA</span> fills in a customer's text, written <code>{{ name }}</code>, in JSON APIs, CRM links and webhooks. Names ignore case.</li>
-<li><strong>Dynamic audio</strong>: the old way a flow spoke text from a web service, through a script. <code>xema flow convert-audio</code> moves one flow at a time to <span class="xema">X<span class="e">e</span>MA</span>'s own speech step, which sends the text to the speech service as data, never through the shell. The node still needs that speech service.</li>
+<li><strong>Webhook</strong>: a request XEMA sends to another system when something happens.</li>
+<li><strong>Template</strong>: the one way XEMA fills in a customer's text, written <code>{{ name }}</code>, in JSON APIs, CRM links and webhooks. Names ignore case.</li>
+<li><strong>Dynamic audio</strong>: the old way a flow spoke text from a web service, through a script. <code>xema flow convert-audio</code> moves one flow at a time to XEMA's own speech step, which sends the text to the speech service as data, never through the shell. The node still needs that speech service.</li>
 <li><strong>Dataset</strong>: a list of numbers for a dialer, uploaded in batches. A dataset is archived, never deleted.</li>
 </ul>
 <h2 id="calls-and-agents">Calls and agents</h2>
@@ -175,7 +175,7 @@
 <li><strong>Abandonment cap</strong>: the share of answered calls that may reach no agent. Predictive dialers must have one, because the limit is set by law.</li>
 <li><strong>Dialing hours</strong>: the windows, per weekday, in which a dialer may dial. They are read in the dialer's time zone, or the process's if none is set. A dialer with no hours never dials.</li>
 <li><strong>Caller ID pool</strong>: a range of numbers shown to the people called, mapped to a trunk.</li>
-<li><strong>Carrier audio only</strong>: while the customer's phone rings, the agent hears only what the carrier sends, not a ring tone of <span class="xema">X<span class="e">e</span>MA</span>'s. It is a cluster setting, on unless turned off.</li>
+<li><strong>Carrier audio only</strong>: while the customer's phone rings, the agent hears only what the carrier sends, not a ring tone of XEMA's. It is a cluster setting, on unless turned off.</li>
 <li><strong>Do not call</strong>: a number on the process's or the cluster's list is never dialled.</li>
 <li><strong>Desk dial</strong>: a call an agent places from the desk.</li>
 <li><strong>Test dataset</strong>: a separate list for trial runs, offered only where the cluster or the process allows it.</li>
@@ -209,11 +209,11 @@
 <li><strong>Forecast</strong>: the calls expected in each interval, from past weeks, and the agents needed to meet the service level target.</li>
 <li><strong>Skill availability</strong>: for each skill a process needs, how many of its agents who hold it are signed in, ready, busy or on a break.</li>
 <li><strong>Wall</strong>: the fixed big-screen view of the whole cluster, the same for everyone. A <strong>dashboard</strong> is a wall a person has arranged for themselves, from <strong>cards</strong>. A card is sized in grid columns and rows; a <strong>tile</strong> is the smallest, one by one. A dashboard nobody has arranged draws the wall's own composition, so the screen never comes up empty. The <strong>cluster dashboard</strong> is one layout a manager sets for everybody: anyone signed in sees it, and saving it needs the dashboards.edit permission.</li>
-<li><strong><span class="xema">X<span class="e">e</span>MA</span> Manager</strong>: the cluster's administration app. Developers call it Admin UI.</li>
+<li><strong>XEMA Manager</strong>: the cluster's administration app. Developers call it Admin UI.</li>
 <li><strong>Flow editor</strong>: shows a flow's blocks as cards and its steps as rows.</li>
 <li><strong>Trace route</strong>: on a trunk's page, the path from the server to the trunk's far end, one hop a line.</li>
 <li><strong>SIP logger</strong>: under System, captures a server's SIP messages and shows one call's full exchange.</li>
-<li><strong>Report</strong>: what the Data Portal lists. A <strong>standard report</strong> ships with <span class="xema">X<span class="e">e</span>MA</span>. A <strong>built report</strong> is made in the report builder, by choosing what to count and how to group it. A <strong>saved SQL report</strong> runs a query saved with it. A standard report can be made on a <strong>schedule</strong>. A report is <strong>downloaded</strong> as a spreadsheet, or as a CSV file when it has more rows than a spreadsheet holds. A report is shared with people or roles, and that, not their permissions, decides who can open it; Admin, Manager and Process Owner see every report.</li>
+<li><strong>Report</strong>: what the Data Portal lists. A <strong>standard report</strong> ships with XEMA. A <strong>built report</strong> is made in the report builder, by choosing what to count and how to group it. A <strong>saved SQL report</strong> runs a query saved with it. A standard report can be made on a <strong>schedule</strong>. A report is <strong>downloaded</strong> as a spreadsheet, or as a CSV file when it has more rows than a spreadsheet holds. A report is shared with people or roles, and that, not their permissions, decides who can open it; Admin, Manager and Process Owner see every report.</li>
 </ul>
 <h2 id="voice-ai">Voice AI</h2>
 <ul>

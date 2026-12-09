@@ -144,6 +144,7 @@
 <li><code>--dry-run</code>: List what would change, by version, and change nothing.</li>
 <li><code>--prepare</code>: Ahead of the window, touching nothing that runs: take the backup the upgrade would take, and download, verify and unpack each release beside its component. The upgrade then uses the backup while it is under 12 hours old, and moves each release into place between its stop and its start rather than unpacking it there.</li>
 <li><code>--fresh-backup</code>: With <code>--prepare</code>, take the backup even where one under 12 hours old is there, so the window can use it.</li>
+<li><code>--move-only</code>: Only move xema's code from /opt/techsudoku to /opt/inukollu, leaving the old name as a link, and change nothing else.</li>
 <li><code>--notes &lt;notes&gt;</code>: <code>all</code> prints the release notes between this node's release and the channel's before asking; <code>none</code> prints none.</li>
 </ul>
 <h3 id="channel"><code>channel</code></h3>

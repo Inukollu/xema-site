@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="trunk">trunk</h1>
-<p>A trunk is the SIP connection between <span class="xema">X<span class="e">e</span>MA</span> and a carrier. Calls come in and go out through it. Each trunk has
+<p>A trunk is the SIP connection between XEMA and a carrier. Calls come in and go out through it. Each trunk has
 one or more numbers that route incoming calls.</p>
 <p>A trunk's details show its reachability, its latency, its numbers and its missed calls. In the list of trunks, the
 large number is the trunk's count of numbers. Its type (SIP client, carrier, or carrier behind a SIP realm) and
@@ -93,7 +93,7 @@ its description are shown below the name.</p>
 <p>The kind of connection at the other end. The type decides which fields apply; fields a type does not use are
 hidden.</p>
 <ul>
-<li><strong>SIP client with auth</strong>: the remote end registers with <span class="xema">X<span class="e">e</span>MA</span> and is authenticated. Only a password is
+<li><strong>SIP client with auth</strong>: the remote end registers with XEMA and is authenticated. Only a password is
   needed. The trunk name is the username, and no address is needed because the remote end connects in. Useful
   for simulating external calls.</li>
 <li><strong>Carrier trunk</strong>: a carrier used for outbound calls. Requires the carrier's remote IP and a codec list.</li>
