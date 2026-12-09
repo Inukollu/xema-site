@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Switches — Xema docs</title>
-<meta name="description" content="Some of Xema's behaviour is switched on or off for the whole cluster.">
+<title>Switches — XEMA docs</title>
+<meta name="description" content="Some of XEMA's behaviour is switched on or off for the whole cluster.">
 <link rel="canonical" href="https://www.xema.in/docs/switches.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
-<meta property="og:site_name" content="Xema">
-<meta property="og:title" content="Switches — Xema docs">
-<meta property="og:description" content="Some of Xema's behaviour is switched on or off for the whole cluster.">
+<meta property="og:site_name" content="XEMA">
+<meta property="og:title" content="Switches — XEMA docs">
+<meta property="og:description" content="Some of XEMA's behaviour is switched on or off for the whole cluster.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="switches">Switches</h1>
-<p>Some of Xema's behaviour is switched on or off for the whole cluster. Each switch is off until someone turns it on,
+<p>Some of <span class="xema">X<span class="e">e</span>MA</span>'s behaviour is switched on or off for the whole cluster. Each switch is off until someone turns it on,
 except <code>crmDashboard</code> and <code>acceptedPromptSkipsBreakLimits</code>, which are on until someone turns them off. Each is set from any server in the cluster with the <code>xema</code> command. A change takes effect within seconds, on every
 server, without restarting anything.</p>
 <p>They are all under one command:</p>
@@ -99,7 +99,7 @@ turned on again with <code>xema flags set</code>. Run <code>xema flags</code> be
 <p>There is no switch for this. When the queue service restarts while callers are waiting (during an upgrade, after a
 crash, or when its connection to the server drops and comes back), each waiting caller goes back into the queue
 they were in, in the place they had, and their waiting time carries on from when they first joined.</p>
-<p>A caller goes back to the call flow that put them in the queue only when Xema cannot tell which queue they were in, or
+<p>A caller goes back to the call flow that put them in the queue only when <span class="xema">X<span class="e">e</span>MA</span> cannot tell which queue they were in, or
 when they joined it. A caller whose call an agent had already answered is left to be connected to that agent. A caller
 who rings in while the queue service is down goes on to the step after the queue in their flow.</p>
 <p>A caller put back into their queue is not counted as a second arrival: queue reports and call records show one wait.</p>
@@ -175,7 +175,7 @@ value, and then that value counts for the agents in that process instead of the 
 </main>
 <footer>
   <div class="wrap row">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <span class="spacer"></span>
     <a href="./">Docs</a>
     <a href="../api/">API</a>

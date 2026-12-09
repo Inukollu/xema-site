@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your first server — Xema docs</title>
+<title>Your first server — XEMA docs</title>
 <meta name="description" content="One server is a whole contact centre: it answers your numbers, runs your queues, serves the agents">
 <link rel="canonical" href="https://www.xema.in/docs/first-server.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
-<meta property="og:site_name" content="Xema">
-<meta property="og:title" content="Your first server — Xema docs">
+<meta property="og:site_name" content="XEMA">
+<meta property="og:title" content="Your first server — XEMA docs">
 <meta property="og:description" content="One server is a whole contact centre: it answers your numbers, runs your queues, serves the agents">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
@@ -94,7 +94,7 @@ and keeps the recordings and the reporting. Most installations never need a seco
 
   <rect class="dg-box dg-box-key" x="252" y="52" width="136" height="94" rx="12"/>
   <text class="dg-title" x="320" y="76" text-anchor="middle">YOUR SERVER</text>
-  <text class="dg-label" x="320" y="99" text-anchor="middle">Xema</text>
+  <text class="dg-label" x="320" y="99" text-anchor="middle"><span class="xema">X<span class="e">e</span>MA</span></text>
   <text class="dg-sub" x="320" y="119" text-anchor="middle">routing · recording</text>
   <text class="dg-sub" x="320" y="134" text-anchor="middle">reporting</text>
 
@@ -128,9 +128,9 @@ it does not switch anything on — those are yours, and they are the next two co
 </code></pre>
 <p>One command, for a server with nothing set up on it. It:</p>
 <ul>
-<li>installs MariaDB on this machine when it has none, then sets up the database and a login for Xema,
+<li>installs MariaDB on this machine when it has none, then sets up the database and a login for <span class="xema">X<span class="e">e</span>MA</span>,
   with a password nobody has to choose — recorded in <code>/etc/xema</code>, readable only by root;</li>
-<li>fetches every part of Xema this server will run;</li>
+<li>fetches every part of <span class="xema">X<span class="e">e</span>MA</span> this server will run;</li>
 <li>makes the server a <strong>cluster of one</strong>, named after the machine (<code>--cluster &lt;name&gt;</code> names it
   yourself), holding every role;</li>
 <li>gives the machine its own passwords for the system's control interfaces;</li>
@@ -207,12 +207,12 @@ sudo xema upgrade
 <ul>
 <li><strong><code>xema update</code></strong> replaces the <code>xema</code> command itself when the channel has a newer one — on any
   server, a V1 one included, since that <code>xema</code> is the tool that converts it.</li>
-<li><strong><code>xema upgrade</code></strong> brings Xema's components and the release's schema changes, within the
+<li><strong><code>xema upgrade</code></strong> brings <span class="xema">X<span class="e">e</span>MA</span>'s components and the release's schema changes, within the
   installed version.</li>
 <li><strong><code>xema migrate</code></strong> is for another version — a V1 server becoming V2, and later V2 becoming V3.</li>
 </ul>
 <p>After an upgrade, a flow that speaks text through <code>dynamic-audio.sh</code> keeps doing so. <code>xema flow convert-audio &lt;flow&gt;</code>
-moves it to Xema's own speech, one flow at a time, as a new version you can restore from.</p>
+moves it to <span class="xema">X<span class="e">e</span>MA</span>'s own speech, one flow at a time, as a new version you can restore from.</p>
 <p>Run <code>update</code> first: a release is applied by its own <code>xema</code>, and <code>upgrade</code> says so if this one is
 older. A <code>xema</code> that answers <code>update</code> with its list of commands is from before releases had version
 numbers, and cannot replace itself: run the installer once to replace it, then <code>update</code> and <code>upgrade</code>
@@ -221,11 +221,11 @@ as above.</p>
 </code></pre>
 <p>The installer only puts the <code>xema</code> command in place, and records which channel it was run for; it changes nothing
 else on the server. <code>xema channel</code> shows that channel, and <code>xema channel set stable</code> (or <code>dev</code>) changes it.</p>
-<p>Each part of Xema has its own version number (<code>2.0.412</code>), and each release says which version of Xema it belongs
+<p>Each part of <span class="xema">X<span class="e">e</span>MA</span> has its own version number (<code>2.0.412</code>), and each release says which version of <span class="xema">X<span class="e">e</span>MA</span> it belongs
 to. <code>upgrade</code> refuses a release of another version rather than install it — that is <code>migrate</code> — while <code>update</code> only
 asks whether the channel's <code>xema</code> is newer. Both check every file they download and say what they change from and
 to. <code>--dry-run</code> lists it without changing anything, and
-<code>xema status</code> shows the version each part of Xema is on.</p>
+<code>xema status</code> shows the version each part of <span class="xema">X<span class="e">e</span>MA</span> is on.</p>
 <h3 id="preparing-for-the-window">Preparing for the window</h3>
 <pre><code class="language-bash">sudo xema update
 sudo xema upgrade --prepare                 # within 12 hours of the window
@@ -251,14 +251,14 @@ sudo xema app-secrets
 sudo xema signin-certs            # the same thumbprints on every server
 </code></pre>
 <p>Then run <code>sudo xema upgrade</code> again. Every command, with its options, is in <a href="commands.html">the command reference</a>.</p>
-<p>A server still running <strong>Xema V1</strong> is a different step — see
+<p>A server still running <strong><span class="xema">X<span class="e">e</span>MA</span> V1</strong> is a different step — see
 <a href="from-v1.html">moving a V1 server to V2</a>.</p>
   </article>
   <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#what-you-need">What you need</a><a href="#install-it">Install it</a><a href="#bring-it-up">Bring it up</a><a href="#check-it">Check it</a><a href="#keep-a-backup">Keep a backup</a><a href="#when-one-server-is-not-enough">When one server is not enough</a><a href="#upgrading">Upgrading</a></nav>
 </main>
 <footer>
   <div class="wrap row">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <span class="spacer"></span>
     <a href="./">Docs</a>
     <a href="../api/">API</a>

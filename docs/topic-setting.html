@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>setting — Xema docs</title>
+<title>setting — XEMA docs</title>
 <meta name="description" content="A setting is a value the administrator states once for the whole installation, such as the country the cluster">
 <link rel="canonical" href="https://www.xema.in/docs/topic-setting.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
-<meta property="og:site_name" content="Xema">
-<meta property="og:title" content="setting — Xema docs">
+<meta property="og:site_name" content="XEMA">
+<meta property="og:title" content="setting — XEMA docs">
 <meta property="og:description" content="A setting is a value the administrator states once for the whole installation, such as the country the cluster">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
@@ -85,7 +85,7 @@
   <article class="prose">
 <h1 id="setting">setting</h1>
 <p>A setting is a value the administrator states once for the whole installation, such as the country the cluster
-dials from. Every Xema service reads it from the same place. A value the setting cannot take is refused, and nothing
+dials from. Every <span class="xema">X<span class="e">e</span>MA</span> service reads it from the same place. A value the setting cannot take is refused, and nothing
 is written.</p>
 <h2 id="reading-and-changing-settings">Reading and changing settings</h2>
 <ul>
@@ -142,7 +142,7 @@ is written.</p>
 <li>Not set, no value is passed. A value is passed only once it is named here, because a flow is where callers type card
   numbers and PINs. Never name one of those.</li>
 <li><code>xema setting set calls/passed-flow-values ""</code> passes none again.</li>
-<li>Set here, it reaches calls the next time a queue or a flow is saved, or when a server's Xema services restart.</li>
+<li>Set here, it reaches calls the next time a queue or a flow is saved, or when a server's <span class="xema">X<span class="e">e</span>MA</span> services restart.</li>
 </ul>
 <h2 id="dialers">Dialers</h2>
 <ul>
@@ -158,10 +158,10 @@ is written.</p>
 <h2 id="support">Support</h2>
 <ul>
 <li><strong>support/url</strong> is the page that "Get support" opens in Admin UI and Process Owner. It must be a full https
-  address. Not set, Xema's support booking page applies.</li>
+  address. Not set, <span class="xema">X<span class="e">e</span>MA</span>'s support booking page applies.</li>
 <li>A site or partner can point it at its own support page: <code>xema setting set support/url https://example.com/support</code>.</li>
 <li>To hide the link, clear it: <code>xema setting set support/url ""</code>. A cleared link stays hidden. It does not go back to
-  Xema's page.</li>
+  <span class="xema">X<span class="e">e</span>MA</span>'s page.</li>
 </ul>
 <h2 id="integrations">Integrations</h2>
 <ul>
@@ -173,7 +173,7 @@ is written.</p>
 </ul>
 <h2 id="calls_1">Calls</h2>
 <ul>
-<li><strong>calls/queue-entry</strong> says how calls are handed to the queues: <code>xema-queue</code>, as Xema always has, or <code>xema-queue2</code>.
+<li><strong>calls/queue-entry</strong> says how calls are handed to the queues: <code>xema-queue</code>, as <span class="xema">X<span class="e">e</span>MA</span> always has, or <code>xema-queue2</code>.
   Not set, <code>xema-queue</code> applies.</li>
 <li><strong>An upgrade sets it</strong>, once every server that runs queues can take calls the new way. Leave it to the upgrade.</li>
 <li><strong>Setting it early sends calls nowhere.</strong> With <code>xema-queue2</code> set, any server whose queues cannot take calls the new way
@@ -212,7 +212,7 @@ is written.</p>
 </main>
 <footer>
   <div class="wrap row">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <span class="spacer"></span>
     <a href="./">Docs</a>
     <a href="../api/">API</a>

@@ -118,6 +118,8 @@ header.top {
 .brand img { display: block; height: var(--mark); width: auto; }
 .brand .word { font-size: calc(var(--mark) * 620 / 766); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; text-box: trim-both cap alphabetic; }
 .brand .word .e { text-transform: none; font-weight: 600; font-size: calc(1em * .727 / .545); letter-spacing: calc(.04em * .545 / .727); }
+/* The same lockup inside running text, at the text's own size. */
+.xema .e { font-size: calc(1em * .727 / .545); }
 .top nav { margin-left: auto; display: flex; align-items: center; gap: 1.6rem; }
 .top .links { display: flex; align-items: center; gap: 1.6rem; }
 .top nav a { color: var(--body); text-decoration: none; font-size: .94rem; font-weight: 500; }

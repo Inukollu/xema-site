@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>customapp — Xema docs</title>
-<meta name="description" content="A Custom App XApp sends the call to a custom dial plan written for this cluster outside Xema Manager.">
+<title>customapp — XEMA docs</title>
+<meta name="description" content="A Custom App XApp sends the call to a custom dial plan written for this cluster outside XEMA Manager.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-customapp.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
-<meta property="og:site_name" content="Xema">
-<meta property="og:title" content="customapp — Xema docs">
-<meta property="og:description" content="A Custom App XApp sends the call to a custom dial plan written for this cluster outside Xema Manager.">
+<meta property="og:site_name" content="XEMA">
+<meta property="og:title" content="customapp — XEMA docs">
+<meta property="og:description" content="A Custom App XApp sends the call to a custom dial plan written for this cluster outside XEMA Manager.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
@@ -84,17 +84,17 @@
   </aside>
   <article class="prose">
 <h1 id="customapp">customapp</h1>
-<p>A Custom App XApp sends the call to a custom dial plan written for this cluster outside Xema Manager. Registering
-it gives that dial plan a name in Xema, so a number, a flow or a dialer can send calls to it like any other XApp.</p>
+<p>A Custom App XApp sends the call to a custom dial plan written for this cluster outside <span class="xema">X<span class="e">e</span>MA</span> Manager. Registering
+it gives that dial plan a name in <span class="xema">X<span class="e">e</span>MA</span>, so a number, a flow or a dialer can send calls to it like any other XApp.</p>
 <h2 id="context-name">Context name</h2>
 <p>The name of the dial plan context the call is sent to. It must exactly match the context on the server.
-Xema does not create it and cannot check it; ask the person who maintains the dial plan.</p>
+<span class="xema">X<span class="e">e</span>MA</span> does not create it and cannot check it; ask the person who maintains the dial plan.</p>
 <h2 id="behaviour">Behaviour</h2>
 <ul>
 <li>What happens to the call after it is sent, including whether it returns, depends entirely on that dial plan.</li>
 <li>A wrong context name is not reported. Calls sent to the XApp simply go no further, so make a test call after
   registering.</li>
-<li>Unregistering removes the name from Xema. The dial plan itself is not changed, and any number or flow step that
+<li>Unregistering removes the name from <span class="xema">X<span class="e">e</span>MA</span>. The dial plan itself is not changed, and any number or flow step that
   still points to the XApp stops working, so check those first.</li>
 <li>The name cannot be changed later; flows and numbers refer to this XApp by name.</li>
 </ul>
@@ -112,7 +112,7 @@ Xema does not create it and cannot check it; ask the person who maintains the di
 </main>
 <footer>
   <div class="wrap row">
-    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="Xema">X<span class="e">e</span>MA</span></a>
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <span class="spacer"></span>
     <a href="./">Docs</a>
     <a href="../api/">API</a>

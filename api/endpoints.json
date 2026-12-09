@@ -37,13 +37,13 @@
         {
           "method": "GET",
           "path": "/services",
-          "summary": "Every Xema service on this machine and what it is doing."
+          "summary": "Every XEMA service on this machine and what it is doing."
         },
         {
           "method": "POST",
           "path": "/services/{unit}/{verb}",
           "summary": "Start, stop or restart one unit.",
-          "detail": "Xema's own services only. Nothing that holds data is started or stopped here.",
+          "detail": "XEMA's own services only. Nothing that holds data is started or stopped here.",
           "response": "{ \"ok\": true, \"state\": \"active\" }"
         }
       ]
