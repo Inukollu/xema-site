@@ -36,7 +36,7 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
     <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
@@ -97,9 +97,22 @@
 <li><strong>Today, hour by hour</strong> shows the calls carried in each hour.</li>
 <li><strong>Last 7 days</strong> shows the calls carried each day, and the most at once.</li>
 </ul>
+<h2 id="health-last-24-hours">Health, last 24 hours</h2>
+<ul>
+<li><strong>CPU</strong> is how busy the server's processors were.</li>
+<li><strong>Memory</strong> is the share of memory in use, and how much that is.</li>
+<li><strong>Disk</strong> shows each disk's share in use, and how much of its size.</li>
+<li>A gap in a line is a time with no reading, such as when the server was down. It is not a zero.</li>
+</ul>
+<h2 id="services">Services</h2>
+<p>Each service on this server: whether it is running now, its CPU over the day, the memory it uses now, and how many
+times it restarted in the last 24 hours. Stopped services are listed first. A dash means no reading, not zero. Some
+services do not report their CPU and memory yet.</p>
+<p>The graphs show one reading every 5 minutes, and move forward every 5 minutes while the page is open. If the health
+figures cannot be read, the page says so.</p>
 <p>These figures show to people allowed to see the system. Open a server from its name on the Servers tab.</p>
   </article>
-  
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#today">Today</a><a href="#charts">Charts</a><a href="#health-last-24-hours">Health, last 24 hours</a><a href="#services">Services</a></nav>
 </main>
 <footer>
   <div class="wrap row">

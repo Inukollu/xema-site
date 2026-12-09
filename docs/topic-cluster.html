@@ -92,6 +92,10 @@ much of the day it was up, and the last 7 days.</p>
 <p>A cluster is shown by its cluster identifier until it is given a name. A cluster keeps working if it loses
 contact with your other clusters, and its agents continue to answer its calls. Work cannot be passed between
 clusters until the connection is restored, which happens automatically.</p>
+<h2 id="alerts">Alerts</h2>
+<p>When something needs attention, such as a full disk or a stopped service, a banner above the Cluster and System
+pages lists each alert: how serious it is, what it says, the server, and since when. It goes away by itself when the
+problem clears. If the alerts cannot be read, the banner says so rather than staying empty.</p>
 <h2 id="server-roles">Server roles</h2>
 <p>Each server has roles. A change to a role is saved at once. The server applies it shortly afterwards and
 starts or stops that part of the system.</p>
@@ -126,7 +130,7 @@ settings (<code>xema help cluster-settings</code>).</p>
 <li><a href="commands.html#cluster-status"><code>xema cluster status</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#server-roles">Server roles</a><a href="#last-contact">Last contact</a><a href="#in-service">In service</a><a href="#infrastructure">Infrastructure</a><a href="#settings">Settings</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#alerts">Alerts</a><a href="#server-roles">Server roles</a><a href="#last-contact">Last contact</a><a href="#in-service">In service</a><a href="#infrastructure">Infrastructure</a><a href="#settings">Settings</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
