@@ -375,6 +375,10 @@ footer { border-top: 1px solid var(--line); padding: 3rem 0 2.2rem; color: var(-
 .foot a:hover { color: var(--ink); }
 .foot .brand { --mark: 24px; color: var(--ink); }
 .legal { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .84rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.legal { align-items: center; }
+.legal .mii { height: 36px; width: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .legal .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; } }
+:root[data-theme="dark"] .legal .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
 /* The short footer the documentation and API pages keep. */
 footer .row { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; }
 footer .row a { color: var(--body); }
