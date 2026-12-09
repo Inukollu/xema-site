@@ -143,6 +143,14 @@ is written.</p>
   numbers and PINs. Never name one of those.</li>
 <li><code>xema setting set calls/passed-flow-values ""</code> passes none again.</li>
 <li>Set here, it reaches calls the next time a queue or a flow is saved, or when a server's <span class="xema">X<span class="e">e</span>MA</span> services restart.</li>
+<li><strong>calls/fast-mode-free-agents</strong> and <strong>calls/fast-mode-held-seconds</strong> decide when a flow's fast mode turns on. Fast mode
+  skips the prompts and answers the menus the flow marks, so callers reach an agent sooner while agents are free.</li>
+<li>It turns on only when nobody is waiting in the queues the call can still reach, at least <strong>calls/fast-mode-free-agents</strong>
+  agents are free across them (a whole number from 1 to 1000), and that has held for <strong>calls/fast-mode-held-seconds</strong>
+  (a whole number from 0 to 600).</li>
+<li>Neither has a default. Until both are set, fast mode never turns on and every flow plays as written.</li>
+<li>Set them for the whole system, such as <code>xema setting set calls/fast-mode-free-agents 2</code>, and a process can set its own.
+  Where a flow belongs to several processes, the largest of their numbers is used.</li>
 </ul>
 <h2 id="dialers">Dialers</h2>
 <ul>
