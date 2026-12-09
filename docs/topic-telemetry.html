@@ -123,6 +123,8 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   minutes the oldest day is deleted while the total is over it, never the newest. <strong>Retention</strong> still applies;
   whichever limit comes first deletes a day. A pruner that keeps failing in the journal means the limit is too small
   for a day's logs and traces.</li>
+<li><strong>OpenSearch.StartTimeoutSeconds</strong> is how long the server waits for OpenSearch to start, at least 75 seconds. A
+  small or busy server needs more: 300 seconds suits a small office machine.</li>
 <li><strong>Prometheus.RuleFiles</strong> lists the site's own alert rule files, and can be left out. Xema adds its own rules, in
   <code>rules</code> under Prometheus' configuration folder. Each rule file is checked before Prometheus starts, and one it
   refuses stops the install, naming the file and line.</li>
