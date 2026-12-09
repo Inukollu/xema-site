@@ -103,12 +103,20 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li>The section holds <strong>Retention</strong>, how long logs and traces are kept, and one part for each service:
   <strong>Collector</strong>, <strong>Prometheus</strong>, <strong>Jaeger</strong> and <strong>OpenSearch</strong>. Each part names the server's host name, the address
   and ports it listens on, and the most memory it may use.</li>
-<li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by: <code>https://</code> the server's name on port 9090,
-  with no path, such as <code>https://node.example:9090/</code>. Manager reads Prometheus there, so another port, <code>http</code> or a
-  path is refused. <strong>Prometheus.Port</strong> can be left out, and is 9090 when it is. <strong>Prometheus.BindAddress</strong> is the
-  server's own cluster address; <code>0.0.0.0</code> or a loopback address is refused.</li>
+<li><strong>Prometheus.BindAddress</strong> is <code>127.0.0.1</code>: Prometheus listens only on the server itself, without a certificate.
+  Any other address is refused. <strong>Prometheus.Port</strong> can be left out, and is 9090 when it is.</li>
+<li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by, through the server's own web server:
+  <code>https://</code> the server's name, with no port, and the path <code>/telemetry/prometheus/</code>, such as
+  <code>https://node.example/telemetry/prometheus/</code>. Manager reads Prometheus there, so anything else is refused.</li>
+<li>A service that listens only on the server itself, on a loopback address, gets no certificate. One that listens on
+  the server's own address, such as the Collector, gets one.</li>
+<li>OpenSearch keeps its logins and makes its own internal certificate. <strong>OpenSearch.Security</strong> and
+  <strong>OpenSearch.TransportTls</strong> are chosen by the install, so setting either is refused.</li>
 <li>One server of the site runs the stack. The install records that server, so Manager can find it, and refuses to
-  run on a second server.
+  run on a second server.</li>
+<li>Manager reads Prometheus through that server's own web server, under <code>/telemetry/prometheus/</code>, and trusts it the
+  way it trusts any server of the site. The install writes that route, checks the web server's settings, and reloads
+  it. No certificate authority is shared with Manager.
   <strong>Jaeger.QueryBasePath</strong> is the path Jaeger's pages are served under, <code>/</code> when they are at the root.</li>
 <li><strong>OpenSearch.MaxMapCount</strong> is the server's <code>vm.max_map_count</code>, at least 262144. The setting is the whole server's, so
   give the server's own value where it is already high enough: Ubuntu 24.04 has 1048576.</li>
