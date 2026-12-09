@@ -1204,10 +1204,16 @@
 <pre><code>xema host-updates
 </code></pre>
 <p>What this server's updates wait on: <code>xema host-updates</code>.</p>
+<ul>
+<li><code>--json</code>: Print it as JSON for Host to read (<span class="xema">X<span class="e">e</span>MA</span>'s server updates screen): the waiting packages, the services waiting for a restart, live calls, the next run, a run under way and the last one's result.</li>
+</ul>
 <h3 id="host-updates-cancel"><code>host-updates cancel</code></h3>
 <pre><code>xema host-updates cancel
 </code></pre>
 <p>Clears the run <code>xema host-updates schedule</code> set.</p>
+<ul>
+<li><code>--yes</code>: Accepted for Host, which clears it without a person; it asks nothing either way.</li>
+</ul>
 <h3 id="host-updates-preview"><code>host-updates preview</code></h3>
 <pre><code>xema host-updates preview
 </code></pre>
@@ -1218,6 +1224,7 @@
 <p>Upgrades the held packages and restarts the services still using an old library, in order, Asterisk last. The window's and the one-off timers run it too. Refused while calls are live on this server.</p>
 <ul>
 <li><code>--drop-calls</code>: Go ahead while calls are live, and drop them. Only for a run someone starts.</li>
+<li><code>--yes</code>: Accepted for Host, which runs it without a person; a run asks nothing either way.</li>
 </ul>
 <h3 id="host-updates-schedule"><code>host-updates schedule</code></h3>
 <pre><code>xema host-updates schedule &lt;when&gt;
@@ -1225,6 +1232,7 @@
 <p>Sets one run for a chosen time, replacing any already set: <code>xema host-updates schedule 2026-12-05T20:30Z</code>.</p>
 <ul>
 <li><code>&lt;when&gt;</code>: The time, with its offset: <code>2026-12-05T20:30Z</code> or <code>2026-12-06T02:00+05:30</code>.</li>
+<li><code>--yes</code>: Accepted for Host, which sets it without a person; it asks nothing either way.</li>
 </ul>
 <h3 id="host-updates-setup"><code>host-updates setup</code></h3>
 <pre><code>xema host-updates setup

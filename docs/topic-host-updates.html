@@ -106,7 +106,10 @@ only at a time the site chooses, or when someone asks.</p>
 </ul>
 <h2 id="commands">Commands</h2>
 <ul>
-<li><code>xema host-updates</code> shows what waits on this server, and when the next run is.</li>
+<li><code>xema host-updates</code> shows what waits on this server, and when the next run is. <code>--json</code> gives the same, with the
+  calls live now, a run under way and the last run's result, for the administration console's server updates screen.</li>
+<li>A run records where it is and how it ended, so the console can show it. It ends with 0 when done, 3 when calls were
+  live, 4 when another run was already going, and 1 when it failed, with the reason on one line.</li>
 <li><code>xema host-updates preview</code> lists what a run would upgrade and restart, and changes nothing.</li>
 <li><code>xema host-updates run</code> runs now. <code>--drop-calls</code> goes ahead while calls are live, and drops them.</li>
 <li><code>xema host-updates schedule 2026-12-05T20:30Z</code> sets one run for that time. Give the time with its offset, such as
