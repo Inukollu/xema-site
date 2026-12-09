@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — XEMA docs</title>
-<meta name="description" content="Every xema command, 469 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 472 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Commands — XEMA docs">
-<meta property="og:description" content="Every xema command, 469 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 472 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 469 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 472 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put <span class="xema">X<span class="e">e</span>MA</span> on a server, join it to a cluster, and keep it current.</p>
@@ -340,6 +340,21 @@
 <li><code>&lt;node&gt;</code>: The node, by name.</li>
 <li><code>--yes</code>: Answer yes to the confirmation up front.</li>
 </ul>
+<h3 id="node-drain"><code>node drain</code></h3>
+<pre><code>xema node drain &lt;node&gt;
+</code></pre>
+<p>Stop a node taking new calls; it finishes the calls it has: <code>xema node drain mini1 --to mini4</code>.</p>
+<ul>
+<li><code>&lt;node&gt;</code>: The node to drain, by name.</li>
+<li><code>--to &lt;to&gt;</code>: The node that takes its new calls, by name. Needed where it has more than one peer.</li>
+</ul>
+<h3 id="node-drain-status"><code>node drain status</code></h3>
+<pre><code>xema node drain status &lt;node&gt;
+</code></pre>
+<p>Whether a node is drained, to which peer, and the calls it still carries: <code>xema node drain status mini1</code>.</p>
+<ul>
+<li><code>&lt;node&gt;</code>: The node, by name.</li>
+</ul>
 <h3 id="node-enable"><code>node enable</code></h3>
 <pre><code>xema node enable &lt;node&gt;
 </code></pre>
@@ -479,6 +494,13 @@
 <li><code>--restart</code>: Restart this node's <span class="xema">X<span class="e">e</span>MA</span> services afterwards. Drops any calls it is carrying.</li>
 <li><code>--database &lt;database&gt;</code>: Read the cluster from the database at this address rather than the one this node's settings name: the main one, found by this node's agent when its own stopped being it.</li>
 <li><code>--automatic</code>: Run by xema-host, with nobody there to confirm a firewall change: one that passes its check is kept at once.</li>
+</ul>
+<h3 id="node-undrain"><code>node undrain</code></h3>
+<pre><code>xema node undrain &lt;node&gt;
+</code></pre>
+<p>Let a drained node take new calls again: <code>xema node undrain mini1</code>. Nothing happens to one that is not drained.</p>
+<ul>
+<li><code>&lt;node&gt;</code>: The node, by name.</li>
 </ul>
 <p>What it is: <a href="topic-cluster.html">cluster</a></p>
 <h3 id="cluster"><code>cluster</code></h3>
