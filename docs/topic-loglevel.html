@@ -36,7 +36,7 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
     <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
@@ -99,6 +99,16 @@ it applies only to xema's own services.</p>
 <li>Use <strong>Trace</strong> and <strong>Debug</strong> with care on a busy service. They write a large volume of detail, which can
   include customer information visible to anyone who can read the logs. Lower the level when you are done.</li>
 </ul>
+<h2 id="which-level">Which level</h2>
+<ul>
+<li><strong>Information</strong> is the usual level. It writes only rare events: a service starting or stopping, a server
+  becoming active or standby, a drain, an upgrade, a setting changed, and who did it.</li>
+<li><strong>Debug</strong> adds a line for each call, request or message. Use it to troubleshoot a problem you can repeat.</li>
+<li><strong>Trace</strong> adds every step inside each of those. Use it for a few minutes at most.</li>
+<li><strong>Warning</strong> and <strong>Error</strong> are always written. Each says what failed and what was done about it.</li>
+<li>When you are done, set <strong>Default</strong> back to <strong>Information</strong>, for example
+  <code>xema loglevel set bff Default=Information</code>.</li>
+</ul>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#loglevel-set"><code>xema loglevel set</code></a></li>
@@ -106,7 +116,7 @@ it applies only to xema's own services.</p>
 <li><a href="commands.html#loglevels"><code>xema loglevels</code></a></li>
 </ul>
   </article>
-  
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#setting-a-level">Setting a level</a><a href="#which-level">Which level</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
