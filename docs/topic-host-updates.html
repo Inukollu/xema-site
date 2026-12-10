@@ -112,6 +112,15 @@ only at a time the site chooses, or when someone asks.</p>
   live, 4 when another run was already going, and 1 when it failed, with the reason on one line.</li>
 <li><code>xema host-updates preview</code> lists what a run would upgrade and restart, and changes nothing.</li>
 <li><code>xema host-updates run</code> runs now. <code>--drop-calls</code> goes ahead while calls are live, and drops them.</li>
+<li>On a site of two servers, <code>xema host-updates run --drain</code> drops no calls. New calls are turned away from this server so
+  the carrier sends them to the other one, the run waits for this server's calls to end, updates, and then takes calls
+  again. Every trunk this server owns must be set to fail over (<code>trunks/carrier-fails-over</code>), and
+  <code>host-updates/drain-wait</code> says how long to wait for the calls, such as <code>xema setting set host-updates/drain-wait 15m</code>.
+  It has no default. If the calls have not ended in time, or anything fails, the server takes calls again and nothing
+  is left half done. <code>host-updates/undrain-give-up-minutes</code> must be set too: after a restart, it is how long the
+  server waits for its trunks to come back before it takes calls anyway.</li>
+<li><code>--reboot</code>, only with <code>--drain</code>, restarts the server when the update needs it for the kernel. The server takes calls
+  again once it is back and healthy. Without <code>--reboot</code>, a run never restarts the server.</li>
 <li><code>xema host-updates schedule 2026-12-05T20:30Z</code> sets one run for that time. Give the time with its offset, such as
   <code>Z</code> or <code>+05:30</code>. <code>xema host-updates cancel</code> clears it.</li>
 <li><code>xema host-updates setup</code> puts the setup on this server for the site's window. <code>--dry-run</code> lists what it would

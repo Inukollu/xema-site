@@ -355,6 +355,7 @@
 <ul>
 <li><code>&lt;node&gt;</code>: The node to drain, by name.</li>
 <li><code>--to &lt;to&gt;</code>: The node that takes its new calls, by name. Needed where it has more than one peer.</li>
+<li><code>--refuse</code>: Turn new calls away with a 503, so the carrier sends them to the other node, instead of passing them on through this node. For work that may restart its phone system; every trunk it owns must be set to fail over.</li>
 </ul>
 <h3 id="node-drain-status"><code>node drain status</code></h3>
 <pre><code>xema node drain status &lt;node&gt;
@@ -1255,6 +1256,8 @@
 <ul>
 <li><code>--drop-calls</code>: Go ahead while calls are live, and drop them. Only for a run someone starts.</li>
 <li><code>--yes</code>: Accepted for Host, which runs it without a person; a run asks nothing either way.</li>
+<li><code>--drain</code></li>
+<li><code>--reboot</code></li>
 </ul>
 <h3 id="host-updates-schedule"><code>host-updates schedule</code></h3>
 <pre><code>xema host-updates schedule &lt;when&gt;
