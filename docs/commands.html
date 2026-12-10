@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — XEMA docs</title>
-<meta name="description" content="Every xema command, 473 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 474 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Commands — XEMA docs">
-<meta property="og:description" content="Every xema command, 473 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 474 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 473 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 474 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put <span class="xema">X<span class="e">e</span>MA</span> on a server, join it to a cluster, and keep it current.</p>
@@ -597,6 +597,16 @@
 <pre><code>xema cluster status
 </code></pre>
 <p>Show what this server belongs to, and who else is in it.</p>
+<h3 id="cluster-upgrade"><code>cluster upgrade</code></h3>
+<pre><code>xema cluster upgrade
+</code></pre>
+<p>Upgrade every server of the cluster to one release, one at a time, keeping calls up.</p>
+<ul>
+<li><code>--to &lt;to&gt;</code>: The release, such as 2.0.11102. Every server's channel must offer it. The newest this server's channel offers when not given.</li>
+<li><code>--drain-wait &lt;drain-wait&gt;</code>: How long each server may take to finish its calls once drained, such as 30m or 1h. A server still carrying calls then stops the run, and is put back.</li>
+<li><code>--dry-run</code>: Show the plan and change nothing.</li>
+<li><code>--yes</code>: Do not ask before starting.</li>
+</ul>
 <h3 id="standby"><code>standby</code></h3>
 <pre><code>xema standby
 </code></pre>

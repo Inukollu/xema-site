@@ -133,6 +133,28 @@ and to its <strong>No match</strong> block otherwise. Leave a range empty for an
 <li><strong>Days of the month</strong>, such as <code>1-15</code>.</li>
 <li><strong>Months</strong>, such as <code>jan-mar</code>.</li>
 </ul>
+<h2 id="express-mode">Express mode</h2>
+<p>Express mode gets callers to an agent sooner while agents are free. It skips the prompts and answers the menus
+you mark. Everything else in the flow plays as usual.</p>
+<ul>
+<li>Add a <strong>CheckAgents</strong> step ("Check for express mode"). It checks the queues the call can still reach from that
+  point, including queues in flows it switches to.</li>
+<li>On a <strong>Playback</strong> step, turn on <strong>Skip in express mode</strong> to leave out a prompt, such as an offer or a promotion.</li>
+<li>On a <strong>Menu</strong> step, set <strong>In express mode, answer</strong> to the key to choose without asking. The editor suggests
+  the key that reaches an agent soonest.</li>
+</ul>
+<p>Express mode turns on only when nobody is waiting in any of those queues, enough agents are free across them,
+and every one of them has had an agent free for long enough. The numbers are the settings
+<code>calls/express-mode-free-agents</code> and <code>calls/express-mode-held-seconds</code> (see <code>xema help setting</code>).</p>
+<p>Note: until both settings are set, for the system or for the flow's process, express mode stays off and the flow
+plays as written. Publishing a flow with a check step does not warn about this.</p>
+<ul>
+<li><strong>Place the check after the menus that choose the queue</strong>, such as language and product. Early in a large
+  menu it covers many queues, and one busy queue keeps express mode off.</li>
+<li>Leave menus that choose the language, product or queue to the caller. The editor offers no answer for them.</li>
+<li>Never skip a notice callers must hear, such as a recording notice.</li>
+<li>When a call has more than one check, the latest one counts.</li>
+</ul>
 <h2 id="markers">Markers</h2>
 <p>A marker records that the call passed through the block, building the path the call took. The path is stored
 with the call for reporting.</p>
@@ -221,7 +243,7 @@ saved. Restoring publishes the earlier flow as a new version, so no history is l
 <li><a href="commands.html#flows"><code>xema flows</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#name-and-description">Name and description</a><a href="#blocks">Blocks</a><a href="#steps">Steps</a><a href="#markers">Markers</a><a href="#tracing-a-call">Tracing a call</a><a href="#editors">Editors</a><a href="#the-json-form">The JSON form</a><a href="#publishing">Publishing</a><a href="#versions">Versions</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#name-and-description">Name and description</a><a href="#blocks">Blocks</a><a href="#steps">Steps</a><a href="#express-mode">Express mode</a><a href="#markers">Markers</a><a href="#tracing-a-call">Tracing a call</a><a href="#editors">Editors</a><a href="#the-json-form">The JSON form</a><a href="#publishing">Publishing</a><a href="#versions">Versions</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
