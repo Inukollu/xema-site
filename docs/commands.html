@@ -696,7 +696,7 @@
 <h3 id="highway-address"><code>highway address</code></h3>
 <pre><code>xema highway address [&lt;host&gt;]
 </code></pre>
-<p>Set where peers reach a Highway node, when they cannot reach its cluster address: its address on a VPN that joins the two clusters. Calls cross as plain SIP, so not a public address. Only peers paired after this are given it. Run it on a node with the highway role, as root.</p>
+<p>Set where peers reach a Highway node, when they cannot reach its cluster address: its address on a VPN that joins the two clusters. Calls cross as plain SIP, so not a public address. A peer already paired learns it within a minute, once it runs this release or a later one. Run it on a node with the highway role, as root.</p>
 <ul>
 <li><code>[&lt;host&gt;]</code>: The host name or address peers connect to. Leave it out with --clear.</li>
 <li><code>--node &lt;node&gt;</code>: The Highway node, by name; this one when not given.</li>
