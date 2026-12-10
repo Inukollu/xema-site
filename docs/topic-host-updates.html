@@ -95,12 +95,17 @@ only at a time the site chooses, or when someone asks.</p>
   a list of <code>sun</code>, <code>mon</code>, <code>tue</code>, <code>wed</code>, <code>thu</code>, <code>fri</code> and <code>sat</code>. The length is under a day.</li>
 <li><code>xema setting set host-updates/window "daily 20:30 UTC for 2h"</code> sets it. Run <code>xema host-updates setup</code> on each
   server after it changes.</li>
+<li>On a site with more than one server, the window drains each server first: another server takes its calls while its
+  services restart. So <code>xema host-updates setup</code> refuses until <strong>host-updates/drain-wait</strong> and
+  <strong>host-updates/undrain-give-up-minutes</strong> are set.</li>
 </ul>
 <h2 id="what-a-run-does">What a run does</h2>
 <ul>
 <li>It upgrades the packages held back from the nightly run: Asterisk, MariaDB, RabbitMQ, Redis, nginx and coturn.</li>
 <li>It restarts the services still using an old library, in this order: xema's services, nginx, Redis, RabbitMQ,
   MariaDB, coturn, and Asterisk last. Any other service is listed and left for the next reboot.</li>
+<li>On a site with more than one server, a server holding the site's database, cache or message broker never restarts
+  them in a run, because the other servers use them too. They wait for a planned restart, and the run says so.</li>
 <li>It never reboots the server. <code>xema host-updates</code> says when the kernel needs one.</li>
 <li>It does not run while calls are live on the server. A run in the window waits for the next window.</li>
 </ul>
