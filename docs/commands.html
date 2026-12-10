@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — XEMA docs</title>
-<meta name="description" content="Every xema command, 474 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 480 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Commands — XEMA docs">
-<meta property="og:description" content="Every xema command, 474 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 480 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 474 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 480 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put <span class="xema">X<span class="e">e</span>MA</span> on a server, join it to a cluster, and keep it current.</p>
@@ -207,6 +207,25 @@
 <li><code>--years &lt;years&gt;</code>: How long it lasts. Replacing it later means copying the new file to every node.</li>
 <li><code>--force</code>: Replace a certificate that is already there. Read what this costs first.</li>
 </ul>
+<h3 id="keyring-copy"><code>keyring copy</code></h3>
+<pre><code>xema keyring copy
+</code></pre>
+<h3 id="keyring-create"><code>keyring create</code></h3>
+<pre><code>xema keyring create
+</code></pre>
+<h3 id="keyring-export"><code>keyring export</code></h3>
+<pre><code>xema keyring export &lt;to&gt;
+</code></pre>
+<h3 id="keyring-rotate"><code>keyring rotate</code></h3>
+<pre><code>xema keyring rotate
+</code></pre>
+<h3 id="keyring-status"><code>keyring status</code></h3>
+<pre><code>xema keyring status
+</code></pre>
+<p>Show which key each server of the cluster holds, by its id, and whether they all match.</p>
+<h3 id="keyring-switch"><code>keyring switch</code></h3>
+<pre><code>xema keyring switch
+</code></pre>
 <h3 id="app-secrets"><code>app-secrets</code></h3>
 <pre><code>xema app-secrets
 </code></pre>

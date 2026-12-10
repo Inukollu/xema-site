@@ -114,6 +114,15 @@ database role, backups are not available.</p>
 <li>Restoring a backup also restores the audit trail as it was then. What happened after the backup is still in each
   server's system journal.</li>
 </ul>
+<h2 id="the-key-ring-key-file">The key-ring key file</h2>
+<ul>
+<li>Where the cluster protects its key ring with a key file, <strong>a backup cannot be read without that file</strong>, and the
+  file is never part of a backup.</li>
+<li>Keep an offline copy of the key file, apart from the backups. From a server's command line,
+  <code>sudo xema keyring export &lt;file&gt;</code> writes one. Anyone holding both the key file and a backup can read what the
+  backup protects, so never store them together.</li>
+<li>To restore, put the key file back on every server before restoring the database.</li>
+</ul>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#backup"><code>xema backup</code></a></li>
@@ -123,7 +132,7 @@ database role, backups are not available.</p>
 <li><a href="commands.html#backup-schedule-set"><code>xema backup schedule set</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#back-up-now">Back up now</a><a href="#schedule">Schedule</a><a href="#backups">Backups</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#back-up-now">Back up now</a><a href="#schedule">Schedule</a><a href="#backups">Backups</a><a href="#the-key-ring-key-file">The key-ring key file</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
