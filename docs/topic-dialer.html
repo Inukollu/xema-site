@@ -96,7 +96,7 @@ answered calls to a queue's agents.</p>
   no idle agents or nothing left to dial.</li>
 <li>Idle dialers are stopped.</li>
 <li>In a dialer's own status, green means it is dialing. Amber means it is started but not dialing: either it is
-  outside its hours, or it is waiting for something, such as an idle agent, and <span class="xema">X<span class="e">e</span>MA</span> says what. Grey means
+  outside its hours, or it is waiting for something, such as an idle agent, and the page says what. Grey means
   idle.</li>
 <li>Test call places one call to a number you enter, without using the dataset.</li>
 <li>The status refreshes as soon as the dialer changes. If you can't see the dialers' live figures, it refreshes every
@@ -126,9 +126,9 @@ answered calls to a queue's agents.</p>
 <ul>
 <li><strong>Pass</strong>: the redial pass the list is on, from 1. A dialer that re-dials moves to the next pass each time it
   starts the list again.</li>
-<li><strong>Left</strong>: numbers of this pass not yet dialed, including any the dialer is holding back for now.</li>
+<li><strong>Left</strong>: numbers of this pass not yet dialled, including any the dialer is holding back for now.</li>
 <li><strong>Dialed</strong>: numbers of this pass already called, whatever came of the call.</li>
-<li><strong>Not valid</strong>: numbers that cannot be dialed, so they are skipped.</li>
+<li><strong>Not valid</strong>: numbers that cannot be dialled, so they are skipped.</li>
 </ul>
 <p>A list the dialer has not read yet says so. Where the numbers cannot be counted, the page says why instead of
 showing nought.</p>
@@ -150,6 +150,8 @@ shown when there are some. A dialer that placed nothing today says so.</p>
 <li>Trunks are tried in the order listed. Each row presents caller IDs, the numbers shown to the people being
   called, from a phone number pool mapped to its trunk. A trunk can also limit how many of the dialer's calls
   ring on it at once.</li>
+<li>While a server is being upgraded, its trunks take no new dialer calls. The dialer uses its next trunk on another
+  server, or waits and says its trunk has no room. Calls already ringing or answered carry on.</li>
 <li>A row offers only the pools mapped to its trunk; a pool is mapped on its own page. Choose how a number is
   picked from the pools for each call.</li>
 <li>A dialer's call rings for 60 seconds before it counts as not answered. The cluster can set another time, from 10 to
@@ -161,7 +163,7 @@ shown when there are some. A dialer that placed nothing today says so.</p>
   or more patience, keeps agents busier and more answered callers waiting.</li>
 <li>The dataset holds the numbers to call. The test dataset is a separate list for trial runs. It is offered only where
   the cluster's settings, or the dialer's process, allow dialers to use test datasets. Where they do not, the field is
-  hidden, and a test dataset already chosen is kept but not dialed.</li>
+  hidden, and a test dataset already chosen is kept but not dialled.</li>
 <li>A manual dialer places the calls agents make themselves: their own calls, call backs and conference parties.
   It has no pace, dataset or hours, and is never started. Name it on a queue, a team, a process, a phone
   group or the cluster settings.</li>

@@ -127,6 +127,14 @@ is written.</p>
 <ul>
 <li><strong>host-updates/window</strong> is when this site's servers may restart services for Ubuntu's updates: <code>when-asked</code>, or
   a window such as <code>daily 20:30 UTC for 2h</code>. <code>xema help host-updates</code> explains it.</li>
+<li><strong>trunks/carrier-fails-over</strong> lists the trunks whose phone company sends a call to your other server when this one
+  answers busy, such as <code>9002,9003</code>. Before a server's updates, XEMA can answer its new calls busy so they reach the other
+  server, and let the calls already on it finish. It does that only when every trunk on the server is listed here, so
+  list a trunk only once its phone company is set up that way. Nothing listed means no trunk; <code>xema setting set
+  trunks/carrier-fails-over ""</code> clears the list.</li>
+<li><strong>host-updates/undrain-give-up-minutes</strong> is how long, in minutes (1 to 240), a server waits after restarting for its
+  updates before taking calls again even if a trunk that answered before has not come back. XEMA says which trunks
+  never came back. It has no default, and a server is not drained for its updates while it is unset.</li>
 </ul>
 <h2 id="reports">Reports</h2>
 <ul>
@@ -143,13 +151,14 @@ is written.</p>
   numbers and PINs. Never name one of those.</li>
 <li><code>xema setting set calls/passed-flow-values ""</code> passes none again.</li>
 <li>Set here, it reaches calls the next time a queue or a flow is saved, or when a server's xema services restart.</li>
-<li><strong>calls/fast-mode-free-agents</strong> and <strong>calls/fast-mode-held-seconds</strong> decide when a flow's fast mode turns on. Fast mode
-  skips the prompts and answers the menus the flow marks, so callers reach an agent sooner while agents are free.</li>
-<li>It turns on only when nobody is waiting in the queues the call can still reach, at least <strong>calls/fast-mode-free-agents</strong>
-  agents are free across them (a whole number from 1 to 1000), and that has held for <strong>calls/fast-mode-held-seconds</strong>
+<li><strong>calls/express-mode-free-agents</strong> and <strong>calls/express-mode-held-seconds</strong> decide when a flow's express mode turns
+  on. Express mode skips the prompts and answers the menus the flow marks, so callers reach an agent sooner while
+  agents are free.</li>
+<li>It turns on only when nobody is waiting in the queues the call can still reach, at least <strong>calls/express-mode-free-agents</strong>
+  agents are free across them (a whole number from 1 to 1000), and that has held for <strong>calls/express-mode-held-seconds</strong>
   (a whole number from 0 to 600).</li>
-<li>Neither has a default. Until both are set, fast mode never turns on and every flow plays as written.</li>
-<li>Set them for the whole system, such as <code>xema setting set calls/fast-mode-free-agents 2</code>, and a process can set its own.
+<li>Neither has a default. Until both are set, express mode never turns on and every flow plays as written.</li>
+<li>Set them for the whole system, such as <code>xema setting set calls/express-mode-free-agents 2</code>, and a process can set its own.
   Where a flow belongs to several processes, the largest of their numbers is used.</li>
 </ul>
 <h2 id="dialers">Dialers</h2>
