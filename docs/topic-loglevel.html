@@ -109,6 +109,17 @@ it applies only to xema's own services.</p>
 <li>When you are done, set <strong>Default</strong> back to <strong>Information</strong>, for example
   <code>xema loglevel set bff Default=Information</code>.</li>
 </ul>
+<h2 id="the-browser-apps">The browser apps</h2>
+<ul>
+<li>The Agent Desk, the Admin Console, Process Owner and Live View send their own warnings and errors to the
+  server's logs. Each has one level: <strong>warning</strong>, <strong>information</strong> or <strong>debug</strong>. Unset, it is <strong>warning</strong>.</li>
+<li>From a node's command line, <code>sudo xema loglevel set agent-ui Default=debug</code> changes it, and
+  <code>sudo xema loglevel show agent-ui</code> shows it. The names are <code>agent-ui</code>, <code>admin-ui</code>, <code>process-owner</code> and
+  <code>live-view</code>. The server takes a change within 30 seconds, and each open copy of the app uses it from the
+  next time it loads, at a sign-in or a page reload.</li>
+<li>How much the apps may send is limited per browser session: <code>client-logs/batches-per-minute</code> (30 unless
+  changed) and <code>client-logs/batch-bytes</code> (65536 unless changed), with <code>sudo xema setting set</code>.</li>
+</ul>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#loglevel-set"><code>xema loglevel set</code></a></li>
@@ -116,7 +127,7 @@ it applies only to xema's own services.</p>
 <li><a href="commands.html#loglevels"><code>xema loglevels</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#setting-a-level">Setting a level</a><a href="#which-level">Which level</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#setting-a-level">Setting a level</a><a href="#which-level">Which level</a><a href="#the-browser-apps">The browser apps</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
