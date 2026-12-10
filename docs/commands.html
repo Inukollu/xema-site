@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — XEMA docs</title>
-<meta name="description" content="Every xema command, 472 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 473 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Commands — XEMA docs">
-<meta property="og:description" content="Every xema command, 472 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 473 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,7 +84,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 472 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 473 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put <span class="xema">X<span class="e">e</span>MA</span> on a server, join it to a cluster, and keep it current.</p>
@@ -146,6 +146,14 @@
 <li><code>--fresh-backup</code>: With <code>--prepare</code>, take the backup even where one under 12 hours old is there, so the window can use it.</li>
 <li><code>--move-only</code>: Only move xema's code from /opt/techsudoku to /opt/inukollu, leaving the old name as a link, and change nothing else.</li>
 <li><code>--notes &lt;notes&gt;</code>: <code>all</code> prints the release notes between this node's release and the channel's before asking; <code>none</code> prints none.</li>
+<li><code>--to &lt;to&gt;</code>: The release to upgrade to, such as <code>2.0.10984</code>. Refused, with nothing changed, unless the channel offers exactly that, so the servers of a cluster upgraded one after another all land on the same release.</li>
+</ul>
+<h3 id="upgrade-status"><code>upgrade status</code></h3>
+<pre><code>xema upgrade status
+</code></pre>
+<p>What this server runs, what its channel offers, and whether an upgrade is running: <code>xema upgrade status</code>.</p>
+<ul>
+<li><code>--json</code>: Print it as JSON, for Host and the administration console.</li>
 </ul>
 <h3 id="channel"><code>channel</code></h3>
 <pre><code>xema channel
