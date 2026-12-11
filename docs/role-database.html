@@ -98,7 +98,7 @@ xema status              # every service on this server, running or not
 sudo xema database connect --server &lt;host&gt; --user &lt;user&gt;
 </code></pre>
 <p><code>database connect</code> records how this server reaches the database, checks it, and sets up the schema. The
-password is asked for rather than typed. A server joining a cluster is told this by its join token.</p>
+password is asked for rather than typed. A server joining a cluster is told this by the server that invited it.</p>
 <h2 id="upgrading-its-schema">Upgrading its schema</h2>
 <pre><code class="language-bash">sudo xema database upgrade --dry-run    # what this release would change
 sudo xema database upgrade
