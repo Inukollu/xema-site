@@ -104,7 +104,9 @@ one. The call then continues in your flow.</p>
   call continues in your flow.</li>
 <li>The transcript variable holds up to 8,000 characters. The full transcript is stored in the CDR database
   under the call's ID.</li>
-<li>The timeout disconnects the call. Use it as a safety limit, not to control the flow.</li>
+<li>The timeout limits how long a call stays with the agent. A few seconds before it runs out, the agent stops
+  and the call continues in your flow. If the agent itself has stopped working, the call is disconnected at
+  the timeout. 0 means no limit.</li>
 </ul>
 <h2 id="behaviour">Behaviour</h2>
 <ul>
