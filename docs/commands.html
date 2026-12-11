@@ -1147,10 +1147,6 @@
 <h3 id="loglevel-set"><code>loglevel set</code></h3>
 <pre><code>xema loglevel set [&lt;words&gt;…]
 </code></pre>
-<p>Set categories' levels in one service: <code>xema loglevel set bff Default=Debug XEMA.Bff.Queues=Trace</code>. A category set to nothing (<code>Microsoft=</code>) is taken out; the rest of the block is kept. Information, the usual level, writes only rare events, such as a start, a drain, an upgrade or a changed setting. Debug adds a line for each call or request, to troubleshoot; Trace adds every step, for a few minutes at most. Warnings and errors are always written. Set it back afterwards: <code>xema loglevel set bff Default=Information</code>.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The service, Category=Level for each, and <code>--node</code> with a node's name.</li>
-</ul>
 <h3 id="loglevel-show"><code>loglevel show</code></h3>
 <pre><code>xema loglevel show [&lt;words&gt;…]
 </code></pre>
