@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>process-dashboard — XEMA docs</title>
-<meta name="description" content="Every process you look after, in one place.">
+<meta name="description" content="How the floor stands, for what the dropdown above the menu picks: a process, or Whole cluster.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-process-dashboard.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="process-dashboard — XEMA docs">
-<meta property="og:description" content="Every process you look after, in one place.">
+<meta property="og:description" content="How the floor stands, for what the dropdown above the menu picks: a process, or Whole cluster.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -36,7 +36,7 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
     <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
@@ -84,24 +84,40 @@
   </aside>
   <article class="prose">
 <h1 id="process-dashboard">process-dashboard</h1>
-<p>Every process you look after, in one place. A manager sees every process. A process owner sees the processes they
-own. What it shows is what you may see.</p>
+<p>How the floor stands, for what the dropdown above the menu picks: a process, or Whole cluster.</p>
 <h2 id="reading-it">Reading it</h2>
 <ul>
-<li>The figures at the top count across all your processes. An agent or a queue in two processes counts once.</li>
-<li>Each process then shows its agents, teams, queues, dialers and datasets. Open one to work in it.</li>
-<li>An amber dot marks something that needs doing, such as a team with no lead.</li>
+<li><strong>Now</strong>: callers waiting, the longest wait, and how many agents are talking, available, wrapping up, on break or not
+  ready.</li>
+<li><strong>Today so far</strong>: calls offered, answered and abandoned, the average handling time, and the service level against its
+  target. Handling time is talk, hold and wrap-up per answered call. The service level counts calls answered within
+  the target time, out of the callers who reached a queue, across every queue that has a target.</li>
+<li><strong>Queues</strong>: how many queues are within their service level target, below it, with callers waiting, and with no
+  target. Click a number to open the Queues page on just those queues.</li>
+<li><strong>Processes</strong> (in Whole cluster, when there are two or more): each process on one line, worst first, with its callers
+  waiting, longest wait, answered of offered, abandoned and service level. Queues in no process have a line of their
+  own.</li>
+<li><strong>Today, hour by hour</strong>: calls answered and abandoned in each hour.</li>
+<li><strong>Dialers</strong>: whether each is running, its pace, and the calls it has completed.</li>
 </ul>
+<p>A dash means the figure has not come in yet, not zero. The figures change as calls come and go.</p>
+<p>When something is wrong now, an alert appears at the top: callers waiting with nobody to answer, or a dialer
+stopped within its hours.</p>
+<h2 id="what-it-shows-you">What it shows you</h2>
+<p>It shows only what you may see and what is there. A process with only dialers has no queue figures. With no service
+level target on any queue, there is no service level ring and no Queues panel. A process with nothing in it yet says so. Where you follow
+teams but not queues, it shows your teams: who is signed in and doing what, and the teams' day.</p>
 <h2 id="one-menu-and-the-process-switch">One menu, and the process switch</h2>
-<p>The menu is the same on every page. Which process the pages show is chosen in the switch in the header, after
-"Process Owner". Switching keeps you on the same page, now for the process you picked.</p>
+<p>The menu is the same on every page. Which process the pages show is chosen in the switch above the
+menu. Switching keeps you on the same page, now for the process you picked. While a process is picked, the
+menu also has its <strong>Settings</strong>.</p>
 <p><strong>Whole cluster</strong> comes first in the switch. It shows the same pages, Agents to Flows, with everything you may see,
 whether it is in a process or not: for a manager, the whole cluster; for a process owner, their processes and what
-their role grants. Its Dashboard is this one: its figures count all of that, and each process follows. Where no
-process has been made yet, Whole cluster is what everyone works in. The switch only narrows what you see; it never
-gives access.</p>
+their role grants. Its Dashboard counts all of that. The switch only narrows what you see; it never gives access.</p>
+<p>Where there is nothing to choose, that place just names what you see: <strong>Whole cluster</strong> where no process has been
+made yet, or your process when it is the only one you work in.</p>
   </article>
-  
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#reading-it">Reading it</a><a href="#what-it-shows-you">What it shows you</a><a href="#one-menu-and-the-process-switch">One menu, and the process switch</a></nav>
 </main>
 <footer>
   <div class="wrap row">
