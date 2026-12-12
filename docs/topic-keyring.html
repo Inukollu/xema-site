@@ -98,6 +98,18 @@ readable by root alone, and the database never holds it.</p>
 <li><code>sudo xema keyring export &lt;file&gt;</code> writes a copy to keep offline. Anyone holding that copy and a database backup can
   read what the backup protects, so keep the two apart.</li>
 </ul>
+<h2 id="when-the-services-refuse-to-start-the-key-ring-holds-no-keys">When the services refuse to start: the key ring holds no keys</h2>
+<ul>
+<li>The key ring itself lives in the database. If its keys are deleted, or the database is restored without them, every
+  service refuses to start and says the key ring holds no keys. Starting anyway would sign everyone out and lose every
+  secret the old keys protect.</li>
+<li><code>sudo xema keyring status</code> checks for this too, and says so before a service has to.</li>
+<li><strong>First, bring the keys back.</strong> Restore them from a backup of the database taken before they went. <code>sudo xema backup
+  list</code> shows the backups.</li>
+<li><strong>Only if no backup holds them, start a new key ring.</strong> <code>sudo xema keyring status</code> prints the command that does it.
+  Then start the services. Everyone is signed out, and every protected secret, such as trunk, integration and service
+  passwords, must be entered again.</li>
+</ul>
 <h2 id="a-copy-in-your-own-secrets-service">A copy in your own secrets service</h2>
 <ul>
 <li>A copy of the key can live in a secrets service you already use. Set two commands once, using your provider's own
@@ -143,7 +155,7 @@ readable by root alone, and the database never holds it.</p>
 <li><a href="commands.html#keyring-switch"><code>xema keyring switch</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-key-file">The key file</a><a href="#a-copy-in-your-own-secrets-service">A copy in your own secrets service</a><a href="#examples">Examples</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-key-file">The key file</a><a href="#when-the-services-refuse-to-start-the-key-ring-holds-no-keys">When the services refuse to start: the key ring holds no keys</a><a href="#a-copy-in-your-own-secrets-service">A copy in your own secrets service</a><a href="#examples">Examples</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
