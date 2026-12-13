@@ -1508,7 +1508,7 @@
 <h3 id="agent-repair"><code>agent repair</code></h3>
 <pre><code>xema agent repair &lt;user-name&gt;
 </code></pre>
-<p>See whether an account was left half deleted, and repair it: <code>xema agent repair vasu</code>. With <code>--finish</code> the delete is finished and the account removed; with <code>--restore</code> the agent comes back with their account. Nothing is written without <code>--apply</code>.</p>
+<p>See whether an account was left half deleted, and repair it: <code>xema agent repair asha</code>. With <code>--finish</code> the delete is finished and the account removed; with <code>--restore</code> the agent comes back with their account. Nothing is written without <code>--apply</code>.</p>
 <ul>
 <li><code>&lt;user-name&gt;</code>: The account's username.</li>
 <li><code>--finish</code>: Finish the delete: the account and what is still linked to the agent are removed.</li>
@@ -1535,7 +1535,7 @@
 <h3 id="agent-show"><code>agent show</code></h3>
 <pre><code>xema agent show &lt;user-name&gt;
 </code></pre>
-<p>One agent: their name, team, phone, skills and roles: <code>xema agent show vasu</code>.</p>
+<p>One agent: their name, team, phone, skills and roles: <code>xema agent show asha</code>.</p>
 <ul>
 <li><code>&lt;user-name&gt;</code>: The agent, by username.</li>
 </ul>
@@ -1556,7 +1556,7 @@
 <h3 id="team-add"><code>team add</code></h3>
 <pre><code>xema team add [&lt;words&gt;…]
 </code></pre>
-<p>Add a team: <code>xema team add Sales description="Inbound sales" tlUserName=vasu</code>. <code>--process</code> puts it in a process as it is made.</p>
+<p>Add a team: <code>xema team add Sales description="Inbound sales" tlUserName=asha</code>. <code>--process</code> puts it in a process as it is made.</p>
 <ul>
 <li><code>[&lt;words&gt;…]</code>: Its name, then field=value for anything else, and <code>--process</code> with a process's name; <code>xema team fields</code> lists the fields.</li>
 </ul>
@@ -1887,7 +1887,7 @@
 <h3 id="access-list"><code>access list</code></h3>
 <pre><code>xema access list &lt;user-name&gt;
 </code></pre>
-<p>What a person holds: <code>xema access list bsnl_kolkata</code>. Each permission given to them directly at a queue, dialer, team or agent, then what their roles give, as Manager reports their reach by username.</p>
+<p>What a person holds: <code>xema access list ops_lead</code>. Each permission given to them directly at a queue, dialer, team or agent, then what their roles give, as Manager reports their reach by username.</p>
 <ul>
 <li><code>&lt;user-name&gt;</code>: The person's username.</li>
 </ul>
