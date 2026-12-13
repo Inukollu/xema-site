@@ -104,6 +104,11 @@ use it to open a secure page. This page lists every server's certificate and let
 <li>If the new certificate cannot be used, the server goes back to the old one.</li>
 <li>A browser that was told to trust the old certificate may ask again.</li>
 <li>Each replacement is recorded in the audit trail, with who asked for it.</li>
+<li>From a server's command line, <code>sudo xema certificate status</code> lists every server's certificate, as this page does.
+  <code>sudo xema certificate rotate</code> replaces that server's own, or another's with <code>--server &lt;name&gt;</code>. Add <code>--confirm</code> to go
+  ahead although someone has not accepted it.</li>
+<li>An upgrade replaces a certificate that has no SAN by itself. If someone has not accepted the new one, the old one keeps
+  working and the upgrade carries on. It then says to run <code>sudo xema certificate rotate</code> later.</li>
 </ul>
 <p>Only people allowed to change the system see <strong>Replace</strong>.</p>
   </article>
