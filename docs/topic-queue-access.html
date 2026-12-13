@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>queue-access — XEMA docs</title>
-<meta name="description" content="Who has been given access to this queue on its own, outside any role.">
+<meta name="description" content="Everyone who has access to this queue, and how each of them comes to it.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-queue-access.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="queue-access — XEMA docs">
-<meta property="og:description" content="Who has been given access to this queue on its own, outside any role.">
+<meta property="og:description" content="Everyone who has access to this queue, and how each of them comes to it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,26 +84,30 @@
   </aside>
   <article class="prose">
 <h1 id="queue-access">queue-access</h1>
-<p>Who has been given access to this queue on its own, outside any role.</p>
-<h2 id="people-with-access">People with access</h2>
+<p>Everyone who has access to this queue, and how each of them comes to it.</p>
+<h2 id="given-on-this-queue">Given on this queue</h2>
 <ul>
-<li>Each person is listed once, with the permissions they hold on this queue alone.</li>
+<li>Each person has a row, with a tick for each permission they hold on this queue alone.</li>
 <li><strong>View</strong> lets them see the queue. <strong>Edit</strong> lets them change it. <strong>Live</strong> shows its figures and agents now. <strong>Listen</strong> lets them hear its calls. <strong>History</strong> shows its past calls.</li>
-<li>A role can give the same permissions as well. Taking a permission away here leaves anything a role gives them.</li>
+<li>Taking a permission away here leaves anything the person gets from elsewhere.</li>
 </ul>
-<h2 id="add">Add</h2>
+<h2 id="access-from-elsewhere">Access from elsewhere</h2>
 <ul>
-<li>Type the person's username, tick one or more permissions, and pick <strong>Add</strong>.</li>
-<li>If the server refuses, its reason is shown as it is, such as when no account has that username.</li>
+<li>Under them is everyone who reaches the queue another way: through its process, by leading a team whose agents take its calls, or through a role across the whole cluster, such as Manager.</li>
+<li>The line under each name says how. A Team Lead sees only the queue's figures, so their row has no ticks. Someone who has access both here and from elsewhere is in both lists.</li>
+<li>This part is only to read. Change it where the access is given: on the process, the team or the person.</li>
 </ul>
-<h2 id="remove">Remove</h2>
+<h2 id="give-or-take-access">Give or take access</h2>
 <ul>
-<li>The cross on a permission takes that one away.</li>
-<li><strong>Remove</strong>, shown when you point at a row, takes away everything the person holds on this queue.</li>
+<li>Tick a permission to give it, and clear the tick to take it away.</li>
+<li>To add someone, type their username and pick <strong>Add</strong>. Then tick what they may do.</li>
+<li>Clear every tick to take away everything the person holds on this queue.</li>
+<li>Nothing changes until you pick <strong>Save</strong>, at the end of the tabs. A dot marks each change that is not saved.</li>
+<li>If the server refuses a change, its reason is shown and the change stays marked.</li>
 </ul>
 <p>Only people allowed to give access see this tab.</p>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#people-with-access">People with access</a><a href="#add">Add</a><a href="#remove">Remove</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#given-on-this-queue">Given on this queue</a><a href="#access-from-elsewhere">Access from elsewhere</a><a href="#give-or-take-access">Give or take access</a></nav>
 </main>
 <footer>
   <div class="wrap row">
