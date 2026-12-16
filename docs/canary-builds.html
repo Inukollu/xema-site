@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dev builds — XEMA docs</title>
+<title>Canary builds — XEMA docs</title>
 <meta name="description" content="XEMA is released on two channels.">
-<link rel="canonical" href="https://www.xema.in/docs/dev-builds.html">
+<link rel="canonical" href="https://www.xema.in/docs/canary-builds.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
-<meta property="og:title" content="Dev builds — XEMA docs">
+<meta property="og:title" content="Canary builds — XEMA docs">
 <meta property="og:description" content="XEMA is released on two channels.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html" aria-current="page">Dev builds</a>
+    <a href="canary-builds.html" aria-current="page">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html">Topics</a>
@@ -83,49 +83,49 @@
     </details>
   </aside>
   <article class="prose">
-<h1 id="dev-builds">Dev builds</h1>
-<p><span class="xema">X<span class="e">e</span>MA</span> is released on two channels. <strong>Stable</strong> is what a live call centre runs. <strong>Dev</strong> is the canary: every change
-reaches it as soon as it is merged, and stable only after it has run there. Use dev on a test server, to try a fix
+<h1 id="canary-builds">Canary builds</h1>
+<p><span class="xema">X<span class="e">e</span>MA</span> is released on two channels. <strong>Stable</strong> is what a live call centre runs. <strong>Canary</strong> is where every change
+reaches it first as soon as it is merged, and stable only after it has run there. Use canary on a test server, to try a fix
 or a feature before it is released, or to help find what breaks before your agents do.</p>
-<p>A dev build has been through the same automated checks as a stable one, and nothing more. It has not been run on a
-live site yet; that is what dev is for.</p>
-<h2 id="what-a-dev-build-is">What a dev build is</h2>
-<p>Each part of <span class="xema">X<span class="e">e</span>MA</span> is released on its own, as soon as a change to it is merged, so a dev server can take one part
+<p>A canary build has been through the same automated checks as a stable one, and nothing more. It has not been run on a
+live site yet; that is what canary is for.</p>
+<h2 id="what-a-canary-build-is">What a canary build is</h2>
+<p>Each part of <span class="xema">X<span class="e">e</span>MA</span> is released on its own, as soon as a change to it is merged, so a canary server can take one part
 without the others. Every release has a version number — <code>2.0.3228</code> — that only ever grows, and says which version of
-<span class="xema">X<span class="e">e</span>MA</span> it belongs to. The dev channel keeps the ten newest of each part.</p>
-<p><strong>A version number means the same code on both channels.</strong> When a dev build reaches stable it keeps its number: dev's
+<span class="xema">X<span class="e">e</span>MA</span> it belongs to. The canary channel keeps the ten newest of each part.</p>
+<p><strong>A version number means the same code on both channels.</strong> When a canary build reaches stable it keeps its number: canary's
 <code>2.0.3228</code> is stable's <code>2.0.3228</code>. So a server can move between the channels and always knows where it stands.</p>
 <p>Everything is checked the same way on both channels: every file is checked against the size and checksum the channel
 lists before it replaces anything, and a release is applied by its own <code>xema</code>.</p>
-<h2 id="a-new-server-on-dev">A new server on dev</h2>
-<p>Run the installer with <code>-d</code>:</p>
-<pre><code class="language-bash">curl -fsSL https://www.xema.in/install-xema.sh | sudo bash -s -- -d
+<h2 id="a-new-server-on-canary">A new server on canary</h2>
+<p>Run the installer with <code>-c</code>:</p>
+<pre><code class="language-bash">curl -fsSL https://www.xema.in/install-xema.sh | sudo bash -s -- -c
 </code></pre>
-<p>It puts the <code>xema</code> command in place and records that this server takes dev builds; nothing else on the server is
+<p>It puts the <code>xema</code> command in place and records that this server takes canary builds; nothing else on the server is
 touched. From there, set it up as in <a href="first-server.html">your first server</a>, or convert a V1 server as in
 <a href="from-v1.html">moving a V1 server to V2</a>.</p>
-<h2 id="moving-a-server-to-dev">Moving a server to dev</h2>
+<h2 id="moving-a-server-to-canary">Moving a server to canary</h2>
 <pre><code class="language-bash">xema channel                 # which channel this server takes releases from
-sudo xema channel set dev
-sudo xema update             # the newest xema from dev
+sudo xema channel set canary
+sudo xema update             # the newest xema from canary
 sudo xema upgrade --dry-run  # what would change, from which version to which
 sudo xema upgrade
 </code></pre>
 <h2 id="going-back-to-stable">Going back to stable</h2>
 <pre><code class="language-bash">sudo xema channel set stable
 </code></pre>
-<p>An upgrade never goes backwards. A dev server usually runs newer versions than stable has, so until stable reaches
+<p>An upgrade never goes backwards. A canary server usually runs newer versions than stable has, so until stable reaches
 them <code>sudo xema upgrade</code> keeps those parts as they are and says so; once stable has caught up there is nothing to
 change, and from then on the server moves forward with stable. <code>sudo xema upgrade --dry-run</code> shows the versions either
 side.</p>
 <h2 id="what-to-tell-us">What to tell us</h2>
-<p>When something on a dev build is not right, the version tells us which build it is:</p>
+<p>When something on a canary build is not right, the version tells us which build it is:</p>
 <pre><code class="language-bash">xema --version
 xema status
 </code></pre>
 <p><code>xema status</code> shows the version each part of <span class="xema">X<span class="e">e</span>MA</span> is on. Send both with what you saw.</p>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#what-a-dev-build-is">What a dev build is</a><a href="#a-new-server-on-dev">A new server on dev</a><a href="#moving-a-server-to-dev">Moving a server to dev</a><a href="#going-back-to-stable">Going back to stable</a><a href="#what-to-tell-us">What to tell us</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#what-a-canary-build-is">What a canary build is</a><a href="#a-new-server-on-canary">A new server on canary</a><a href="#moving-a-server-to-canary">Moving a server to canary</a><a href="#going-back-to-stable">Going back to stable</a><a href="#what-to-tell-us">What to tell us</a></nav>
 </main>
 <footer>
   <div class="wrap row">

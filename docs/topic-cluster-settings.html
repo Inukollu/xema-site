@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cluster-settings — XEMA docs</title>
-<meta name="description" content="Settings control how a cluster behaves.">
+<meta name="description" content="Every setting of the whole cluster is on this page, a section each in the list at the left.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-cluster-settings.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="cluster-settings — XEMA docs">
-<meta property="og:description" content="Settings control how a cluster behaves.">
+<meta property="og:description" content="Every setting of the whole cluster is on this page, a section each in the list at the left.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html">Dev builds</a>
+    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Topics</a>
@@ -84,19 +84,37 @@
   </aside>
   <article class="prose">
 <h1 id="cluster-settings">cluster-settings</h1>
-<p>Settings control how a cluster behaves. Each section is saved separately.</p>
+<p>Every setting of the whole cluster is on this page, a section each in the list at the left. <strong>Calls</strong>, <strong>Dispositions</strong> and
+<strong>Flags</strong> hold for every process that sets nothing of its own. What you type in a section stays while you open another; a
+dot marks one still to be saved. <strong>Save</strong> keeps the section you are in, and for Calls and Flags both at once.</p>
 <p>Changes take effect immediately. Services that cache these settings reload them, so an agent who signs in a
 moment later gets the new setting without any restart.</p>
-<h2 id="the-manual-dialer">The manual dialer</h2>
+<h2 id="processes">Processes</h2>
+<p>A process is a line of business with its own agents, queues and dialers. <strong>Multiple processes</strong> is for a cluster that has
+more than one.</p>
+<ul>
+<li>Off, the whole cluster is one line of business: the menu has no <strong>Processes</strong>, and no page mentions them.</li>
+<li>It cannot be turned off while a process exists. The page names the ones to remove first.</li>
+<li>Only an Admin changes it.</li>
+</ul>
+<h2 id="codecs">Codecs</h2>
+<p>Codecs are how calls on trunks carry sound. The list has every codec your servers support, with the servers that have each.</p>
+<ul>
+<li>The codecs switched on are the ones a trunk's page offers. A new trunk starts with all of them that its server has.</li>
+<li>Trunks made before keep the codecs they have, even one you switch off here.</li>
+<li><strong>Passed through only</strong> means a server can hand the codec on but not convert it. Calls on it cannot be recorded or listened to.</li>
+<li>A server that did not answer is named above the list, and what it supports is not known until it does.</li>
+</ul>
+<h2 id="manual-dialing">Manual dialing</h2>
 <p>A manual dialer places the calls agents make themselves: their own calls, call backs and conference parties.
 xema uses the one named on the agent's queue, then their team, then their process, then their phone's group,
-and last the one named in these settings. With none named anywhere, those calls are refused. Only a dialer of the Manual type can be
+and last the one named here, under <strong>Calls</strong>. With none named anywhere, those calls are refused. Only a dialer of the Manual type can be
 chosen.</p>
 <h2 id="scheduled-calls">Scheduled calls</h2>
 <p>Scheduled calls are calls an agent books for later. These settings are for calls booked outside any
 process. A process's own settings decide for its calls.</p>
 <ul>
-<li><strong>Place scheduled calls</strong>: whether booked calls are placed.</li>
+<li><strong>Enable call scheduling</strong>: whether booked calls are placed.</li>
 <li><strong>Agent</strong>: who takes a call when it is due. Choose only the agent who booked it, that agent if they are free
   and otherwise any free agent, or any free agent.</li>
 <li><strong>Dialer</strong>: the dialer that places the calls. It must be in no process, and not an agentless one. Its kind
@@ -117,7 +135,7 @@ applies to the next call that reaches an agent.</p>
 <p>On a dialled call the alert plays over the customer as they start talking, so keep it to a short beep, under
 about a second.</p>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-manual-dialer">The manual dialer</a><a href="#scheduled-calls">Scheduled calls</a><a href="#dispositions">Dispositions</a><a href="#agent-alert">Agent alert</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#processes">Processes</a><a href="#codecs">Codecs</a><a href="#manual-dialing">Manual dialing</a><a href="#scheduled-calls">Scheduled calls</a><a href="#dispositions">Dispositions</a><a href="#agent-alert">Agent alert</a></nav>
 </main>
 <footer>
   <div class="wrap row">

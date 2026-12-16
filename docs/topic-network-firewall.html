@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ani — XEMA docs</title>
-<meta name="description" content="A phone number pool is a range of numbers, from its first to its last.">
-<link rel="canonical" href="https://www.xema.in/docs/topic-ani.html">
+<title>network-firewall — XEMA docs</title>
+<meta name="description" content="The server firewall lets only the cluster's own servers reach the database and internal services (ports 3306, 6379 and">
+<link rel="canonical" href="https://www.xema.in/docs/topic-network-firewall.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
-<meta property="og:title" content="ani — XEMA docs">
-<meta property="og:description" content="A phone number pool is a range of numbers, from its first to its last.">
+<meta property="og:title" content="network-firewall — XEMA docs">
+<meta property="og:description" content="The server firewall lets only the cluster's own servers reach the database and internal services (ports 3306, 6379 and">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html">Dev builds</a>
+    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Topics</a>
@@ -83,20 +83,16 @@
     </details>
   </aside>
   <article class="prose">
-<h1 id="ani">ani</h1>
-<p>A phone number pool is a range of numbers, from its first to its last. A single number is a pool of its own.
-A pool is mapped to the trunks its numbers are dialled in on and presented from, and pools never overlap.</p>
-<p>Each of a dialer's trunk rows presents caller IDs from a pool mapped to that trunk, and picks a number from it
-as the dialer says. A pool a dialer names cannot be deleted.</p>
-<h2 id="numbers">Numbers</h2>
+<h1 id="network-firewall">network-firewall</h1>
+<p>The server firewall lets only the cluster's own servers reach the database and internal services (ports 3306, 6379 and
+5672). It does not affect phones, trunks or browsers.</p>
 <ul>
-<li>Enter the first and last numbers in digits only, without <code>+</code>, both the same length.</li>
-<li>For a single number, enter it as both the first and the last.</li>
-<li>A range that overlaps another pool is refused.</li>
+<li>It is one switch for the whole cluster, so it applies to every server, whichever one you are on.</li>
+<li>It is off by default.</li>
+<li>Each server applies a change at its next settings sync. It does not wait for <strong>Apply changes</strong> like the rest of the
+  network settings.</li>
+<li><code>sudo xema node firewall status</code> shows a server's firewall.</li>
 </ul>
-<h2 id="trunks">Trunks</h2>
-<p>Map the pool to each trunk its numbers are used on, in and out alike, here or on the trunk's page. A dialer's
-trunk row offers only the pools mapped to its trunk, and a mapping a dialer relies on cannot be removed.</p>
   </article>
   
 </main>

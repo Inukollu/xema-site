@@ -9,8 +9,8 @@
   <url><loc>https://www.xema.in/features/agent-desk.html</loc></url>
   <url><loc>https://www.xema.in/docs/</loc></url>
   <url><loc>https://www.xema.in/docs/backups.html</loc></url>
+  <url><loc>https://www.xema.in/docs/canary-builds.html</loc></url>
   <url><loc>https://www.xema.in/docs/commands.html</loc></url>
-  <url><loc>https://www.xema.in/docs/dev-builds.html</loc></url>
   <url><loc>https://www.xema.in/docs/first-server.html</loc></url>
   <url><loc>https://www.xema.in/docs/from-v1.html</loc></url>
   <url><loc>https://www.xema.in/docs/multi-site.html</loc></url>
@@ -47,7 +47,6 @@
   <url><loc>https://www.xema.in/docs/topic-aiagent.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-aiinput.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-aiprovider.html</loc></url>
-  <url><loc>https://www.xema.in/docs/topic-ani.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-audio.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-backup.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-binding.html</loc></url>
@@ -84,6 +83,7 @@
   <url><loc>https://www.xema.in/docs/topic-music.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-network-configuration.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-network-device.html</loc></url>
+  <url><loc>https://www.xema.in/docs/topic-network-firewall.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-network-interface.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-network-realm.html</loc></url>
   <url><loc>https://www.xema.in/docs/topic-network-routing.html</loc></url>

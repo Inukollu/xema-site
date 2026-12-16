@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>flags — XEMA docs</title>
-<meta name="description" content="Flags switch optional features of a cluster on or off: the panels Agent UI offers, and whether an agent must">
+<meta name="description" content="Flags turn optional features on or off.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-flags.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="flags — XEMA docs">
-<meta property="og:description" content="Flags switch optional features of a cluster on or off: the panels Agent UI offers, and whether an agent must">
+<meta property="og:description" content="Flags turn optional features on or off.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html">Dev builds</a>
+    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Topics</a>
@@ -84,59 +84,59 @@
   </aside>
   <article class="prose">
 <h1 id="flags">flags</h1>
-<p>Flags switch optional features of a cluster on or off: the panels Agent UI offers, and whether an agent must
-sign in with a phone at their own address, how time on a ban or a break counts, and what dialers may do. Each flag is off until it
-is turned on, except <strong>CRM dashboard</strong>, <strong>Chat</strong> and <strong>An accepted break prompt skips the break limits</strong>, which are
-on until they are turned off.</p>
-<h2 id="the-agents-screen">The agent's screen</h2>
-<p>Optional panels in Agent UI. A process can set its own value for each, and then its value counts for the agents in
-that process instead of the cluster's.</p>
+<p>Flags turn optional features on or off. Set them for the whole cluster in <strong>Settings</strong> &gt; <strong>Flags</strong>. A
+process can override the Agent Desk, break, ban, metrics and dialer flags on its own <strong>Flags</strong> tab. <strong>Cluster default</strong>
+there follows the cluster.</p>
+<p>All flags are off by default except <strong>CRM</strong>, <strong>Chat</strong>, <strong>Break offers during suspension</strong> and
+<strong>Carrier ringback on dialer calls</strong>.</p>
+<h2 id="agent-desk">Agent Desk</h2>
 <ul>
-<li><strong>CRM dashboard</strong> shows the customer view next to the call.</li>
-<li><strong>Call history</strong> lets agents view their own past calls.</li>
-<li><strong>Missed calls</strong> shows calls that rang for the agent and were not answered.</li>
-<li><strong>My day</strong> shows the agent's figures for the shift so far, such as calls handled and break time. When it is
-  disabled, these figures are not calculated.</li>
-<li><strong>Demonstration content</strong> shows content marked as demonstration material, across the cluster.</li>
-<li><strong>Chat</strong> lets agents write to colleagues and be written to. It is on by default.</li>
+<li><strong>CRM</strong> opens the queue's CRM page with each call.</li>
+<li><strong>Call history</strong> shows agents their own past calls.</li>
+<li><strong>Missed calls</strong> shows calls that rang the agent and were not answered.</li>
+<li><strong>My day</strong> shows the agent's own figures for the shift, such as calls handled and break time. Off, these figures
+  are not calculated.</li>
+<li><strong>Chat</strong> lets agents message colleagues.</li>
+<li><strong>Demo content</strong> shows sample data for demos. Keep it off on live operations.</li>
 </ul>
-<h2 id="signing-in-to-a-phone">Signing in to a phone</h2>
-<p>When an agent signs in, xema suggests a phone that registered from the same address as the agent's browser.
-<strong>Phone must be on the agent's address</strong> makes this a requirement: a phone registered from another address is
-refused, and the agent is shown the address it is on.</p>
-<p>Two exceptions apply. A phone that has never registered is still allowed, because a browser softphone receives
-its credentials before it registers. An agent can also enter a phone number manually; it is refused only if
-that phone is registered from another address.</p>
-<p>The rule assumes that an agent's browser and phone reach the cluster by the same route. Where they do not (a
-VPN on the computer, a proxy in front of the web application, or IPv4 for one and IPv6 for the other), every
-phone at that desk is refused and the agent cannot work. For this reason it is disabled by default. Check how
-agents connect to the cluster, and test with one agent first.</p>
-<p>The rule is useful for hardware phones at fixed desks. Browser softphones always match, so it has no effect on
-them.</p>
-<h2 id="softphone-audio">Softphone audio</h2>
-<p><strong>Softphone audio over TCP (443)</strong> sends a browser softphone's call audio through the cluster's TURN relay on port
-443, for networks that block UDP. Off for the cluster turns it off for everyone. An agent's own off takes out only
-that agent.</p>
-<h2 id="agent-pauses">Agent pauses</h2>
-<p>How time on a ban or a break counts for agents. A process can set its own value for each, and then its value counts
-for the agents in that process instead of the cluster's.</p>
+<h2 id="breaks-and-bans">Breaks and bans</h2>
+<p>A Team Lead can suspend breaks for their team. Agents then take only breaks marked <strong>Always allowed</strong>, until the
+suspension ends or is lifted. A banned agent gets no calls until the ban ends or is lifted.</p>
 <ul>
-<li><strong>Ban time counts as break time.</strong> When it is off, a ban is counted as its own time.</li>
-<li><strong>An accepted break prompt skips the break limits.</strong> A break an agent takes by accepting a prompt does not count
-  against the team's break limits. It is on by default.</li>
-<li><strong>Ban time while signed out counts as login time.</strong> Time on a ban after the agent signs out is added to their
-  login time.</li>
-<li><strong>Team leads may ban agents.</strong> A team lead may put an agent on a ban. The ban must have an end time. It is off by
-  default.</li>
+<li><strong>Break offers during suspension</strong> lets Team Leads still offer breaks to individual agents. Breaks stay
+  suspended for the rest of the team. Off, the break is refused when the agent accepts it, unless it is marked
+  <strong>Always allowed</strong>.</li>
+<li><strong>Team Leads can ban agents</strong> lets Team Leads place bans. A ban by a Team Lead must have an end time.</li>
+</ul>
+<h2 id="metrics">Metrics</h2>
+<p>How agents' time is counted in live figures and reports.</p>
+<ul>
+<li><strong>Count ban time as break</strong> adds ban time to break time. Off, it is reported separately.</li>
+<li><strong>Count ban time as login time after sign-out</strong> keeps adding to login time until the ban ends. Off, login time stops
+  when the agent signs out.</li>
 </ul>
 <h2 id="dialers">Dialers</h2>
-<p>What dialers may do. A process can set its own value, and then its value counts for its dialers instead of the
-cluster's.</p>
 <ul>
-<li><strong>Dialers may use test datasets.</strong> A dialer is offered a test dataset for trial runs. When it is off, the field
-  is hidden, and a test dataset already chosen is kept but not dialled. It is off by default, and a change takes
-  effect when the dialer next starts.</li>
+<li><strong>Enable test datasets</strong> lets a dialer dial its test dataset first. Each time it starts, it dials up to 100 test
+  records, then moves on to its live dataset. Off, the test dataset stays on the dialer but is not dialled. A change
+  applies from the next dialer start.</li>
+<li><strong>Carrier ringback on dialer calls</strong> lets agents hear the carrier's own ringback and announcements while the
+  customer's phone rings. Off, they hear a standard ringback until the customer answers. It is set for the
+  whole cluster only.</li>
 </ul>
+<h2 id="phones-and-audio">Phones and audio</h2>
+<p>These are set for the whole cluster only.</p>
+<ul>
+<li><strong>Softphone audio over TCP</strong> is for sites where the firewall blocks UDP and agents get no audio or one-way audio.
+  Audio goes over port 443. Off, it is off for everyone. On, it can still be turned off for one agent.</li>
+<li><strong>Phone and computer must have the same IP address</strong> refuses an agent's sign-in when their phone's IP address is not
+  exactly the one their computer connects from. Being on the same network is not enough.</li>
+</ul>
+<p>A desk phone with a different IP address from the computer is refused, and its agent cannot take calls. A desk phone
+usually has its own IP address, even beside the computer on the same office network, so keep this off there. It suits
+a phone app on the agent's own computer, or an office that reaches XEMA through one internet address. Test it with one
+agent first. A phone that has never registered is still allowed. Softphones always match, so the rule matters only for
+desk phones.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#flags"><code>xema flags</code></a></li>
@@ -144,7 +144,7 @@ cluster's.</p>
 <li><a href="commands.html#flags-set"><code>xema flags set</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#the-agents-screen">The agent's screen</a><a href="#signing-in-to-a-phone">Signing in to a phone</a><a href="#softphone-audio">Softphone audio</a><a href="#agent-pauses">Agent pauses</a><a href="#dialers">Dialers</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#agent-desk">Agent Desk</a><a href="#breaks-and-bans">Breaks and bans</a><a href="#metrics">Metrics</a><a href="#dialers">Dialers</a><a href="#phones-and-audio">Phones and audio</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

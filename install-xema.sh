@@ -159,7 +159,7 @@ function detect_host() {
 
 # The release the channel's files are attached to.
 function channel_tag() {
-    if [ "$channel" == "dev" ]; then echo "dev"; else echo "v2.0"; fi
+    if [ "$channel" == "canary" ]; then echo "canary"; else echo "v2.0"; fi
 }
 
 # **A channel is installed from only once it has a release**, which its manifest is: everything `xema` does next reads
@@ -170,7 +170,7 @@ function channel_has_release() {
     header
     if ! curl -fsSL -o /dev/null -m 60 "https://github.com/inukollu/xema-site/releases/download/$(channel_tag)/manifest.json"; then
         echo "${red}$LINENO: the $channel channel has no release yet, so there is no xema to install from it.${reset}"
-        echo "Install from the dev channel:  curl -fsSL https://www.xema.in/install-xema.sh | sudo bash -s -- -d"
+        echo "Install from the canary channel:  curl -fsSL https://www.xema.in/install-xema.sh | sudo bash -s -- -c"
         footer
         return 1
     fi
@@ -404,10 +404,10 @@ function setup_and_start_services() {
 help() {
     # Display Help
     echo "Install Xema Platform software."
-    echo "Syntax: ./install-xema.sh [-d|h|v]"
+    echo "Syntax: ./install-xema.sh [-c|h|v]"
     echo "options:"
     echo "h     Print this Help."
-    echo "d     Install the Dev release."
+    echo "c     Install the canary release, cut from every merge."
     echo "v     Increase verbosity (use up to -vvv to remove apt quiet flags)."
     echo
     echo 'This installs the xema command only. Everything else is done afterwards, with xema.'
@@ -444,14 +444,14 @@ function show_log() {
 channel="release"
 
 verbosity=0
-while getopts hdv option; do
+while getopts hcv option; do
     case $option in
     h) # display Help
         help
         exit
         ;;
-    d) # Dev release
-        channel="dev"
+    c) # Canary release
+        channel="canary"
         ;;
     v) # Increase verbosity
         verbosity=$((verbosity + 1))
@@ -485,7 +485,7 @@ log "channel: ""${green}$channel${reset}"
 depth=0
 set_colors
 bootstrap
-if [[ $success == "no" || $channel == "dev" ]]; then show_log; fi
+if [[ $success == "no" || $channel == "canary" ]]; then show_log; fi
 
 # Says it finished, and nothing more. What to do next is not printed here: this script is fetched
 # over the public internet and its output is the one part of it anybody running it will read, so it

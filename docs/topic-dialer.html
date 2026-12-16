@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html">Dev builds</a>
+    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Topics</a>
@@ -153,7 +153,7 @@ shown when there are some. A dialer that placed nothing today says so.</p>
   ring on it at once.</li>
 <li>While a server is being upgraded or its operating system updated, its trunks take no new dialer calls. The
   dialer uses its next trunk on another server, or waits and says its trunk has no room. Calls already ringing or answered carry on.</li>
-<li>A row offers only the pools mapped to its trunk; a pool is mapped on its own page. Choose how a number is
+<li>A row offers only the pools on its trunk, which are set on the trunk's <strong>Provider</strong> tab. Choose how a number is
   picked from the pools for each call.</li>
 <li>A dialer's call rings for 60 seconds before it counts as not answered. The cluster can set another time, from 10 to
   300 seconds, with <code>xema setting set dialer/ring-seconds 45</code>, and a process can set its own. A dialer reads it when it

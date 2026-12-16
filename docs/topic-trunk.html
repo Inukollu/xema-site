@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html">Dev builds</a>
+    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Topics</a>
@@ -90,8 +90,8 @@ one or more numbers that route incoming calls.</p>
 large number is the trunk's count of numbers. Its type (SIP client, carrier, or carrier behind a SIP realm) and
 its description are shown below the name.</p>
 <h2 id="type">Type</h2>
-<p>The kind of connection at the other end. The type decides which fields apply; fields a type does not use are
-hidden.</p>
+<p>The kind of connection at the other end. <strong>New</strong> on the list makes a carrier trunk, and the arrow beside it offers
+every type. The type cannot be changed later. It decides which fields apply; fields a type does not use are hidden.</p>
 <ul>
 <li><strong>SIP client with auth</strong>: the remote end registers with XEMA and is authenticated. Only a password is
   needed. The trunk name is the username, and no address is needed because the remote end connects in. Useful
@@ -101,7 +101,12 @@ hidden.</p>
   instead of entering an address. No registration or authentication is needed. SIP realms are set up under
   Network.</li>
 </ul>
-<h2 id="registration">Registration</h2>
+<h2 id="connection">Connection</h2>
+<ul>
+<li><strong>Server</strong> is asked only where there is more than one. It is the server the carrier's circuit is connected to, and
+  only that server carries the trunk's calls.</li>
+<li><strong>SIP binding</strong> and <strong>Media binding</strong> are the server's own addresses the trunk uses. They are set up under Network.</li>
+</ul>
 <p>For a carrier trunk:</p>
 <ul>
 <li>Enable <strong>Register with the carrier</strong> if the carrier requires registration, and enter the user ID and
@@ -109,25 +114,44 @@ hidden.</p>
 <li>Leave it disabled if the carrier identifies this server by its IP address. No credentials are sent, and the
   fields are hidden.</li>
 </ul>
-<h2 id="connection">Connection</h2>
+<p><strong>Codecs</strong> are how calls on the trunk carry sound, a switch each. The page offers the ones switched on in <strong>Settings</strong> &gt;
+<strong>Codecs</strong> that the trunk's server has. Change them only if the carrier asks. At least one is needed. A SIP client trunk has
+none to choose.</p>
+<h2 id="carrier-media-addresses">Carrier media addresses</h2>
+<p>Some carriers send sound from other addresses than their SIP address. List them on a carrier trunk's <strong>Settings</strong> and the
+trunk's server pings each one with the remote IP, and shows whether it answers. This helps when calls connect and nobody can
+be heard. Calls do not depend on them, so the list can stay empty.</p>
+<h2 id="provider">Provider</h2>
+<p>Set these on the trunk's <strong>Provider</strong> tab once it is made, with the carrier limits below.</p>
 <ul>
-<li><strong>Codecs</strong> is written directly to the endpoint's <code>allow</code> list. The default suits most carriers; change it
-  only if the carrier requires it. Avoid <code>all</code>: it allows codecs that need transcoding on every call, which
-  causes audio problems under load.</li>
 <li><strong>Dial prefix</strong> is added before outbound numbers dialled through the trunk. Leave it empty if the carrier
   expects plain numbers.</li>
-<li><strong>SIP domain</strong> and <strong>Pilot number</strong> are for reference only and do not change the trunk configuration.</li>
-<li><strong>Server</strong> appears only on a cluster with more than one server. It is the server the carrier's circuit is
-  connected to, and only that server configures the trunk.</li>
 </ul>
 <h2 id="carrier-limits">Carrier limits</h2>
 <ul>
 <li><strong>Max channels</strong>, <strong>Max inbound</strong> and <strong>Max outbound</strong> are the calls the carrier allows at once: in all,
   and in each direction. <strong>Calls per second</strong> is how many calls may start in one second. Leave any of them
   empty for no limit. Where max channels is set, inbound and outbound are each at most that.</li>
-<li>The numbers dialled in on and presented are kept in <strong>Phone number pools</strong>, not on the trunk. Map a pool to
-  the trunk in the trunk's Phone number pools section, or on the pool's own page. A pool mapped to a trunk
-  keeps the trunk from being deleted.</li>
+</ul>
+<h2 id="phone-number-pools">Phone number pools</h2>
+<p>A pool is a range of the carrier's numbers, from its first to its last. Calls come in on them, and dialers show one of
+them to the people they call. Pools are on the trunk's <strong>Provider</strong> tab, and are kept there when you press <strong>Save</strong>.</p>
+<ul>
+<li><strong>Add pool</strong> asks for the numbers, <strong>From</strong> and <strong>To</strong>, in digits only, without <code>+</code>, both the same length. For a single
+  number, leave <strong>To</strong> empty. Then give it a name and a description if you like; without a name, its numbers are its name.</li>
+<li>No number can be in two pools, so <strong>Add pool</strong> lists what it will do before you press <strong>Add</strong>. Numbers in no pool become
+  a new one, and a pool another trunk has is used on both.</li>
+<li>If your numbers are only part of a larger pool, choose <strong>The whole pool</strong> to use it on both trunks, or <strong>Only these
+  numbers</strong> to split it. Those numbers move to this trunk, and the old pool keeps the rest. Dialers that use the old pool
+  are left with what it keeps.</li>
+<li>Click a pool to change its numbers, name or description. Dialers that use it use the new numbers. Numbers left out are
+  in no pool, and can be added to any trunk.</li>
+<li>A pool can be on more than one trunk. Open it to see the others, and the dialers that use it. Changing a pool changes it
+  on all of them.</li>
+<li>In the pool, <strong>Remove from this trunk</strong> leaves it on its other trunks. A pool that is on no other trunk
+  has <strong>Delete pool</strong> instead.</li>
+<li>A pool stays while a dialer uses it on this trunk. Choose another pool in the dialer first.</li>
+<li>A trunk that has pools cannot be deleted.</li>
 </ul>
 <h2 id="health">Health</h2>
 <ul>
@@ -146,6 +170,7 @@ hidden.</p>
 <li><strong>Missed calls</strong> are calls that arrived on the trunk but were not routed. The count covers the last 5
   minutes.</li>
 <li><code>xema trunk missed &lt;trunk&gt;</code> lists the same missed calls on the server.</li>
+<li><strong>Used by</strong> lists the dialers that call out through the trunk. A dialer's trunks are set on the dialer.</li>
 </ul>
 <h2 id="calls-a-process-takes">Calls a process takes</h2>
 <p>A process takes calls from outside in one of two ways:</p>
@@ -155,10 +180,7 @@ hidden.</p>
   A number belongs to one process only.</li>
 </ul>
 <p>An agent's call, a dialer's call and every record of them belong to the process the call came in by.</p>
-<p>Set it on the trunk's <strong>Used by</strong> tab: <strong>Change</strong> gives every call on the trunk to one process, or gives each number to
-the process that takes it. Only someone who may change processes sees Change. Saving sends each process's change in
-turn, and if one is refused, the tab shows what was saved.</p>
-<p>A manager, who has no trunk pages, sets the same thing on the process's page, under <strong>Numbers</strong>.</p>
+<p>Set it on the process: open the process and choose <strong>Numbers</strong>. A number deleted from the trunk is taken from its process.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#trunk-add"><code>xema trunk add</code></a></li>
@@ -173,7 +195,7 @@ turn, and if one is refused, the tab shows what was saved.</p>
 <li><a href="commands.html#trunks"><code>xema trunks</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#registration">Registration</a><a href="#connection">Connection</a><a href="#carrier-limits">Carrier limits</a><a href="#health">Health</a><a href="#numbers-and-missed-calls">Numbers and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#connection">Connection</a><a href="#carrier-media-addresses">Carrier media addresses</a><a href="#provider">Provider</a><a href="#carrier-limits">Carrier limits</a><a href="#phone-number-pools">Phone number pools</a><a href="#health">Health</a><a href="#numbers-and-missed-calls">Numbers and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

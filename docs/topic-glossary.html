@@ -52,7 +52,7 @@
     <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
     <a href="backups.html">Backups</a>
-    <a href="dev-builds.html">Dev builds</a>
+    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Topics</a>
@@ -98,7 +98,7 @@
 </ul>
 <h2 id="releases-and-the-xema-command">Releases and the <code>xema</code> command</h2>
 <ul>
-<li><strong>Release channel</strong>: which releases a server takes. <em>dev</em> is the rolling build of every change; <em>stable</em> is the published release.</li>
+<li><strong>Release channel</strong>: which releases a server takes. <em>canary</em> is the rolling build of every change; <em>stable</em> is the published release.</li>
 <li><strong>xema update</strong>: replaces only the <code>xema</code> command with the channel's copy. No service or database is touched.</li>
 <li><strong>xema upgrade</strong>: brings XEMA's services to the channel's versions and applies the release's database changes. It takes a backup first on the database server, and restarts only what changed. Run <code>xema update</code> first.</li>
 <li><strong>xema init</strong>: sets up the first server of a new installation.</li>
@@ -121,7 +121,7 @@
 <li><strong>App ceiling</strong>: the most a web app's sign-in may allow. A permission outside an app's ceiling never reaches that app, whatever the person holds, so a control that needs it isn't drawn at all, rather than refused when used.</li>
 <li><strong>Session</strong>: an app's signed-in state in the browser. It lasts at most 12 hours and ends at every service on sign-out.</li>
 <li><strong>Access token</strong>: the token a person's app gets at sign-in. It lasts one hour, and renews by itself while the session lasts.</li>
-<li><strong>Lead</strong>: someone with the Team Lead role at a <strong>team</strong>: they watch it live, prompt its agents to take a break and ban them. A team can have several.</li>
+<li><strong>Lead</strong>: someone with the Team Lead role at a <strong>team</strong>: they watch it live, read its history and its queues', prompt its agents to take a break and ban them. A team can have several.</li>
 </ul>
 <h2 id="business-set-up">Business set-up</h2>
 <ul>
