@@ -94,7 +94,7 @@
 <li><strong>Standby</strong>: a spare server that keeps a live copy of a shared part (the database, the cache or the message broker), ready to take over if the main one fails.</li>
 <li><strong>Backup</strong>: a copy of every database that holds data, the call records, and the files that can't be downloaded again. By default it is kept in /var/backups/xema.</li>
 <li><strong>Host updates</strong>: the operating system's own updates, under XEMA's control. They are installed at night, and services restart only in the site's window or when asked, with the Switch last and never during calls unless told.</li>
-<li><strong>Host firewall</strong>: lets only the cluster's own servers reach the database, cache and broker ports. It is off until it's turned on.</li>
+<li><strong>Firewall</strong>: lets only the cluster's own servers reach the database, cache and broker ports. It is off until it's turned on.</li>
 </ul>
 <h2 id="releases-and-the-xema-command">Releases and the <code>xema</code> command</h2>
 <ul>
