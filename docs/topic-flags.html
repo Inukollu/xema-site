@@ -131,6 +131,11 @@ suspension ends or is lifted. A banned agent gets no calls until the ban ends or
   Audio goes over port 443. Off, it is off for everyone. On, it can still be turned off for one agent.</li>
 <li><strong>Phone and computer must have the same IP address</strong> refuses an agent's sign-in when their phone's IP address is not
   exactly the one their computer connects from. Being on the same network is not enough.</li>
+<li><strong>Accept SIP over TLS</strong> lets phones and trunks connect over TLS on port 5061, beside the plain port 5060. Off, only
+  the plain port answers.</li>
+<li><strong>Require encrypted audio</strong> refuses calls from phones and trunks whose audio is not encrypted. Off, encrypted audio is
+  offered and plain audio is accepted. Turn it on only once every phone and trunk can encrypt its audio: one that cannot
+  can no longer place or take calls.</li>
 </ul>
 <p>A desk phone with a different IP address from the computer is refused, and its agent cannot take calls. A desk phone
 usually has its own IP address, even beside the computer on the same office network, so keep this off there. It suits
