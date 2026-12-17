@@ -246,9 +246,9 @@ others wait for it and say so. Your configuration, recordings and call history a
 shares. A server upgrading from a V2 that predates them stops before it changes anything and says what is missing.
 Make them on any one server, then copy the three files in <code>/etc/xema</code> (<code>token-signing.pfx</code>,
 <code>token-encryption.pfx</code> and <code>token-clients.json</code>) to every other one, readable by their owner alone:</p>
-<pre><code class="language-bash">sudo xema signin-certs create
+<pre><code class="language-bash">sudo xema certificate signin create
 sudo xema app-secrets
-sudo xema signin-certs            # the same thumbprints on every server
+sudo xema certificate signin            # the same thumbprints on every server
 </code></pre>
 <p>Then run <code>sudo xema upgrade</code> again. Every command, with its options, is in <a href="commands.html">the command reference</a>.</p>
 <p>A server still running <strong><span class="xema">X<span class="e">e</span>MA</span> V1</strong> is a different step — see
