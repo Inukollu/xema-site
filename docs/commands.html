@@ -1550,10 +1550,6 @@
 <h3 id="team-add"><code>team add</code></h3>
 <pre><code>xema team add [&lt;words&gt;…]
 </code></pre>
-<p>Add a team: <code>xema team add Sales description="Inbound sales" tlUserName=asha</code>. <code>--process</code> puts it in a process as it is made.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: Its name, then field=value for anything else, and <code>--process</code> with a process's name; <code>xema team fields</code> lists the fields.</li>
-</ul>
 <h3 id="team-fields"><code>team fields</code></h3>
 <pre><code>xema team fields
 </code></pre>
@@ -1568,21 +1564,13 @@
 <h3 id="team-remove"><code>team remove</code></h3>
 <pre><code>xema team remove [&lt;words&gt;…]
 </code></pre>
-<p>Remove a team. One with agents in it is refused, with who they are. Several can be named, and each is removed in turn.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The team, by name, or several; <code>--yes</code> answers the confirmation up front.</li>
-</ul>
 <h3 id="team-set"><code>team set</code></h3>
 <pre><code>xema team set [&lt;words&gt;…]
 </code></pre>
-<p>Change a team: <code>xema team set Sales enableBarging=on breakPolicy=Suspended</code>. What is not named is kept.</p>
-<ul>
-<li><code>[&lt;words&gt;…]</code>: The team, by name, or several, or <code>--all</code>, then field=value; <code>xema team fields</code> lists them; <code>--yes</code> answers the confirmation up front.</li>
-</ul>
 <h3 id="team-show"><code>team show</code></h3>
 <pre><code>xema team show &lt;team&gt;
 </code></pre>
-<p>One team, every field: <code>xema team show Sales</code>.</p>
+<p>One team, every field, and who leads it: <code>xema team show Sales</code>.</p>
 <ul>
 <li><code>&lt;team&gt;</code>: The team, by name.</li>
 </ul>

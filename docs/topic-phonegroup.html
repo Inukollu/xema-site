@@ -97,7 +97,13 @@ group, not on the individual phone. A change to a group applies to every phone i
 <li><strong>Manual dialer</strong> places the calls its agents make themselves, call backs and conference parties, where the
   agent's queue, team and process name none. None leaves it to the cluster settings. Only a dialer of the Manual
   type can be chosen.</li>
+<li><strong>Encrypted audio</strong> decides whether the group's phones carry encrypted sound. <strong>Off</strong>, the default, never offers it,
+  so nothing is encrypted until you pick <strong>Offer</strong> or <strong>Require</strong>. <strong>Offer</strong> encrypts the sound when the phone can, and
+  takes plain sound when it cannot. <strong>Require</strong> refuses a call whose sound is not encrypted. A phone in no group is Off.</li>
 </ul>
+<p>Encrypted audio keeps a call private only when the phone or trunk also uses TLS; over UDP or TCP the key travels in
+the clear. When <strong>Require encrypted audio</strong> is on in <strong>Settings</strong> &gt; <strong>Flags</strong>, every phone requires it, even one in a
+group set to Off.</p>
 <h2 id="a-desk-phone-has-two-uses">A desk phone has two uses</h2>
 <p>A desk phone can carry the sound for the browser, or you can work from the phone alone with the codes below.</p>
 <p>The phone button in the top bar shows on the pages where you can listen to a call: the agents list, an agent's

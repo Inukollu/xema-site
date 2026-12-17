@@ -117,6 +117,17 @@ every type. The type cannot be changed later. It decides which fields apply; fie
 <p><strong>Codecs</strong> are how calls on the trunk carry sound, a switch each. The page offers the ones switched on in <strong>Settings</strong> &gt;
 <strong>Codecs</strong> that the trunk's server has. Change them only if the carrier asks. At least one is needed. A SIP client trunk has
 none to choose.</p>
+<h2 id="encrypted-audio">Encrypted audio</h2>
+<p><strong>Encrypted audio</strong> decides whether the trunk's calls carry encrypted sound. It is <strong>Off</strong> until you choose, so nothing
+is encrypted until you pick <strong>Offer</strong> or <strong>Require</strong>.</p>
+<ul>
+<li><strong>Off</strong>, the default, never offers it, so a carrier that rejects calls offering encrypted sound keeps working.</li>
+<li><strong>Offer</strong> encrypts the sound when the carrier can, and takes plain sound when it cannot.</li>
+<li><strong>Require</strong> refuses a call whose sound is not encrypted.</li>
+</ul>
+<p>Encrypted audio keeps a call private only when the phone or trunk also uses TLS; over UDP or TCP the key travels in
+the clear. When <strong>Require encrypted audio</strong> is on in <strong>Settings</strong> &gt; <strong>Flags</strong>, every trunk requires it, even one set
+to Off.</p>
 <h2 id="carrier-media-addresses">Carrier media addresses</h2>
 <p>Some carriers send sound from other addresses than their SIP address. List them on a carrier trunk's <strong>Settings</strong> and the
 trunk's server pings each one with the remote IP, and shows whether it answers. This helps when calls connect and nobody can
@@ -195,7 +206,7 @@ them to the people they call. Pools are on the trunk's <strong>Provider</strong>
 <li><a href="commands.html#trunk-unassign"><code>xema trunk unassign</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#connection">Connection</a><a href="#carrier-media-addresses">Carrier media addresses</a><a href="#provider">Provider</a><a href="#carrier-limits">Carrier limits</a><a href="#phone-number-pools">Phone number pools</a><a href="#health">Health</a><a href="#numbers-and-missed-calls">Numbers and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#connection">Connection</a><a href="#encrypted-audio">Encrypted audio</a><a href="#carrier-media-addresses">Carrier media addresses</a><a href="#provider">Provider</a><a href="#carrier-limits">Carrier limits</a><a href="#phone-number-pools">Phone number pools</a><a href="#health">Health</a><a href="#numbers-and-missed-calls">Numbers and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
