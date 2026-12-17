@@ -92,10 +92,13 @@ skills, for example a language and a product. Only agents who have every require
 <li><strong>Waiting</strong>: waiting music, announcements, promotions, and caller actions.</li>
 <li><strong>Matching</strong>: the required skills and the weight. Sticky agent routes a returning caller to the agent they
   last spoke to.</li>
-<li><strong>In call</strong>: the actions the agent is allowed.</li>
-<li><strong>Recording</strong>: whether calls are recorded.</li>
-<li><strong>After the call</strong>: the maximum dispose time, when the agent may dispose by hand, the SLA and AHT targets,
-  and abandoned calls. Without a dispose time, the call is disposed when it ends.</li>
+<li><strong>In call</strong>: whether calls are recorded, the actions the agent is allowed, and the dialer that places the queue's
+  reconnects, call backs, new calls and outside contacts. Turn on <strong>Override</strong> under Dialer to choose one for this
+  queue; with it off, the queue uses the team's, process's, phone group's or cluster's dialer.</li>
+<li><strong>Targets</strong>: the SLA and AHT targets the queue is reported against. Turn on <strong>Override</strong> under SLA target percent to
+  set the queue's own share of calls answered in time; with it off, the queue uses its process's or the cluster's.</li>
+<li><strong>After the call</strong>: the maximum dispose time, when the agent may dispose by hand, and abandoned calls.
+  Without a dispose time, the call is disposed when it ends.</li>
 <li><strong>Agent screen</strong>: the alert the agent hears as a call reaches them, the queue's colour and pattern, and the call
   details shown to the agent. These settings do not affect call handling.</li>
 </ul>
