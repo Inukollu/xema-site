@@ -1235,13 +1235,6 @@
 <li><code>--json</code>: Print Prometheus' own JSON answer instead of a table.</li>
 </ul>
 <p>What it is: <a href="topic-host-updates.html">host-updates</a></p>
-<h3 id="host-updates"><code>host-updates</code></h3>
-<pre><code>xema host-updates
-</code></pre>
-<p>What this server's updates wait on: <code>xema host-updates</code>.</p>
-<ul>
-<li><code>--json</code>: Print it as JSON for Host to read (<span class="xema">X<span class="e">e</span>MA</span>'s server updates screen): the waiting packages, the services waiting for a restart, live calls, the next run, a run under way and the last one's result.</li>
-</ul>
 <h3 id="host-updates-cancel"><code>host-updates cancel</code></h3>
 <pre><code>xema host-updates cancel
 </code></pre>
@@ -1275,6 +1268,13 @@
 </code></pre>
 <ul>
 <li><code>--dry-run</code></li>
+</ul>
+<h3 id="host-updates-status"><code>host-updates status</code></h3>
+<pre><code>xema host-updates status
+</code></pre>
+<p>What this server's updates wait on: <code>xema host-updates status</code>.</p>
+<ul>
+<li><code>--json</code>: Print it as JSON for Host to read (<span class="xema">X<span class="e">e</span>MA</span>'s server updates screen): the waiting packages, the services waiting for a restart, live calls, the next run, a run under way and the last one's result.</li>
 </ul>
 <h2 id="backups-and-data">Backups and data</h2>
 <p>Backups, the databases, call records, and what comes across from V1.</p>
