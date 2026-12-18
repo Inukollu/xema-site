@@ -169,6 +169,18 @@ shown when there are some. A dialer that placed nothing today says so.</p>
   It has no pace, dataset or hours. Open it on its page before agents call through it; a locked one refuses their
   calls. Name it on a queue, a team, a process, a phone group or the cluster settings.</li>
 </ul>
+<h2 id="call-handling">Call handling</h2>
+<p>A manual dialer's <strong>Call handling</strong> tab holds five of a queue's steps: <strong>In call</strong>, <strong>Outbound</strong>, <strong>Targets</strong>, <strong>After
+the call</strong> and <strong>Agent screen</strong>. Calls an agent dials from the desk use these settings, and so do any reconnect,
+callback, new call or outside contact made from that call.</p>
+<ul>
+<li>Every step must be set before the dialer can be saved. There is no default: a switch is off until you turn it on, and
+  you choose when the agent may dispose, a colour and a pattern. The page names the steps still to set.</li>
+<li><strong>Outbound</strong> has no dialer to pick: the dialer is this one.</li>
+<li><strong>Targets</strong> has handle time only. A call the agent dials has no wait to answer, so it has no service level.</li>
+<li><strong>Agent screen</strong>: with no alert of its own, the dialer's process's alert plays, else the cluster's, else a beep, as on a
+  queue.</li>
+</ul>
 <h2 id="dialing-hours">Dialing hours</h2>
 <ul>
 <li>A dialer's hours are its own: for each day of the week, the windows in which it may dial. A day can have
@@ -210,7 +222,7 @@ are renamed by <code>xema upgrade</code> and <code>xema migrate</code>: each suc
 <li><a href="commands.html#dialer-test-call"><code>xema dialer test-call</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#status">Status</a><a href="#now">Now</a><a href="#today">Today</a><a href="#dialing">Dialing</a><a href="#dialing-hours">Dialing hours</a><a href="#datasets">Datasets</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#status">Status</a><a href="#now">Now</a><a href="#today">Today</a><a href="#dialing">Dialing</a><a href="#call-handling">Call handling</a><a href="#dialing-hours">Dialing hours</a><a href="#datasets">Datasets</a><a href="#names">Names</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">
