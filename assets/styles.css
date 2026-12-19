@@ -522,7 +522,7 @@ footer .spacer { margin-left: auto; }
 }
 
 /* The agent desk guide (website/desk_guide.py): a choice of the desk's look, then each step's picture and words. */
-.desk-guide-styles { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.25rem 0 1.5rem; font-size: .92rem; color: var(--muted); }
+.desk-guide-styles { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .2rem 0 1rem; font-size: .88rem; color: var(--muted); }
 .desk-guide-styles button { font: inherit; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--body); cursor: pointer; }
 .desk-guide-styles button[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: var(--on-plum); }
 .desk-guide-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
@@ -542,4 +542,5 @@ footer .spacer { margin-left: auto; }
 .help-box .btn { text-decoration: none; border: 1px solid var(--line); }
 
 /* Make in India sits under the brand in the footer, above the line about the product. */
-.foot .mii { display: block; margin-top: .9rem; }
+.foot .badges { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .9rem; }
+.foot .mii { display: block; }

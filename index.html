@@ -75,15 +75,15 @@
       <div class="shot-body">
         <div class="agentbar">
           <span class="pill pill-live"><i class="blip"></i>On call</span>
-          <span class="pill pill-plum">Support · Hindi</span>
-          <span class="who">Priya S.</span>
+          <span class="pill pill-plum">Support · Spanish</span>
+          <span class="who">Maria S.</span>
         </div>
         <div class="desk">
           <div class="panel">
             <p class="panel-h">Caller</p>
             <div class="caller">
-              <span class="avatar">RK</span>
-              <div><b>Rahul Kumar</b><span>+91 98••• ••234</span></div>
+              <span class="avatar">DO</span>
+              <div><b>Daniel Okafor</b><span>+44 7700 •••234</span></div>
               <span class="timer">02:14</span>
             </div>
             <dl class="kv">
@@ -154,7 +154,7 @@
             <div class="step branch"><span class="n">↳</span><b>Closed</b><span>Closed message</span></div>
             <div class="step"><span class="n">2</span><b>Dataset lookup</b><span>Caller's account by CLI</span></div>
             <div class="step"><span class="n">3</span><b>Menu</b><span>1 Sales · 2 Support</span></div>
-            <div class="step"><span class="n">4</span><b>Queue</b><span>Support · skill Hindi</span></div>
+            <div class="step"><span class="n">4</span><b>Queue</b><span>Support · skill Spanish</span></div>
           </div>
         </div>
       </div> <!-- /shot -->
@@ -223,8 +223,8 @@
         <div class="shot-body">
           <div class="chat">
             <div class="msg caller-msg">Hi, what's left on my prepaid plan?</div>
-            <div class="tool">get_balance(cli = "+91 98••• ••234")</div>
-            <div class="msg ava">You have ₹412 and 6 GB left, valid until 14 December. Would you like to recharge?</div>
+            <div class="tool">get_balance(cli = "+44 7700 •••234")</div>
+            <div class="msg ava">You have $12.40 and 6 GB left, valid until 14 December. Would you like to recharge?</div>
             <div class="msg caller-msg">No, that's fine. Thanks.</div>
           </div>
         </div>
@@ -262,6 +262,41 @@
             <span>Mon–Fri</span><i style="left:12.5%;width:25%"></i><i style="left:45.8%;width:29.2%"></i>
           </div>
           <div class="axis" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        </div>
+      </div> <!-- /shot -->
+    </div>
+
+    <div class="feature">
+      <div>
+        <h2>Built to stay up.</h2>
+        <p>
+          A failed server does not close your contact centre. A standby takes over the agents' service, one
+          sign-in address moves to a working server, and live copies of your data stand ready, all on servers you own.
+        </p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Automatic failover: the agents' service is back in about twenty seconds.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Live copies of your data, at your site or a second location for disaster recovery.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Daily backups you schedule, and services that repair themselves.</li>
+        </ul>
+        <p class="more-link"><a href="features/reliability.html">Why <span class="xema">X<span class="e">e</span>MA</span> stays up →</a></p>
+      </div>
+      <div class="shot" data-feature="reliability" role="img" aria-label="A cluster status screen: two servers and a vote-only server, which one is active and which stands by, the sign-in address, the data copies and the last backup.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Cluster</span><span class="shot-url">All healthy</span></div>
+        <div class="shot-body">
+          <div class="stats">
+            <div class="stat good"><b>3/3</b><span>Servers up</span></div>
+            <div class="stat"><b>0 s</b><span>Data behind</span></div>
+            <div class="stat"><b>01:30</b><span>Last backup</span></div>
+            <div class="stat good"><b>On</b><span>Takeover</span></div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Server</th><th>Agents' service</th><th>Data</th><th>Sign-in address</th></tr></thead>
+            <tbody>
+              <tr><td>Server 1</td><td>Active</td><td>Main</td><td>Held here</td></tr>
+              <tr><td>Server 2</td><td>Standing by</td><td>Live copy</td><td>Ready</td></tr>
+              <tr><td>Server 3</td><td>—</td><td>Votes</td><td>—</td></tr>
+            </tbody>
+          </table>
         </div>
       </div> <!-- /shot -->
     </div>
@@ -370,7 +405,7 @@
     <div class="box">
       <h2>Talk to us.</h2>
       <p class="lede">
-        <span class="xema">X<span class="e">e</span>MA</span> is built in India for contact centre operators.
+        Built for contact centre operators, wherever they work.
       </p>
       <div class="grid cta-paths">
         <div class="card">
@@ -395,12 +430,12 @@
     <div class="foot">
       <div>
         <a class="brand" href="/"><picture><source srcset="assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
-        <img class="mii" src="assets/make-in-india.png" alt="Make in India" width="79" height="36">
         <p>Contact centre software you run on your own servers.</p>
+        <div class="badges"><img class="mii" src="assets/make-in-india.png" alt="Make in India" width="79" height="36"><img class="iso" src="assets/iso-27001.svg" alt="ISO/IEC 27001 certified" width="132" height="36"></div>
       </div>
       <div>
         <p class="foot-h">Product</p>
-        <ul><li><a href="features/routing.html">Call routing</a></li><li><a href="features/dialers.html">Outbound dialers</a></li><li><a href="features/ai-agents.html">AI voice agents</a></li><li><a href="features/reporting.html">Reporting</a></li><li><a href="features/agent-desk.html">Agent desk</a></li></ul>
+        <ul><li><a href="features/routing.html">Call routing</a></li><li><a href="features/dialers.html">Outbound dialers</a></li><li><a href="features/ai-agents.html">AI voice agents</a></li><li><a href="features/reporting.html">Reporting</a></li><li><a href="features/agent-desk.html">Agent desk</a></li><li><a href="features/reliability.html">Reliability</a></li></ul>
       </div>
       <div>
         <p class="foot-h">Developers</p>

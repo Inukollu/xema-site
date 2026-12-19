@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built to stay up — XEMA</title>
+<meta name="description" content="How XEMA keeps a contact centre running through a failed server: automatic failover, one sign-in address that moves, live copies of your data, self-repair and scheduled backups, on servers you own.">
+<link rel="canonical" href="https://www.xema.in/features/reliability.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="XEMA">
+<meta property="og:title" content="Built to stay up — XEMA">
+<meta property="og:description" content="How XEMA keeps a contact centre running through a failed server: automatic failover, one sign-in address that moves, live copies of your data, self-repair and scheduled backups, on servers you own.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product" aria-current="page">Product</a>
+        <a href="../#deploy">Deployment</a>
+        <a href="../docs/desk-guide.html">Guides</a>
+        <a href="../docs/">Docs</a>
+        <a href="../api/">API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
+        <a href="../#install">Install</a>
+      </div>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="hero feature-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Reliability</p>
+      <h1>Built to stay up</h1>
+      <p class="lede">Your contact centre keeps answering when a server fails. With two servers the agents' service moves over by itself, and your data can have a live copy waiting at your site or a second location.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#more">Learn more</a>
+      </div>
+    </div>
+    <div class="shot" data-feature="reliability" role="img" aria-label="A cluster status screen: two servers and a vote-only server, which one is active and which stands by, the sign-in address, the data copies and the last backup.">
+        <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="shot-title">Cluster</span><span class="shot-url">All healthy</span></div>
+        <div class="shot-body">
+          <div class="stats">
+            <div class="stat good"><b>3/3</b><span>Servers up</span></div>
+            <div class="stat"><b>0 s</b><span>Data behind</span></div>
+            <div class="stat"><b>01:30</b><span>Last backup</span></div>
+            <div class="stat good"><b>On</b><span>Takeover</span></div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Server</th><th>Agents' service</th><th>Data</th><th>Sign-in address</th></tr></thead>
+            <tbody>
+              <tr><td>Server 1</td><td>Active</td><td>Main</td><td>Held here</td></tr>
+              <tr><td>Server 2</td><td>Standing by</td><td>Live copy</td><td>Ready</td></tr>
+              <tr><td>Server 3</td><td>—</td><td>Votes</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div> <!-- /shot -->
+  </div>
+</section>
+<section class="feature-body" id="more">
+  <div class="wrap">
+    <article class="prose">
+<h2 id="a-failed-server-is-not-a-closed-contact-centre">A failed server is not a closed contact centre</h2>
+<ul>
+<li><strong>A standby takes over.</strong> With two servers, one runs the service agents' apps connect to and the other stands
+  by. If the active one stops, the standby takes over in about twenty seconds.</li>
+<li><strong>One address to sign in at.</strong> Agents and supervisors sign in at one address for the site. Set it once, and if
+  the server holding it fails, the address moves to one that is working, so nobody changes a bookmark.</li>
+<li><strong>Calls stay where they are.</strong> A call lives on the server it rang through. Moving the agents' service never
+  touches it, and calls on the other servers carry on even if one server goes down.</li>
+<li><strong>Browser phones are spread out.</strong> Browser phones are shared across your servers, so a failed server takes only
+  its own share with it, and those agents are ready again in about ten seconds.</li>
+</ul>
+<h2 id="your-data-is-never-in-one-place">Your data is never in one place</h2>
+<ul>
+<li><strong>Live copies, as it happens.</strong> Your database and cache can each have a standby that receives every change the
+  moment it is made, at the same site or at a second location for disaster recovery. Setting one up does not pause
+  your live system.</li>
+<li><strong>Takeover you control.</strong> With three or more servers and one standby at the site, a standby can take over on its
+  own once more than half of your servers agree the main is down, after a wait you choose. It is off until you choose that wait. If
+  the old main can still be reached it is shut off first, and needing more than half of them to agree guards against ending up
+  with two. A standby at your recovery site waits for your word.</li>
+<li><strong>Daily backups you schedule.</strong> Every database and <span class="xema">X<span class="e">e</span>MA</span>'s settings, keeping your last 1 to 365 backups, plus one
+  whenever you ask. Backups stay on the server that made them, so copy them off it for safekeeping.</li>
+</ul>
+<h2 id="repairs-itself-before-you-notice">Repairs itself before you notice</h2>
+<p><span class="xema">X<span class="e">e</span>MA</span> watches its own services and restarts any that stop. If it loses touch with the phone system, it asks again,
+then reloads its settings, and only restarts it as a last resort, at most once every fifteen minutes. If three
+restarts do not help, it stops and leaves it to a person rather than restarting in a loop.</p>
+<h2 id="on-your-own-servers">On your own servers</h2>
+<p>All of this runs on machines you own, in your building or your cloud. Your contact centre does not depend on a
+service of ours staying up, and your calls and recordings stay on your servers unless you set up a service that
+needs them elsewhere, such as an AI voice provider or calls between your sites.</p>
+<h2 id="read-more">Read more</h2>
+<ul>
+<li><a href="../docs/multi-site.html">Clusters</a>: adding servers to one contact centre.</li>
+<li><a href="../docs/backups.html">Backups</a>: scheduling them and what they hold.</li>
+<li><a href="../docs/roles.html">Roles</a>: what each server can run.</li>
+</ul>
+    </article>
+  </div>
+</section>
+<section class="tinted more">
+  <div class="wrap">
+    <p class="eyebrow">More features</p>
+    <div class="grid">
+      <a class="card" href="routing.html" style="text-decoration:none"><h3>Call routing</h3><p>Every caller reaches the agent who can help them, through call flows you design and queues that route on skill.</p></a>
+      <a class="card" href="dialers.html" style="text-decoration:none"><h3>Outbound dialers</h3><p>Dial your lists at the pace and hours you set, and hand every answered call to the same queues and agents as inbound.</p></a>
+      <a class="card" href="ai-agents.html" style="text-decoration:none"><h3>AI voice agents</h3><p>An AI agent answers the caller, holds a natural conversation in their language, and looks things up in your own systems — then hands the call back to your flow.</p></a>
+      <a class="card" href="reporting.html" style="text-decoration:none"><h3>Live view and reporting</h3><p>Wallboards that show every queue and agent as it happens, and reports that count the same calls the same way.</p></a>
+      <a class="card" href="agent-desk.html" style="text-decoration:none"><h3>Agent desk</h3><p>Agents take calls in a web page with a headset. Supervisors listen, coach and join from their own screens.</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
+    <span class="spacer"></span>
+    <a href="../docs/">Docs</a>
+    <a href="../api/">API</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
