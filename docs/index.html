@@ -24,11 +24,13 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
+        <a href="desk-guide.html">Guides</a>
         <a href="./" aria-current="page">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
+        <a href="../#install">Install</a>
       </div>
-      <a class="btn btn-primary" href="../#install">Install</a>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
     </nav>
     <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
       <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -47,61 +49,40 @@
       <nav class="navlist" aria-label="Documentation">
     <h4>Documentation</h4>
     <a href="./" aria-current="page">Overview</a>
+    <h4>Get started</h4>
     <a href="first-server.html">Your first server</a>
-    <a href="multi-site.html">Clusters</a>
-    <a href="roles.html">Roles</a>
     <a href="from-v1.html">Moving a V1 server to V2</a>
+    <h4>Run it</h4>
+    <a href="multi-site.html">Clusters</a>
     <a href="backups.html">Backups</a>
-    <a href="canary-builds.html">Canary builds</a>
     <a href="switches.html">Switches</a>
+    <a href="canary-builds.html">Canary builds</a>
+    <h4>Reference</h4>
     <a href="commands.html">Commands</a>
-    <a href="topics.html">Topics</a>
-    <h4>Roles</h4>
-    <a href="role-manager.html">Manager</a>
-    <a href="role-bff.html">BFF</a>
-    <a href="role-queue.html">Queue</a>
-    <a href="role-bridge.html">Bridge</a>
-    <a href="role-park.html">Park</a>
-    <a href="role-recorder.html">Recorder</a>
-    <a href="role-tone.html">Tone</a>
-    <a href="role-astermq.html">AsterMQ</a>
-    <a href="role-fastlane.html">Fastlane</a>
-    <a href="role-fastagi.html">FastAGI</a>
-    <a href="role-sipper.html">Sipper</a>
-    <a href="role-dialer.html">Dialer</a>
-    <a href="role-simplecdr.html">Call record</a>
-    <a href="role-metrics.html">Metrics</a>
-    <a href="role-integrations.html">Integrations</a>
-    <a href="role-highway.html">Highway</a>
-    <a href="role-ava.html">Ava</a>
-    <a href="role-database.html">Database</a>
-    <a href="role-broker.html">Broker</a>
-    <a href="role-redis.html">Cache</a>
-    <a href="role-asterisk.html">Switch</a>
-    <a href="role-host.html">Host</a>
-    <h4>Agent desk guide</h4>
-    <a href="desk-guide.html">Overview</a>
-    <a href="desk-guide-starting-your-shift.html">Starting your shift</a>
-    <a href="desk-guide-taking-a-call.html">Taking a call</a>
-    <a href="desk-guide-after-the-call.html">After the call</a>
-    <a href="desk-guide-calling-out.html">Calling out</a>
-    <a href="desk-guide-when-something-goes-wrong.html">When something goes wrong</a>
+    <a href="topics.html">Help topics</a>
+    <a href="roles.html">Roles</a>
       </nav>
     </details>
   </aside>
   <article class="prose">
 <h1>Documentation</h1>
-<p class="lede">Installing a server, the shapes a deployment can take, and how several servers become one cluster.</p>
-<div class="grid" style="margin-top:2rem">
+<p class="lede">Installing a server, running it day to day, and the reference behind it.</p>
+<h2>Get started</h2><div class="grid">
 <a class="card" href="first-server.html" style="text-decoration:none"><h3>Your first server</h3><p>One server is a whole contact centre: it answers your numbers, runs your queues, serves the agents</p></a>
-<a class="card" href="multi-site.html" style="text-decoration:none"><h3>Clusters</h3><p>A cluster is one contact centre: its numbers, its queues, its agents and its reporting.</p></a>
-<a class="card" href="roles.html" style="text-decoration:none"><h3>Roles</h3><p>A role is one part of the platform a server runs.</p></a>
 <a class="card" href="from-v1.html" style="text-decoration:none"><h3>Moving a V1 server to V2</h3><p>A server running <span class="xema">X<span class="e">e</span>MA</span> V1 becomes a V2 server in place: the same machine, its configuration, its</p></a>
+</div>
+<h2>Run it</h2><div class="grid">
+<a class="card" href="multi-site.html" style="text-decoration:none"><h3>Clusters</h3><p>A cluster is one contact centre: its numbers, its queues, its agents and its reporting.</p></a>
 <a class="card" href="backups.html" style="text-decoration:none"><h3>Backups</h3><p>A backup is everything that cannot be downloaded again: every database, <span class="xema">X<span class="e">e</span>MA</span>'s settings, the phone</p></a>
-<a class="card" href="canary-builds.html" style="text-decoration:none"><h3>Canary builds</h3><p><span class="xema">X<span class="e">e</span>MA</span> is released on two channels.</p></a>
 <a class="card" href="switches.html" style="text-decoration:none"><h3>Switches</h3><p>Some of <span class="xema">X<span class="e">e</span>MA</span>'s behaviour is switched on or off for the whole cluster.</p></a>
+<a class="card" href="canary-builds.html" style="text-decoration:none"><h3>Canary builds</h3><p><span class="xema">X<span class="e">e</span>MA</span> is released on two channels.</p></a>
+</div>
+<h2>Reference</h2><div class="grid">
 <a class="card" href="commands.html" style="text-decoration:none"><h3>Commands</h3><p>Every <code>xema</code> command, grouped by what it is for, with its options.</p></a>
-<a class="card" href="topics.html" style="text-decoration:none"><h3>Topics</h3><p>What each thing in <span class="xema">X<span class="e">e</span>MA</span> is and how it behaves, as the console's help explains it.</p></a>
+<a class="card" href="topics.html" style="text-decoration:none"><h3>Help topics</h3><p>What each thing in <span class="xema">X<span class="e">e</span>MA</span> is and how it behaves, as the console's help explains it.</p></a>
+<a class="card" href="roles.html" style="text-decoration:none"><h3>Roles</h3><p>A role is one part of the platform a server runs.</p></a>
+</div>
+<h2>Guides</h2><div class="grid">
 <a class="card" href="desk-guide.html" style="text-decoration:none"><h3>Agent desk guide</h3><p>The agent desk, a step at a time: taking calls, breaks, calling out.</p></a>
 </div>
   </article>
