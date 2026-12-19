@@ -79,6 +79,13 @@
     <a href="role-redis.html">Cache</a>
     <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
+    <h4>Agent desk guide</h4>
+    <a href="desk-guide.html">Overview</a>
+    <a href="desk-guide-starting-your-shift.html">Starting your shift</a>
+    <a href="desk-guide-taking-a-call.html">Taking a call</a>
+    <a href="desk-guide-after-the-call.html">After the call</a>
+    <a href="desk-guide-calling-out.html">Calling out</a>
+    <a href="desk-guide-when-something-goes-wrong.html">When something goes wrong</a>
       </nav>
     </details>
   </aside>
@@ -145,15 +152,17 @@ be heard. Calls do not depend on them, so the list can stay empty.</p>
   empty for no limit. Where max channels is set, inbound and outbound are each at most that.</li>
 </ul>
 <h2 id="phone-number-pools">Phone number pools</h2>
-<p>A pool is a range of the carrier's numbers, from its first to its last. Calls come in on them, and dialers show one of
-them to the people they call. Pools are on the trunk's <strong>Provider</strong> tab, and are kept there when you press <strong>Save</strong>.</p>
+<p>A pool is a range of the carrier's numbers, from its first to its last, presented as caller ID on outbound calls from
+the trunk. Inbound calls are routed by the trunk's numbers on the <strong>XApps</strong> tab, which need no pool. Pools are on the trunk's <strong>Provider</strong> tab, and are kept there when you press <strong>Save</strong>.</p>
 <ul>
 <li><strong>Add pool</strong> asks for the numbers, <strong>From</strong> and <strong>To</strong>, in digits only, without <code>+</code>, both the same length. For a single
-  number, leave <strong>To</strong> empty. Then give it a name and a description if you like; without a name, its numbers are its name.</li>
-<li>No number can be in two pools, so <strong>Add pool</strong> lists what it will do before you press <strong>Add</strong>. Numbers in no pool become
-  a new one, and a pool another trunk has is used on both.</li>
-<li>If your numbers are only part of a larger pool, choose <strong>The whole pool</strong> to use it on both trunks, or <strong>Only these
-  numbers</strong> to split it. Those numbers move to this trunk, and the old pool keeps the rest. Dialers that use the old pool
+  number, leave <strong>To</strong> empty. It needs a name, which starts as its numbers until you type another, and can have a
+  description. When the numbers make several new pools, each gets your name followed by its numbers, such as
+  <code>Outbound (8000 – 9000)</code>.</li>
+<li>No number can be in two pools, so <strong>Add pool</strong> says under the numbers what it will do before you press <strong>Add</strong>.
+  Numbers in no pool become a new one, and a pool another trunk has is used on both.</li>
+<li>If your numbers are only part of a larger pool, the whole pool is used on both trunks. Tick <strong>Only these numbers</strong> to
+  split it instead. Those numbers move to this trunk, and the old pool keeps the rest. Dialers that use the old pool
   are left with what it keeps.</li>
 <li>Click a pool to change its numbers, name or description. Dialers that use it use the new numbers. Numbers left out are
   in no pool, and can be added to any trunk.</li>
@@ -173,15 +182,15 @@ them to the people they call. Pools are on the trunk's <strong>Provider</strong>
   unreachable.</li>
 <li>Health refreshes every 15 seconds.</li>
 </ul>
-<h2 id="numbers-and-missed-calls">Numbers and missed calls</h2>
+<h2 id="published-xapps-and-missed-calls">Published XApps and missed calls</h2>
 <ul>
-<li>The numbers are the dialled numbers that arrive on the trunk, each with the XApp it routes to.</li>
+<li>The <strong>XApps</strong> tab lists the XApps published on the trunk, each with the number callers dial to reach it. <strong>Publish
+  XApp</strong> publishes one on a number.</li>
 <li>A pulsing green dot means the number accepts calls; red means it is disabled. Only a disabled number can be
   enabled again or deleted.</li>
 <li><strong>Missed calls</strong> are calls that arrived on the trunk but were not routed. The count covers the last 5
   minutes.</li>
 <li><code>xema trunk missed &lt;trunk&gt;</code> lists the same missed calls on the server.</li>
-<li><strong>Used by</strong> lists the dialers that call out through the trunk. A dialer's trunks are set on the dialer.</li>
 </ul>
 <h2 id="calls-a-process-takes">Calls a process takes</h2>
 <p>A process takes calls from outside in one of two ways:</p>
@@ -191,7 +200,10 @@ them to the people they call. Pools are on the trunk's <strong>Provider</strong>
   A number belongs to one process only.</li>
 </ul>
 <p>An agent's call, a dialer's call and every record of them belong to the process the call came in by.</p>
-<p>Set it on the process: open the process and choose <strong>Numbers</strong>. A number deleted from the trunk is taken from its process.</p>
+<p>Set it on the trunk or on the process's <strong>Numbers</strong> tab; both change the same thing. On the trunk's <strong>Settings</strong> tab, the
+<strong>Process</strong> card gives every call to one process, or <strong>Whole cluster</strong> leaves each number to its own. Each number's
+process is chosen on the <strong>XApps</strong> tab when you open the number.
+A number deleted from the trunk is taken from its process.</p>
 <h2 id="commands">Commands</h2>
 <ul>
 <li><a href="commands.html#trunk-add"><code>xema trunk add</code></a></li>
@@ -206,7 +218,7 @@ them to the people they call. Pools are on the trunk's <strong>Provider</strong>
 <li><a href="commands.html#trunk-unassign"><code>xema trunk unassign</code></a></li>
 </ul>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#connection">Connection</a><a href="#encrypted-audio">Encrypted audio</a><a href="#carrier-media-addresses">Carrier media addresses</a><a href="#provider">Provider</a><a href="#carrier-limits">Carrier limits</a><a href="#phone-number-pools">Phone number pools</a><a href="#health">Health</a><a href="#numbers-and-missed-calls">Numbers and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#type">Type</a><a href="#connection">Connection</a><a href="#encrypted-audio">Encrypted audio</a><a href="#carrier-media-addresses">Carrier media addresses</a><a href="#provider">Provider</a><a href="#carrier-limits">Carrier limits</a><a href="#phone-number-pools">Phone number pools</a><a href="#health">Health</a><a href="#published-xapps-and-missed-calls">Published XApps and missed calls</a><a href="#calls-a-process-takes">Calls a process takes</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

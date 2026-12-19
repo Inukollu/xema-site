@@ -79,6 +79,13 @@
     <a href="role-redis.html">Cache</a>
     <a href="role-asterisk.html">Switch</a>
     <a href="role-host.html">Host</a>
+    <h4>Agent desk guide</h4>
+    <a href="desk-guide.html">Overview</a>
+    <a href="desk-guide-starting-your-shift.html">Starting your shift</a>
+    <a href="desk-guide-taking-a-call.html">Taking a call</a>
+    <a href="desk-guide-after-the-call.html">After the call</a>
+    <a href="desk-guide-calling-out.html">Calling out</a>
+    <a href="desk-guide-when-something-goes-wrong.html">When something goes wrong</a>
       </nav>
     </details>
   </aside>
@@ -87,8 +94,8 @@
 <p>Flags turn optional features on or off. Set them for the whole cluster in <strong>Settings</strong> &gt; <strong>Flags</strong>. A
 process can override the Agent Desk, break, ban, metrics and dialer flags on its own <strong>Flags</strong> tab. <strong>Cluster default</strong>
 there follows the cluster.</p>
-<p>All flags are off by default except <strong>CRM</strong>, <strong>Chat</strong>, <strong>Break offers during suspension</strong> and
-<strong>Carrier ringback on dialer calls</strong>.</p>
+<p>All flags are off by default except <strong>CRM</strong>, <strong>Chat</strong>, <strong>Desk Help Pages</strong>, <strong>Break offers during suspension</strong>
+and <strong>Carrier ringback on dialer calls</strong>.</p>
 <h2 id="agent-desk">Agent Desk</h2>
 <ul>
 <li><strong>CRM</strong> opens the queue's CRM page with each call.</li>
@@ -98,6 +105,8 @@ there follows the cluster.</p>
   are not calculated.</li>
 <li><strong>Chat</strong> lets agents message colleagues.</li>
 <li><strong>Demo content</strong> shows sample data for demos. Keep it off on live operations.</li>
+<li><strong>Desk Help Pages</strong> shows the sign-in page's tour, the desk's tour and the guide pages. It is set for the whole
+  cluster only; a process cannot override it.</li>
 </ul>
 <h2 id="breaks-and-bans">Breaks and bans</h2>
 <p>A Team Lead can suspend breaks for their team. Agents then take only breaks marked <strong>Always allowed</strong>, until the

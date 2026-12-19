@@ -520,3 +520,14 @@ footer .spacer { margin-left: auto; }
   .toc a:hover { color: var(--ink); }
   .toc a.on { color: var(--plum); border-left-color: var(--plum); font-weight: 600; }
 }
+
+/* The agent desk guide (website/desk_guide.py): a choice of the desk's look, then each step's picture and words. */
+.desk-guide-styles { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.25rem 0 1.5rem; font-size: .92rem; color: var(--muted); }
+.desk-guide-styles button { font: inherit; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--body); cursor: pointer; }
+.desk-guide-styles button[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: var(--on-plum); }
+.desk-guide-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.desk-guide-steps li { counter-increment: step; margin: 0 0 2.25rem; }
+.desk-guide-steps figure { margin: 0; }
+.desk-guide-steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.desk-guide-steps figcaption { margin-top: .7rem; }
+.desk-guide-steps figcaption::before { content: "Step " counter(step) ". "; color: var(--muted); }
