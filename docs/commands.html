@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — XEMA docs</title>
-<meta name="description" content="Every xema command, 488 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 491 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Commands — XEMA docs">
-<meta property="og:description" content="Every xema command, 488 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 491 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -91,7 +91,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 488 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 491 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put <span class="xema">X<span class="e">e</span>MA</span> on a server, join it to a cluster, and keep it current.</p>
@@ -1080,6 +1080,20 @@
 <pre><code>xema network yaml
 </code></pre>
 <p>The files <span class="xema">X<span class="e">e</span>MA</span> writes, one per interface, as applied and as staged: <code>xema network yaml</code>.</p>
+<p>What it is: <a href="topic-virtual-ip.html">virtual-ip</a></p>
+<h3 id="virtual-ip"><code>virtual-ip</code></h3>
+<pre><code>xema virtual-ip
+</code></pre>
+<p>The virtual IP, its router id and which server holds it now: <code>xema virtual-ip</code>.</p>
+<h3 id="virtual-ip-clear"><code>virtual-ip clear</code></h3>
+<pre><code>xema virtual-ip clear
+</code></pre>
+<h3 id="virtual-ip-set"><code>virtual-ip set</code></h3>
+<pre><code>xema virtual-ip set &lt;address&gt;
+</code></pre>
+<ul>
+<li><code>--router-id &lt;router-id&gt;</code></li>
+</ul>
 <h3 id="trace"><code>trace</code></h3>
 <pre><code>xema trace &lt;address&gt;
 </code></pre>
@@ -1147,10 +1161,8 @@
 <h3 id="flags-set"><code>flags set</code></h3>
 <pre><code>xema flags set [&lt;words&gt;…]
 </code></pre>
-<p>Turn switches on or off: <code>xema flags set callHistory=on myDay=off</code>. For one agent, whose own value wins over the cluster's: <code>xema flags set agentsUseTcpMedia=on --agent 20000900</code>, and <code>agentsUseTcpMedia=clear</code> drops it.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: switch=on|off, or switch=clear with --agent; <code>xema flags fields</code> lists them.</li>
-<li><code>--agent &lt;agent&gt;</code>: An agent's user name: set the switches for that agent alone.</li>
+<li><code>--agent &lt;agent&gt;</code></li>
 </ul>
 <h2 id="running-services">Running services</h2>
 <p>Start and stop <span class="xema">X<span class="e">e</span>MA</span>'s services, and read what they log.</p>
