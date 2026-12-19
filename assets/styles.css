@@ -378,9 +378,9 @@ footer { border-top: 1px solid var(--line); padding: 3rem 0 2.2rem; color: var(-
 .foot .brand { --mark: 24px; color: var(--ink); }
 .legal { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .84rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .legal { align-items: center; }
-.legal .mii { height: 36px; width: auto; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .legal .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; } }
-:root[data-theme="dark"] .legal .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
+.mii { height: 36px; width: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; } }
+:root[data-theme="dark"] .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
 /* The short footer the documentation and API pages keep. */
 footer .row { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; }
 footer .row a { color: var(--body); }
@@ -531,3 +531,15 @@ footer .spacer { margin-left: auto; }
 .desk-guide-steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 .desk-guide-steps figcaption { margin-top: .7rem; }
 .desk-guide-steps figcaption::before { content: "Step " counter(step) ". "; color: var(--muted); }
+
+/* A docs page's closing offer of help. */
+.help-box { margin-top: 3rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; }
+.help-box p { margin: 0; }
+/* The home page's two ways to talk to us. */
+.cta-paths { margin-top: 1.5rem; text-align: left; }
+.cta-paths .card { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+.cta-paths .card .btn { margin-top: auto; }
+.help-box .btn { text-decoration: none; border: 1px solid var(--line); }
+
+/* Make in India sits under the brand in the footer, above the line about the product. */
+.foot .mii { display: block; margin-top: .9rem; }
