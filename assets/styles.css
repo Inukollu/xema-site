@@ -379,8 +379,8 @@ footer { border-top: 1px solid var(--line); padding: 3rem 0 2.2rem; color: var(-
 .legal { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .84rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .legal { align-items: center; }
 .mii { height: 36px; width: auto; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; } }
-:root[data-theme="dark"] .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: content-box; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: border-box; } }
+:root[data-theme="dark"] .mii { background: #fff; padding: 3px 6px; border-radius: 6px; box-sizing: border-box; }
 /* The short footer the documentation and API pages keep. */
 footer .row { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; }
 footer .row a { color: var(--body); }
@@ -544,3 +544,5 @@ footer .spacer { margin-left: auto; }
 /* Make in India sits under the brand in the footer, above the line about the product. */
 .foot .badges { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .9rem; }
 .foot .mii { display: block; }
+/* Both footer badges stand the same height, in light and dark. */
+.foot .badges img { height: 36px; width: auto; box-sizing: border-box; }
