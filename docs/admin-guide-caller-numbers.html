@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide caller numbers — XEMA docs</title>
+<meta name="description" content="You decide how much of a caller's number agents see.">
+<link rel="canonical" href="https://www.xema.in/docs/admin-guide-caller-numbers.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css">
+<meta name="theme-color" content="#58407c">
+<meta property="og:site_name" content="XEMA">
+<meta property="og:title" content="Hide caller numbers — XEMA docs">
+<meta property="og:description" content="You decide how much of a caller's number agents see.">
+<meta property="og:image" content="https://www.xema.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="../#product">Product</a>
+        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="./">Docs</a>
+        <a href="../api/">API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
+        <a href="../#install">Install</a>
+      </div>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap doc" id="main">
+  <aside>
+    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <details class="docnav" open>
+      <summary>Documentation menu</summary>
+      <nav class="navlist" aria-label="Documentation">
+    <h4>Admin guide</h4>
+    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide-add-an-agent.html">Add an agent</a>
+    <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
+    <a href="admin-guide-teams.html">Teams and team leads</a>
+    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-caller-numbers.html" aria-current="page">Hide caller numbers</a>
+    <a href="admin-guide-server-health.html">Check a server's health</a>
+    <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
+      </nav>
+    </details>
+  </aside>
+  <article class="prose">
+<h1 id="hide-caller-numbers">Hide caller numbers</h1>
+<p>You decide how much of a caller's number agents see.</p>
+<pre><code>xema setting set privacy/caller-numbers last-digits
+xema setting set privacy/caller-number-digits 4
+</code></pre>
+<ul>
+<li><code>full</code> shows the whole number.</li>
+<li><code>last-digits</code> shows only the last digits; <code>privacy/caller-number-digits</code> says how many, from 1 to 4.</li>
+<li><code>hidden</code> shows none of it.</li>
+</ul>
+<p>This setting covers the whole cluster. Setting it per process isn't possible from the command line yet.</p>
+<p>Reports always show whole numbers, for the people allowed to read them.</p>
+    <aside class="help-box">
+      <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
+      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </aside>
+  </article>
+  
+</main>
+<footer>
+  <div class="wrap row">
+    <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
+    <span class="spacer"></span>
+    <a href="./">Docs</a>
+    <a href="../api/">API</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
+    <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

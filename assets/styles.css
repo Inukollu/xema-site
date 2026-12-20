@@ -546,3 +546,14 @@ footer .spacer { margin-left: auto; }
 .foot .mii { display: block; }
 /* Both footer badges stand the same height, in light and dark. */
 .foot .badges img { height: 36px; width: auto; box-sizing: border-box; }
+
+/* Guides: the picker above the sidebar's search, and the cards on the Guides page. */
+.guide-pick { display: flex; overflow: hidden; gap: 4px; padding: 4px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.guide-pick a { flex: 1; margin: 0; min-width: 0; box-sizing: border-box; text-align: center; padding: 6px 8px; border-radius: 7px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.guide-pick a:hover { color: var(--ink); }
+.guide-pick a[aria-current] { background: var(--plum); color: #fff; font-weight: 600; }
+.guide-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.guide-card { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+.guide-card:hover { border-color: var(--plum-lift); }
+.guide-card h3 { margin: 0 0 6px; }
+.guide-card p { margin: 0; color: var(--muted); }
