@@ -45,9 +45,9 @@
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
-    
     <details class="docnav" open>
       <summary>Documentation menu</summary>
+      
       <nav class="navlist" aria-label="Documentation">
     <h4>Documentation</h4>
     <a href="./">Overview</a>
@@ -85,7 +85,7 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <ul>
 <li><code>sudo xema telemetry query '&lt;PromQL&gt;'</code> asks the stack's Prometheus on this server one question, such as <code>up</code>, and prints
   each series with its value. <code>--json</code> prints Prometheus' own answer instead.</li>
-<li>It only reads, and it signs in with Manager's login without showing it, so nobody needs the login to read figures.
+<li>It only reads, and it signs in with Host's login without showing it, so nobody needs the login to read figures.
   Run it on the server that runs the stack.</li>
 </ul>
 <h2 id="settings">Settings</h2>
@@ -97,23 +97,28 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   and ports it listens on, and the most memory it may use.</li>
 <li><strong>Prometheus.BindAddress</strong> is <code>127.0.0.1</code>: Prometheus listens only on the server itself, without a certificate.
   Any other address is refused. <strong>Prometheus.Port</strong> can be left out, and is 9090 when it is.</li>
-<li><strong>Prometheus.ExternalUrl</strong> is the address people reach Prometheus by, through the server's own web server:
-  <code>https://</code> the server's name, with no port, and the path <code>/telemetry/prometheus/</code>, such as
-  <code>https://node.example/telemetry/prometheus/</code>. Manager reads Prometheus there, so anything else is refused.</li>
+<li><strong>Prometheus.ExternalUrl</strong> can be left out, and is <code>http://127.0.0.1:9090/</code> when it is. Prometheus is not reachable
+  from the network, so any other address is refused.</li>
+<li><strong>Collector.BindAddress</strong> is <code>127.0.0.1</code> or <code>::1</code>: the Collector listens only on the server itself, without a
+  certificate. The services send to it through the server's own web server, at <code>/telemetry/otlp/</code>, which the install
+  writes, checks and reloads. <strong>FrontProxy</strong> is set by the install, so setting it is refused.</li>
 <li>A service that listens only on the server itself, on a loopback address, gets no certificate. One that listens on
-  the server's own address, such as the Collector, gets one.</li>
-<li>OpenSearch keeps its logins and makes its own internal certificate. <strong>OpenSearch.Security</strong> and
-  <strong>OpenSearch.TransportTls</strong> are chosen by the install, so setting either is refused.</li>
+  the server's own address gets one.</li>
+<li>OpenSearch keeps its logins and makes its own certificate, which it uses both between its own parts and for
+  everything that talks to it, even on the server itself. <strong>OpenSearch.Security</strong>, <strong>OpenSearch.Tls</strong> and
+  <strong>OpenSearch.TransportTls</strong> are chosen by the install, so setting any of them is refused.</li>
+<li>Each install gives OpenSearch a new certificate and restarts it, then loads its logins and roles again. Jaeger and
+  the Collector lose their link to OpenSearch for those few seconds and then reconnect.</li>
 <li>One server of the site runs the stack. The install records that server, so Manager can find it, and refuses to
   run on a second server.</li>
-<li>Manager reads Prometheus through that server's own web server, under <code>/telemetry/prometheus/</code>, and trusts it the
-  way it trusts any server of the site. The install writes that route, checks the web server's settings, and reloads
-  it. No certificate authority is shared with Manager.
+<li>Manager reads Prometheus through that server's host agent, the way it asks any server of the site to do
+  something. The agent passes on two reads only, the graphs' figures and the alerts firing now, and asks Prometheus on
+  the server itself. Nothing of Prometheus is opened to the network, and Manager holds no login to it.
   <strong>Jaeger.QueryBasePath</strong> is the path Jaeger's pages are served under, <code>/</code> when they are at the root.</li>
 <li><strong>OpenSearch.MaxMapCount</strong> is the server's <code>vm.max_map_count</code>, at least 262144. The setting is the whole server's, so
   give the server's own value where it is already high enough: Ubuntu 24.04 has 1048576.</li>
 <li>Durations are written as days, hours, minutes and seconds, such as <code>30.00:00:00</code> for 30 days.</li>
-<li>The ports each project documents are a good choice: the Collector's OTLP on 4317 (gRPC) and 4318 (HTTP),
+<li>The ports each project documents are a good choice: the Collector's OTLP on 4318 (HTTP),
   Prometheus on 9090, Jaeger's query on 16686, and OpenSearch on 9200 (HTTP) and 9300 (transport). Where Jaeger and the
   Collector share a server, give Jaeger's OTLP HTTP receiver a port of its own.</li>
 <li><strong>Prometheus.ScrapeJobs</strong> lists the site's own scrape jobs, and is left out where the site has none. xema adds its

@@ -139,7 +139,7 @@ header.top {
 .menu-toggle svg { width: 20px; height: 20px; }
 .menu-toggle .close { display: none; }
 
-@media (max-width: 819px) {
+@media (max-width: 1023px) {
   .menu-toggle { display: inline-flex; }
   .top nav { margin-left: 0; gap: .6rem; }
   .top nav > .btn { padding: .5rem .95rem; font-size: .9rem; }
@@ -565,9 +565,17 @@ footer .spacer { margin-left: auto; }
 .top .has-menu:hover .submenu, .top .has-menu:focus-within .submenu { display: flex; }
 .top .submenu a { padding: .55rem .75rem; border-radius: 8px; white-space: nowrap; }
 .top .submenu a:hover { background: var(--wash); }
-@media (max-width: 819px) {
+@media (max-width: 1023px) {
   .top .has-menu { flex-direction: column; align-items: stretch; }
   .top .has-menu .chev { display: none; }
   .top .submenu { display: flex; position: static; margin: 0; padding: 0 0 0 1.4rem; border: 0; box-shadow: none; background: none; min-width: 0; }
 }
 .doc table td:first-child { white-space: nowrap; }
+
+/* On a phone or tablet the guide's picker, the desk's look and its pages fold into one menu under the search. */
+@media (max-width: 899px) {
+  .docnav .guide-pick { margin: .9rem 1rem .4rem; }
+  .docnav > h4, .docnav > .desk-guide-styles { margin-left: 1rem; margin-right: 1rem; }
+}
+@media (min-width: 900px) { .doc aside .docnav { padding-right: 0; } .docnav .navlist { padding-right: .5rem; } }
+@media (max-width: 1023px) { .top .submenu a { border-radius: 0; } .top .submenu a:last-child { border-bottom: 1px solid var(--line); } .top .submenu a:hover { background: none; } }

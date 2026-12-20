@@ -45,9 +45,9 @@
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
-    
     <details class="docnav" open>
       <summary>Documentation menu</summary>
+      
       <nav class="navlist" aria-label="Documentation">
     <h4>Documentation</h4>
     <a href="./">Overview</a>
@@ -125,6 +125,11 @@ call.</p>
 </ul>
 <p>While scheduled calls are on, both the agent and the dialer are required. When they are off, the choices are
 kept for next time.</p>
+<ul>
+<li><strong>Allow cancel</strong> and <strong>Allow reschedule</strong>: whether agents may cancel or move a scheduled call of their own from
+  the desk's calendar. <strong>Cluster default</strong> follows the cluster's setting, shown in brackets; <strong>On</strong> or <strong>Off</strong> sets
+  this process's own.</li>
+</ul>
 <h2 id="owners-qas-and-data-analysts">Owners, QAs and Data Analysts</h2>
 <p>Available after the process is created. A user is added by username. Owners manage the process; QAs listen to
 its calls; Data Analysts read its past figures and build reports.</p>

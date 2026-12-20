@@ -45,9 +45,9 @@
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
-    
     <details class="docnav" open>
       <summary>Documentation menu</summary>
+      
       <nav class="navlist" aria-label="Documentation">
     <h4>Documentation</h4>
     <a href="./">Overview</a>
@@ -107,6 +107,10 @@ process. A process's own settings decide for its calls.</p>
 </ul>
 <p>While scheduled calls are on, both the agent and the dialer are required. When they are off, the choices are
 kept for next time.</p>
+<ul>
+<li><strong>Allow cancel</strong> and <strong>Allow reschedule</strong>: whether agents may cancel or move a scheduled call of their own from
+  the desk's calendar. Both are off until turned on. A process that sets its own uses that instead.</li>
+</ul>
 <h2 id="dispositions">Dispositions</h2>
 <p>The outcomes agents close calls with, in every process that has none of its own. Each has a code, a name, and what
 it means for the record. Only a manager or an administrator can change these. A process's own dispositions are set on
