@@ -551,3 +551,23 @@ footer .spacer { margin-left: auto; }
 .guide-pick { display: block; margin: 4px 0 12px; }
 .guide-pick span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .guide-pick select { -webkit-appearance: none; appearance: none; width: 100%; font: inherit; font-size: 15px; padding: 10px 36px 10px 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f5870' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; border: 1px solid var(--line-strong); border-radius: 10px; background-color: var(--paper); color: var(--ink); cursor: pointer; }
+
+/* Menu icons: one line icon before each top menu item. */
+.top .links a { display: inline-flex; align-items: center; gap: .4rem; }
+.top .links .ico { width: 16px; height: 16px; flex: none; opacity: .8; }
+.top .links a:hover .ico, .top .links a[aria-current] .ico { opacity: 1; }
+
+/* Guides menu: its guides open beneath it on hover or keyboard focus; on a phone they list under it. */
+.top .has-menu { position: relative; display: inline-flex; }
+.top .links .chev { width: 14px; height: 14px; opacity: .7; }
+.top .submenu { display: none; position: absolute; top: 100%; left: -.75rem; min-width: 12rem; padding: .4rem; margin-top: .5rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-sm), 0 12px 32px rgba(21, 18, 28, .12); z-index: 30; flex-direction: column; }
+.top .submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }
+.top .has-menu:hover .submenu, .top .has-menu:focus-within .submenu { display: flex; }
+.top .submenu a { padding: .55rem .75rem; border-radius: 8px; white-space: nowrap; }
+.top .submenu a:hover { background: var(--wash); }
+@media (max-width: 819px) {
+  .top .has-menu { flex-direction: column; align-items: stretch; }
+  .top .has-menu .chev { display: none; }
+  .top .submenu { display: flex; position: static; margin: 0; padding: 0 0 0 1.4rem; border: 0; box-shadow: none; background: none; min-width: 0; }
+}
+.doc table td:first-child { white-space: nowrap; }

@@ -23,12 +23,13 @@
     <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
-        <a href="../#product">Product</a>
-        <a href="desk-guide.html">Guides</a>
-        <a href="./" aria-current="page">Docs</a>
-        <a href="../api/">API</a>
-        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
-        <a href="../#install">Install</a>
+        <a href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Home</a>
+        <a href="../#product"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Product</a>
+        <a href="../#deploy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Deployment</a>
+        <span class="has-menu"><a href="desk-guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H2z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h8z"/></svg>Guides<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><span class="submenu"><a href="desk-guide.html">Agent Desk</a><a href="admin-guide.html">Administration</a></span></span>
+        <a href="./" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Docs</a>
+        <a href="../api/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a3 3 0 0 1-3 3H13"/></svg>Support</a>
       </div>
       <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
     </nav>
@@ -52,17 +53,17 @@
     <a href="./">Overview</a>
     <h4>Get started</h4>
     <a href="first-server.html">Your first server</a>
-    <h4>Migration</h4>
-    <a href="from-v1.html">Moving a V1 server to V2</a>
     <h4>Run it</h4>
     <a href="multi-site.html">Clusters</a>
-    <a href="backups.html">Backups</a>
+    <a href="server-health.html">Health</a>
     <a href="switches.html">Switches</a>
-    <a href="canary-builds.html">Canary builds</a>
+    <a href="canary-builds.html">Canary</a>
     <h4>Reference</h4>
     <a href="commands.html" aria-current="page">Commands</a>
     <a href="topics.html">Help topics</a>
     <a href="roles.html">Roles</a>
+    <h4>Migration</h4>
+    <a href="from-v1.html">V1 → V2</a>
       </nav>
     </details>
   </aside>
@@ -71,7 +72,7 @@
 <p>Every <code>xema</code> command, 492 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
-<p>Put <span class="xema">X<span class="e">e</span>MA</span> on a server, join it to a cluster, and keep it current.</p>
+<p>Put XEMA on a server, join it to a cluster, and keep it current.</p>
 <h3 id="init"><code>init</code></h3>
 <pre><code>xema init
 </code></pre>
@@ -138,7 +139,7 @@
 <h3 id="update"><code>update</code></h3>
 <pre><code>xema update
 </code></pre>
-<p>Replace the xema command itself with the channel's, newer or older, within its own version; another version is <code>xema migrate</code>, and <span class="xema">X<span class="e">e</span>MA</span>'s components are <code>xema upgrade</code>. <code>xema channel set</code> changes the channel.</p>
+<p>Replace the xema command itself with the channel's, newer or older, within its own version; another version is <code>xema migrate</code>, and XEMA's components are <code>xema upgrade</code>. <code>xema channel set</code> changes the channel.</p>
 <ul>
 <li><code>--dry-run</code>: Say which version it would replace the command with, and change nothing.</li>
 </ul>
@@ -314,7 +315,7 @@
 <h3 id="status"><code>status</code></h3>
 <pre><code>xema status
 </code></pre>
-<p>Show the status of the infra and <span class="xema">X<span class="e">e</span>MA</span> services (state, start time, CPU, memory).</p>
+<p>Show the status of the infra and XEMA services (state, start time, CPU, memory).</p>
 <ul>
 <li><code>--json</code>: Emit machine-readable JSON instead of the tables — this is what the Manager serves to the dashboard.</li>
 </ul>
@@ -479,7 +480,7 @@
 </code></pre>
 <p>Restart services: <code>xema node restart bff --node mini4</code>. Calls a restarted service carries drop.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every <span class="xema">X<span class="e">e</span>MA</span> service, asked first.</li>
+<li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every XEMA service, asked first.</li>
 </ul>
 <h3 id="node-service-add"><code>node service add</code></h3>
 <pre><code>xema node service add &lt;role&gt;
@@ -505,14 +506,14 @@
 </code></pre>
 <p>Start services: <code>xema node start bff</code>, or <code>--node mini4</code> for another node's.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every <span class="xema">X<span class="e">e</span>MA</span> service.</li>
+<li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every XEMA service.</li>
 </ul>
 <h3 id="node-stop"><code>node stop</code></h3>
 <pre><code>xema node stop [&lt;words&gt;…]
 </code></pre>
 <p>Stop services: <code>xema node stop dialer --node mini4</code>. Calls a stopped service carries drop.</p>
 <ul>
-<li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every <span class="xema">X<span class="e">e</span>MA</span> service, asked first.</li>
+<li><code>[&lt;words&gt;…]</code>: The services, <code>--node</code> with a node's name, and <code>--yes</code>. None named, here: every XEMA service, asked first.</li>
 </ul>
 <h3 id="node-sync"><code>node sync</code></h3>
 <pre><code>xema node sync
@@ -537,7 +538,7 @@
 <ul>
 <li><code>--dry-run</code>: Print what would be written and write nothing.</li>
 <li><code>--yes</code>: Don't ask. Required when there is nobody to answer.</li>
-<li><code>--restart</code>: Restart this node's <span class="xema">X<span class="e">e</span>MA</span> services afterwards. Drops any calls it is carrying.</li>
+<li><code>--restart</code>: Restart this node's XEMA services afterwards. Drops any calls it is carrying.</li>
 <li><code>--database &lt;database&gt;</code>: Read the cluster from the database at this address rather than the one this node's settings name: the main one, found by this node's agent when its own stopped being it.</li>
 <li><code>--automatic</code>: Run by xema-host, with nobody there to confirm a firewall change: one that passes its check is kept at once.</li>
 </ul>
@@ -760,11 +761,11 @@
 <h3 id="broker-queues"><code>broker queues</code></h3>
 <pre><code>xema broker queues
 </code></pre>
-<p>Show <span class="xema">X<span class="e">e</span>MA</span>'s queues on this broker, with the type each one currently has.</p>
+<p>Show XEMA's queues on this broker, with the type each one currently has.</p>
 <h3 id="broker-queues-migrate"><code>broker queues migrate</code></h3>
 <pre><code>xema broker queues migrate
 </code></pre>
-<p>Move <span class="xema">X<span class="e">e</span>MA</span>'s classic queues to quorum, so they survive a broker node going away.</p>
+<p>Move XEMA's classic queues to quorum, so they survive a broker node going away.</p>
 <ul>
 <li><code>--yes</code>: Don't ask. Required when there's nobody to answer.</li>
 <li><code>--dry-run</code>: Print what would be deleted, and delete nothing.</li>
@@ -845,7 +846,7 @@
 <h3 id="dns-entry-remove"><code>dns entry remove</code></h3>
 <pre><code>xema dns entry remove &lt;what&gt;
 </code></pre>
-<p>Stop answering a name, or every name of an address: <code>xema dns entry remove lb.site.local</code>, or <code>xema dns entry remove 10.0.0.5</code>. Only entries <span class="xema">X<span class="e">e</span>MA</span> wrote can be removed; the machine's own lines are kept.</p>
+<p>Stop answering a name, or every name of an address: <code>xema dns entry remove lb.site.local</code>, or <code>xema dns entry remove 10.0.0.5</code>. Only entries XEMA wrote can be removed; the machine's own lines are kept.</p>
 <ul>
 <li><code>&lt;what&gt;</code>: An address, or a name.</li>
 </ul>
@@ -1056,7 +1057,7 @@
 <h3 id="network-yaml"><code>network yaml</code></h3>
 <pre><code>xema network yaml
 </code></pre>
-<p>The files <span class="xema">X<span class="e">e</span>MA</span> writes, one per interface, as applied and as staged: <code>xema network yaml</code>.</p>
+<p>The files XEMA writes, one per interface, as applied and as staged: <code>xema network yaml</code>.</p>
 <p>What it is: <a href="topic-virtual-ip.html">virtual-ip</a></p>
 <h3 id="virtual-ip"><code>virtual-ip</code></h3>
 <pre><code>xema virtual-ip
@@ -1142,34 +1143,34 @@
 <li><code>--agent &lt;agent&gt;</code></li>
 </ul>
 <h2 id="running-services">Running services</h2>
-<p>Start and stop <span class="xema">X<span class="e">e</span>MA</span>'s services, and read what they log.</p>
+<p>Start and stop XEMA's services, and read what they log.</p>
 <h3 id="start"><code>start</code></h3>
 <pre><code>xema start [&lt;service&gt;…]
 </code></pre>
-<p>Start services. With none named, every <span class="xema">X<span class="e">e</span>MA</span> service on this node; starting drops no call, so nothing is asked.</p>
+<p>Start services. With none named, every XEMA service on this node; starting drops no call, so nothing is asked.</p>
 <ul>
-<li><code>[&lt;service&gt;…]</code>: Services (manager, xema-manager, redis) or a group (infra, all). None: every <span class="xema">X<span class="e">e</span>MA</span> service.</li>
+<li><code>[&lt;service&gt;…]</code>: Services (manager, xema-manager, redis) or a group (infra, all). None: every XEMA service.</li>
 </ul>
 <h3 id="stop"><code>stop</code></h3>
 <pre><code>xema stop [&lt;service&gt;…]
 </code></pre>
-<p>Stop services. With none named, every <span class="xema">X<span class="e">e</span>MA</span> service on this node, after asking: the calls they carry drop.</p>
+<p>Stop services. With none named, every XEMA service on this node, after asking: the calls they carry drop.</p>
 <ul>
-<li><code>[&lt;service&gt;…]</code>: Services (manager, xema-manager, redis) or a group (infra, all). None: every <span class="xema">X<span class="e">e</span>MA</span> service.</li>
-<li><code>--yes</code>: Do not ask before stopping every <span class="xema">X<span class="e">e</span>MA</span> service.</li>
+<li><code>[&lt;service&gt;…]</code>: Services (manager, xema-manager, redis) or a group (infra, all). None: every XEMA service.</li>
+<li><code>--yes</code>: Do not ask before stopping every XEMA service.</li>
 </ul>
 <h3 id="restart"><code>restart</code></h3>
 <pre><code>xema restart [&lt;service&gt;…]
 </code></pre>
-<p>Restart services. With none named, every <span class="xema">X<span class="e">e</span>MA</span> service on this node, after asking: the calls they carry drop.</p>
+<p>Restart services. With none named, every XEMA service on this node, after asking: the calls they carry drop.</p>
 <ul>
-<li><code>[&lt;service&gt;…]</code>: Services (manager, xema-manager, redis) or a group (infra, all). None: every <span class="xema">X<span class="e">e</span>MA</span> service.</li>
-<li><code>--yes</code>: Do not ask before restarting every <span class="xema">X<span class="e">e</span>MA</span> service.</li>
+<li><code>[&lt;service&gt;…]</code>: Services (manager, xema-manager, redis) or a group (infra, all). None: every XEMA service.</li>
+<li><code>--yes</code>: Do not ask before restarting every XEMA service.</li>
 </ul>
 <h3 id="shutdown"><code>shutdown</code></h3>
 <pre><code>xema shutdown
 </code></pre>
-<p>Stop every <span class="xema">X<span class="e">e</span>MA</span> service in order, then power the machine off — or restart it with --reboot.</p>
+<p>Stop every XEMA service in order, then power the machine off — or restart it with --reboot.</p>
 <ul>
 <li><code>--yes</code>: Don't ask. Required when there's nobody to answer.</li>
 <li><code>--reboot</code>: Restart instead of powering off.</li>
@@ -1179,7 +1180,7 @@
 <h3 id="logs"><code>logs</code></h3>
 <pre><code>xema logs [&lt;service&gt;]
 </code></pre>
-<p>Show journal logs for the <span class="xema">X<span class="e">e</span>MA</span> services — a live two-pane browser when run in a terminal.</p>
+<p>Show journal logs for the XEMA services — a live two-pane browser when run in a terminal.</p>
 <ul>
 <li><code>[&lt;service&gt;]</code>: Service to select initially, e.g. manager or xema-manager.</li>
 <li><code>--lines &lt;lines&gt;</code>: -n, Number of recent log lines to load.</li>
@@ -1192,7 +1193,7 @@
 <h3 id="crash-reports"><code>crash-reports</code></h3>
 <pre><code>xema crash-reports
 </code></pre>
-<p>Browse restart reasons and recent errors for each <span class="xema">X<span class="e">e</span>MA</span> service.</p>
+<p>Browse restart reasons and recent errors for each XEMA service.</p>
 <ul>
 <li><code>--lines &lt;lines&gt;</code>: -n, How many recent journal lines to scan per service.</li>
 </ul>
@@ -1270,7 +1271,7 @@
 </code></pre>
 <p>What this server's updates wait on: <code>xema host-updates status</code>.</p>
 <ul>
-<li><code>--json</code>: Print it as JSON for Host to read (<span class="xema">X<span class="e">e</span>MA</span>'s server updates screen): the waiting packages, the services waiting for a restart, live calls, the next run, a run under way and the last one's result.</li>
+<li><code>--json</code>: Print it as JSON for Host to read (XEMA's server updates screen): the waiting packages, the services waiting for a restart, live calls, the next run, a run under way and the last one's result.</li>
 </ul>
 <h2 id="backups-and-data">Backups and data</h2>
 <p>Backups, the databases, call records, and what comes across from V1.</p>
@@ -1351,7 +1352,7 @@
 <p>Record how this server reaches its database, check that it works, and set up the schema.</p>
 <ul>
 <li><code>--server &lt;server&gt;</code>: The database host. <code>localhost</code> for the ordinary single server.</li>
-<li><code>--user &lt;user&gt;</code>: The MariaDB user <span class="xema">X<span class="e">e</span>MA</span> connects as.</li>
+<li><code>--user &lt;user&gt;</code>: The MariaDB user XEMA connects as.</li>
 <li><code>--password-stdin</code>: Read the user's password from the first line of standard input rather than asking for it. It is never taken as an argument, which would land in shell history and <code>ps</code>.</li>
 <li><code>--provision</code>: Create the user first, with a password nobody has to choose or remember. Logs in to MariaDB as whoever is running the command, so it needs a login that may create users.</li>
 <li><code>--trusted-user</code>: Log in to MariaDB as root instead of as yourself. Needed when your own Linux login has no rights to create a user; run the whole command under <code>sudo</code> for it to work.</li>
@@ -1364,14 +1365,14 @@
 <h3 id="database-replication-setup"><code>database replication setup</code></h3>
 <pre><code>xema database replication setup
 </code></pre>
-<p>Set this node's MariaDB up for replication as <span class="xema">X<span class="e">e</span>MA</span> wants it, as <code>database replication status</code> shows. Restarts MariaDB when its settings file changes; nothing else does.</p>
+<p>Set this node's MariaDB up for replication as XEMA wants it, as <code>database replication status</code> shows. Restarts MariaDB when its settings file changes; nothing else does.</p>
 <ul>
 <li><code>--yes</code>: Do not ask before restarting MariaDB.</li>
 </ul>
 <h3 id="database-replication-status"><code>database replication status</code></h3>
 <pre><code>xema database replication status
 </code></pre>
-<p>Show this node's replication settings next to what <span class="xema">X<span class="e">e</span>MA</span> wants. Changes nothing. Exits 1 when any differs.</p>
+<p>Show this node's replication settings next to what XEMA wants. Changes nothing. Exits 1 when any differs.</p>
 <h3 id="database-tables"><code>database tables</code></h3>
 <pre><code>xema database tables
 </code></pre>

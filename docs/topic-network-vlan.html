@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>network-vlan — XEMA docs</title>
+<title>VLANs — XEMA docs</title>
 <meta name="description" content="A VLAN carries several separate networks over one physical cable.">
 <link rel="canonical" href="https://www.xema.in/docs/topic-network-vlan.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
-<meta property="og:title" content="network-vlan — XEMA docs">
+<meta property="og:title" content="VLANs — XEMA docs">
 <meta property="og:description" content="A VLAN carries several separate networks over one physical cable.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,12 +23,13 @@
     <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
-        <a href="../#product">Product</a>
-        <a href="desk-guide.html">Guides</a>
-        <a href="./" aria-current="page">Docs</a>
-        <a href="../api/">API</a>
-        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
-        <a href="../#install">Install</a>
+        <a href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Home</a>
+        <a href="../#product"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Product</a>
+        <a href="../#deploy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Deployment</a>
+        <span class="has-menu"><a href="desk-guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H2z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h8z"/></svg>Guides<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><span class="submenu"><a href="desk-guide.html">Agent Desk</a><a href="admin-guide.html">Administration</a></span></span>
+        <a href="./" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Docs</a>
+        <a href="../api/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a3 3 0 0 1-3 3H13"/></svg>Support</a>
       </div>
       <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
     </nav>
@@ -52,22 +53,22 @@
     <a href="./">Overview</a>
     <h4>Get started</h4>
     <a href="first-server.html">Your first server</a>
-    <h4>Migration</h4>
-    <a href="from-v1.html">Moving a V1 server to V2</a>
     <h4>Run it</h4>
     <a href="multi-site.html">Clusters</a>
-    <a href="backups.html">Backups</a>
+    <a href="server-health.html">Health</a>
     <a href="switches.html">Switches</a>
-    <a href="canary-builds.html">Canary builds</a>
+    <a href="canary-builds.html">Canary</a>
     <h4>Reference</h4>
     <a href="commands.html">Commands</a>
     <a href="topics.html" aria-current="page">Help topics</a>
     <a href="roles.html">Roles</a>
+    <h4>Migration</h4>
+    <a href="from-v1.html">V1 → V2</a>
       </nav>
     </details>
   </aside>
   <article class="prose">
-<h1 id="network-vlan">network-vlan</h1>
+<h1 id="vlans">VLANs</h1>
 <p>A VLAN carries several separate networks over one physical cable. The switch tags each network with a number,
 and the server treats each tag as a separate interface with its own address.</p>
 <h2 id="required-information">Required information</h2>

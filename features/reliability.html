@@ -23,13 +23,13 @@
     <a class="brand" href="../"><picture><source srcset="../assets/mark-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/mark.svg" alt="" width="24" height="26"></picture><span class="word" role="img" aria-label="XEMA">X<span class="e">e</span>MA</span></a>
     <nav aria-label="Main">
       <div class="links" id="links">
-        <a href="../#product" aria-current="page">Product</a>
-        <a href="../#deploy">Deployment</a>
-        <a href="../docs/desk-guide.html">Guides</a>
-        <a href="../docs/">Docs</a>
-        <a href="../api/">API</a>
-        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
-        <a href="../#install">Install</a>
+        <a href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Home</a>
+        <a href="../#product" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Product</a>
+        <a href="../#deploy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Deployment</a>
+        <span class="has-menu"><a href="../docs/desk-guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H2z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h8z"/></svg>Guides<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><span class="submenu"><a href="../docs/desk-guide.html">Agent Desk</a><a href="../docs/admin-guide.html">Administration</a></span></span>
+        <a href="../docs/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Docs</a>
+        <a href="../api/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>API</a>
+        <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a3 3 0 0 1-3 3H13"/></svg>Support</a>
       </div>
       <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASales@iNukollu.iN/" target="_blank" rel="noopener">Book a demo</a>
     </nav>
@@ -95,11 +95,11 @@
   own once more than half of your servers agree the main is down, after a wait you choose. It is off until you choose that wait. If
   the old main can still be reached it is shut off first, and needing more than half of them to agree guards against ending up
   with two. A standby at your recovery site waits for your word.</li>
-<li><strong>Daily backups you schedule.</strong> Every database and <span class="xema">X<span class="e">e</span>MA</span>'s settings, keeping your last 1 to 365 backups, plus one
+<li><strong>Daily backups you schedule.</strong> Every database and XEMA's settings, keeping your last 1 to 365 backups, plus one
   whenever you ask. Backups stay on the server that made them, so copy them off it for safekeeping.</li>
 </ul>
 <h2 id="repairs-itself-before-you-notice">Repairs itself before you notice</h2>
-<p><span class="xema">X<span class="e">e</span>MA</span> watches its own services and restarts any that stop. If it loses touch with the phone system, it asks again,
+<p>XEMA watches its own services and restarts any that stop. If it loses touch with the phone system, it asks again,
 then reloads its settings, and only restarts it as a last resort, at most once every fifteen minutes. If three
 restarts do not help, it stops and leaves it to a person rather than restarting in a loop.</p>
 <h2 id="on-your-own-servers">On your own servers</h2>
@@ -109,7 +109,7 @@ needs them elsewhere, such as an AI voice provider or calls between your sites.<
 <h2 id="read-more">Read more</h2>
 <ul>
 <li><a href="../docs/multi-site.html">Clusters</a>: adding servers to one contact centre.</li>
-<li><a href="../docs/backups.html">Backups</a>: scheduling them and what they hold.</li>
+<li><a href="../docs/admin-guide-backups.html">Backups</a>: scheduling them and what they hold.</li>
 <li><a href="../docs/roles.html">Roles</a>: what each server can run.</li>
 </ul>
     </article>
