@@ -134,6 +134,38 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   <code>rules</code> under Prometheus' configuration folder. Each rule file is checked before Prometheus starts, and one it
   refuses stops the install, naming the file and line.</li>
 </ul>
+<h2 id="sending-to-it">Sending to it</h2>
+<ul>
+<li>The services and the other servers send to the stack through its server's own web server, on the port the site
+  already serves. Under <code>/telemetry/otlp/</code> the services send logs, traces and metrics. Under <code>/telemetry/nodes/</code> each
+  server sends its own metrics. The install writes both routes, checks the web server's settings, and reloads it. No
+  other port is opened.</li>
+<li>Every server runs an agent that reads that server's own metrics, such as node exporter's on <code>127.0.0.1:9100</code>, and
+  sends them to the stack. Run <code>xema telemetry install</code> on each server: on the stack's server it installs the stack and
+  the agent, and on every other server only the agent. The agent checks the stack's server by its cluster address,
+  against the certificates the cluster's servers trust, and keeps what it could not send on disk until it can.</li>
+<li>The <strong>NodeAgent</strong> section sets how the agent runs: <strong>UserName</strong>, <strong>GroupName</strong>, <strong>ConfigDirectory</strong>,
+  <strong>DataDirectory</strong>, <strong>BindAddress</strong> (a loopback address), <strong>HealthCheckPort</strong>, <strong>TelemetryPort</strong>,
+  <strong>TelemetryScrapeInterval</strong>, <strong>ScrapeJobs</strong>, <strong>QueueMaxBytes</strong> and <strong>MemoryMaxBytes</strong>. The install sets the server's
+  name, the site, where it sends and its tokens, so setting those is refused.</li>
+<li>The install writes <code>/etc/xema/telemetry-token.yaml</code> on each server: where the stack is, the services' token, and the
+  stack's web server certificate, which the services trust and no other. Only the services can read it.</li>
+<li>The <strong>Services</strong> section says what the services send, with no default: <strong>Logs</strong>, <strong>Traces</strong>, <strong>Metrics</strong> and
+  <strong>Events</strong>, each <code>true</code> or <code>false</code>; <strong>ExportTimeout</strong>, how long one send may take (such as <code>00:00:10</code>); and
+  <strong>ExportInterval</strong>, how often they send (such as <code>00:00:05</code>). Set it on every server.</li>
+<li>The Collector checks a token on every send. The services share one token. Each server has its own, made from a
+  key that xema keeps for the cluster. The key is never written to a file on any server: only the tokens are.</li>
+<li>The install lists every enabled server's token for the Collector. A server that is disabled or removed is shut out
+  the next time the install runs, when its line leaves that list.</li>
+<li>A server's token cannot be changed on its own. A token that leaks stays good until its server is removed or the
+  cluster's key is changed with <code>xema cluster secret set telemetry-node-key --generate</code>. After the key changes, each
+  server's token changes at its next install.</li>
+<li>The stack raises an alert, <strong>NodeStoppedSending</strong>, for any server that has stopped sending, whatever the cause. XEMA
+  Manager shows it. The <strong>NodeQuietAlert</strong> section sets when it fires, with no default: <strong>QuietPeriod</strong> is how long a
+  server may send nothing (such as <code>00:05:00</code>), <strong>LookBack</strong> is how far back a server counts as one that should be
+  sending (such as <code>01:00:00</code>, longer than QuietPeriod), and <strong>Severity</strong> is the alert's level (such as <code>warning</code>).
+  <strong>Sites</strong> can give a site its own <strong>QuietPeriod</strong> and <strong>LookBack</strong>, by <strong>Site</strong> name, and can be left out.</li>
+</ul>
 <h2 id="certificates">Certificates</h2>
 <ul>
 <li>xema makes the stack's certificates. It keeps a certificate authority for the stack on this server, and gives each
@@ -167,7 +199,7 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
       <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </section>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#installing-it">Installing it</a><a href="#asking-it">Asking it</a><a href="#settings">Settings</a><a href="#certificates">Certificates</a><a href="#passwords">Passwords</a><a href="#how-to">How to</a><a href="#commands">Commands</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#installing-it">Installing it</a><a href="#asking-it">Asking it</a><a href="#settings">Settings</a><a href="#sending-to-it">Sending to it</a><a href="#certificates">Certificates</a><a href="#passwords">Passwords</a><a href="#how-to">How to</a><a href="#commands">Commands</a></nav>
 </main>
 <footer>
   <div class="wrap row">

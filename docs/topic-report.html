@@ -130,20 +130,49 @@ answers without opening it.</p>
   the SQL without running it.</li>
 </ul>
 <h2 id="built-reports">Built reports</h2>
-<p>A built report counts calls without SQL. Choose what it counts (interactions, calls or agent calls) and the
-columns to group by, such as a queue, a disposition or a value set by a flow. Each group becomes a row with
-the figures available for that source, such as calls answered or average handling time.</p>
-<p>A queue, agent, process, trunk, dialer or flow is shown by its name. An agent is shown by name and user name, as in
-the standard reports. Beside each agent column is <strong>AgentId.TeamId</strong>, the agent's team, which you can group, filter
-or list by. It is the team the agent is in now, so past calls count under the agent's team today.</p>
-<p>With no columns to group by, the report lists every row. It shows every column, unless you add the columns you
-want under <strong>Columns</strong>. They are shown in the order you choose, and each can have its own heading. Some columns,
-such as long texts, can only be shown in a list, not grouped or filtered by.</p>
-<p>A filter keeps only the rows where the column has the given value, as shown in the report. Choose a queue, agent,
-process, team, trunk, dialer or flow by name: the list shows those your own calls had in the last 30 days, the most common first, with how many
-calls each had. For a text, the values your calls had are suggested as you type. A number can also be
-compared: above, at least, below or at most a value. A date can be compared too: after, on or after, before, or on
-or before a day.</p>
+<p>You build a report by typing its fields, with no SQL. First give it a name, and a group if you like. The report
+then takes the whole window. Type a field's name into a <strong>+ Field</strong> cell,
+as <strong>Table.Field</strong>, and pick it from the list that appears. The one across the top adds a column; the one at the
+bottom, under the rows, adds a row, and another there groups within it. Part of the name is enough: "agent na" finds
+<strong>Agent.Name</strong>, and "talk" finds <strong>Call.TalkTime</strong> and <strong>AgentCall.TalkTime</strong>. Every table is offered:
+Call, AgentCall, Interaction, Agent, Team, Queue, Process, Trunk, Dialer and Flow.</p>
+<ul>
+<li><strong>Rows</strong>, the cells on the left, are what the report counts by. Each different value gets its own row.</li>
+<li><strong>Columns</strong>, the cells across the top, are what each row shows. A number can be summed or averaged, or its
+  smallest or largest shown. Anything else is counted.</li>
+<li>With no rows, the report lists the records one by one, with the columns you typed.</li>
+<li>With two rows or more, tick <strong>Rows in one column</strong> to show them as steps in one column, each level under the one
+  before, as in a spreadsheet's compact pivot.</li>
+<li><strong>Each header has a settings button.</strong> It opens a box where you can change the field, give a column its own label,
+  choose how a column is totalled, and set a filter. For a name, such as a queue, agent or team, tick the values to
+  keep; search narrows the list, which comes from your own calls in the last 30 days. A number or a day is a value, or
+  is above, at least, below or at most it.</li>
+<li>A column shows its total after its name, such as "Call.TalkTime · Sum", and its filter under it. A column with a
+  label shows only the label, while you build and in the report. Point at it to see its field, total and filter.</li>
+<li><strong>To keep only rows whose total passes,</strong> open a column's settings and fill in <strong>Keep rows whose total is</strong>, such
+  as a count of at least 10. It applies once the rows are totalled, so it leaves out whole rows: teams that took
+  fewer than 10 calls, say. It needs a row field to total by, and shows under the column and at the end of the line
+  over the report.</li>
+<li><strong>To filter by a field the report does not show,</strong> click <strong>+ Filter</strong> over the report and pick the field, such as
+  keeping only the Sales queue's calls without a Queue column.</li>
+<li>Over the report, a line shows how its tables join, from the first row's table out to the calls counted, with each
+  filter where its table joins in, such as "Team.Id = Agent.TeamId · Agent.Id = Call.AgentId · Call.QueueId = Queue.Id
+  · Queue.Name: Sales". Click a filter there to change or remove it.</li>
+</ul>
+<p>The report fills in as you type, over today, yesterday or the last 7 days, picked in the line over it where the calls
+join in, by when each call arrived (Call.Timestamp). Those days are only for building: a saved report takes its days from whoever runs it. It counts only what you may see. A list
+shows its first 50 records, and a grouped report its first 50 rows.</p>
+<p>XEMA joins the tables for you. A call reaches its queue, agent, process, trunk, dialer and flow, and the
+interaction it is part of. An agent call reaches its call, and an agent reaches their team. A report counts the
+finest record you name: agent calls if you name an <strong>AgentCall</strong> field, otherwise calls if you name a <strong>Call</strong> field
+or one only a call has, such as a queue, otherwise interactions. So a report can count calls or agent calls by an
+interaction's disposition, and every call in the interaction counts. An agent's team is the team they are in now, so
+past calls count under the agent's team today.</p>
+<p>A report that names no call, agent call or interaction field counts what is set up instead. <strong>Agent.Name</strong> alone lists
+your agents, not their calls. <strong>Team.Name</strong> as a row with <strong>Agent.Name</strong> as a column counts the agents in each team.
+Queues with <strong>Process.Name</strong> as a row can total a queue's targets by process. An agent reaches their team, and any
+record reaches its process. Agents and queues are not linked in setup, so a report naming both needs a <strong>Call</strong> field,
+and then it counts the calls between them. You see the agents, teams and queues in the processes you reach.</p>
 <p>You can build reports in Data Portal, under <strong>Build a report</strong>, as well as here. You own a built report, and only
 you can edit it: open it in Data Portal and choose <strong>Edit</strong>. It counts calls in the processes you own, or all
 calls if your role covers every process. Share it from the reports list or in Data Portal.</p>
