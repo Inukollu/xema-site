@@ -95,7 +95,9 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
 <li>The section holds <strong>Retention</strong>, how long logs and traces are kept, and one part for each service:
   <strong>Collector</strong>, <strong>Prometheus</strong>, <strong>Jaeger</strong> and <strong>OpenSearch</strong>. Each part names the server's host name, the address
   and ports it listens on, and the most memory it may use.</li>
-<li><strong>Prometheus.BindAddress</strong> is <code>127.0.0.1</code>: Prometheus listens only on the server itself, without a certificate.
+<li><strong>Prometheus.BindAddress</strong> is <code>127.0.0.1</code>: Prometheus listens only on the server itself, without a certificate.</li>
+<li><strong>Jaeger.BindAddress</strong> is <code>127.0.0.1</code> or <code>::1</code>: Jaeger listens only on the server itself, without a certificate.
+  Any other address is refused, because nothing asks for a sign-in in front of it.
   Any other address is refused. <strong>Prometheus.Port</strong> can be left out, and is 9090 when it is.</li>
 <li><strong>Prometheus.ExternalUrl</strong> can be left out, and is <code>http://127.0.0.1:9090/</code> when it is. Prometheus is not reachable
   from the network, so any other address is refused.</li>
@@ -155,8 +157,9 @@ takes everything in and passes it on. Each site has one Prometheus.</p>
   <strong>ExportInterval</strong>, how often they send (such as <code>00:00:05</code>). Set it on every server.</li>
 <li>The Collector checks a token on every send. The services share one token. Each server has its own, made from a
   key that xema keeps for the cluster. The key is never written to a file on any server: only the tokens are.</li>
-<li>The install lists every enabled server's token for the Collector. A server that is disabled or removed is shut out
-  the next time the install runs, when its line leaves that list.</li>
+<li>The install lists every enabled server's token for the Collector. A server that is disabled or removed drops off
+  that list the next time the install runs, so it stops sending by mistake. The list is not a lock: every server reads
+  the cluster's settings, so a server that still reaches them can work out another server's token.</li>
 <li>A server's token cannot be changed on its own. A token that leaks stays good until its server is removed or the
   cluster's key is changed with <code>xema cluster secret set telemetry-node-key --generate</code>. After the key changes, each
   server's token changes at its next install.</li>
