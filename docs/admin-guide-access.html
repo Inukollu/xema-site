@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Let someone manage — XEMA docs</title>
-<meta name="description" content="Each person gets the apps they may open, and a role for what they may do in them.">
+<title>Give someone access — XEMA docs</title>
+<meta name="description" content="What a person can do depends on two things: the apps they may open, and the role that decides">
 <link rel="canonical" href="https://www.xema.in/docs/admin-guide-access.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
-<meta property="og:title" content="Let someone manage — XEMA docs">
-<meta property="og:description" content="Each person gets the apps they may open, and a role for what they may do in them.">
+<meta property="og:title" content="Give someone access — XEMA docs">
+<meta property="og:description" content="What a person can do depends on two things: the apps they may open, and the role that decides">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -40,20 +40,21 @@
 </header>
 <main class="wrap doc has-toc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html" aria-current="page">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html" aria-current="page">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -61,37 +62,73 @@
     </details>
   </aside>
   <article class="prose">
-<h1 id="let-someone-manage">Let someone manage</h1>
-<p>Each person gets the apps they may open, and a role for what they may do in them.</p>
-<h2 id="open-an-app">Open an app</h2>
-<pre><code>xema access app grant asha admin-ui
-</code></pre>
-<p>The apps are <code>agent-ui</code> (the agent desk), <code>live-view</code>, <code>data-portal</code>, <code>admin-ui</code> (XEMA Manager),
-<code>process-owner</code> and <code>tone</code>. <code>--reserved</code> keeps a licence for them.</p>
+<h1 id="give-someone-access">Give someone access</h1>
+<p>What a person can do depends on two things: the <strong>apps</strong> they may open, and the <strong>role</strong> that decides
+what they can do inside them.</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Name in commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent desk</td>
+<td><code>agent-ui</code></td>
+</tr>
+<tr>
+<td>Live View</td>
+<td><code>live-view</code></td>
+</tr>
+<tr>
+<td>Data Portal</td>
+<td><code>data-portal</code></td>
+</tr>
+<tr>
+<td>XEMA Manager</td>
+<td><code>admin-ui</code></td>
+</tr>
+<tr>
+<td>Process Owner</td>
+<td><code>process-owner</code></td>
+</tr>
+<tr>
+<td>Tone</td>
+<td><code>tone</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="a-manager">A manager</h2>
-<p>A manager opens XEMA Manager and has the Admin role:</p>
+<p>A manager runs the centre in XEMA Manager. Give them the app and the Admin role:</p>
 <pre><code>xema access app grant asha admin-ui
 xema agent set asha --add-role Admin
 </code></pre>
-<h2 id="a-process-owner-or-qa">A process owner, or QA</h2>
-<p>A process owner looks after one process. QA reviews its calls:</p>
+<h2 id="a-process-owner">A process owner</h2>
+<p>A process owner looks after one process, such as Renewals, in the Process Owner app:</p>
 <pre><code>xema process owner add Renewals asha
 xema access app grant asha process-owner
-xema process owner add Renewals meera --qa
+</code></pre>
+<h2 id="a-quality-analyst">A quality analyst</h2>
+<p>A quality analyst reviews a process's calls, also in the Process Owner app:</p>
+<pre><code>xema process owner add Renewals meera --qa
 xema access app grant meera process-owner
 </code></pre>
-<h2 id="something-narrower">Something narrower</h2>
-<p>Give someone chosen permissions at one queue, and check what they hold:</p>
-<pre><code>xema access grant ops_lead queue SALES_Q queues.view,queues.live,queues.listen
-xema access list ops_lead
+<h2 id="access-to-a-single-queue">Access to a single queue</h2>
+<p>For a narrower job, give chosen permissions at one queue. This lets a person see the Sales queue,
+watch it live and listen to its calls, and nothing more:</p>
+<pre><code>xema access grant ravi queue Sales queues.view,queues.live,queues.listen
 </code></pre>
-<p>The <a href="roles.html">Roles</a> pages list what each role can do.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<p><code>xema access list asha</code> shows everything a person holds.</p>
+<p>The <a href="roles.html">Roles</a> pages describe each role in full. Add <code>--reserved</code> when granting an app to
+keep a licence for that person.</p>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </aside>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#open-an-app">Open an app</a><a href="#a-manager">A manager</a><a href="#a-process-owner-or-qa">A process owner, or QA</a><a href="#something-narrower">Something narrower</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#a-manager">A manager</a><a href="#a-process-owner">A process owner</a><a href="#a-quality-analyst">A quality analyst</a><a href="#access-to-a-single-queue">Access to a single queue</a><a href="#check-it-worked">Check it worked</a></nav>
 </main>
 <footer>
   <div class="wrap row">

@@ -40,20 +40,21 @@
 </header>
 <main class="wrap doc has-toc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html" aria-current="page">Virtual IP and remote access</a>
@@ -64,30 +65,28 @@
 <h1 id="virtual-ip-and-remote-access">Virtual IP and remote access</h1>
 <p>A virtual IP is one address that always reaches a working server in your cluster. If the server
 holding it stops, another server takes it over, and agents keep using the same address.</p>
-<h2 id="you-may-not-need-one">You may not need one</h2>
-<p>A virtual IP is optional, and you set it per cluster. Without one, nothing changes: agents open the
-apps at a server's own address or name, wherever they work from.</p>
-<p>A site with a single server gains nothing from a virtual IP, because there is no other server to take
-over. Leave it unset.</p>
-<h2 id="setting-one">Setting one</h2>
+<h2 id="when-to-use-one">When to use one</h2>
+<p>Use a virtual IP when your cluster has two or more servers. Agents then use one address, whichever
+server is running. A cluster with a single server keeps using that server's own address or name.</p>
+<h2 id="set-one-up">Set one up</h2>
 <p>Pick an unused address on the servers' own network, outside the range your router hands out, and a
 router id from 1 to 255 that no other device on that network uses:</p>
 <pre><code>xema virtual-ip set 192.168.1.250 --router-id 51
 </code></pre>
 <p><code>xema virtual-ip</code> shows the address and which server holds it now. <code>xema virtual-ip clear</code> takes it
 away from every server, and clears the Access URL with it.</p>
-<h2 id="what-changes-when-it-is-set">What changes when it is set</h2>
+<h2 id="what-changes-once-its-set">What changes once it's set</h2>
 <p>While the virtual IP answers, each server sends people who open any of its own addresses on to the
 shared one. This applies to page loads of the Agent Desk, Live View, Process Owner and Data Portal.
 Each server checks the virtual IP from itself before sending anyone there.</p>
 <p>If you have set an Access URL, people go there instead of the bare virtual IP.</p>
 <h2 id="agents-who-work-remotely">Agents who work remotely</h2>
-<p>A server sends people on from every one of its addresses, including the ones remote agents use. If
-the virtual IP can't be reached from where a remote agent sits, they would be sent to an address
-they cannot open. Set an <strong>Access URL</strong> that every user can reach:</p>
+<p>Each server sends people on to the virtual IP from every one of its addresses, including those
+remote agents use. Give remote agents an <strong>Access URL</strong> they can reach, and they are sent there
+instead:</p>
 <pre><code>xema setting set network/access-url https://xema.example.com
 </code></pre>
-<p>Remote agents are then sent there instead. The virtual IP's certificate names that address too.</p>
+<p>The virtual IP's certificate covers that address too.</p>
 <h2 id="when-a-server-changes">When a server changes</h2>
 <p>When the virtual IP moves to another server, open desks reconnect by themselves. A browser phone
 notices at its next keep-alive, which can take a few seconds.</p>
@@ -96,15 +95,12 @@ notices at its next keep-alive, which can take a few seconds.</p>
 reach it directly. Have two of the servers offer the address to the VPN, so either can carry it.
 With Tailscale, for example, that is a subnet route for the one address (<code>192.168.1.250/32</code>),
 approved once in its admin console.</p>
-<p>Through such a route, XEMA sees the server's address rather than the agent's. The desk's suggested
-desk phone and the "signed in from" on an agent's page are then less exact for those agents; nothing
-is refused.</p>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </aside>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#you-may-not-need-one">You may not need one</a><a href="#setting-one">Setting one</a><a href="#what-changes-when-it-is-set">What changes when it is set</a><a href="#agents-who-work-remotely">Agents who work remotely</a><a href="#when-a-server-changes">When a server changes</a><a href="#routing-the-virtual-ip-over-your-vpn">Routing the virtual IP over your VPN</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#when-to-use-one">When to use one</a><a href="#set-one-up">Set one up</a><a href="#what-changes-once-its-set">What changes once it's set</a><a href="#agents-who-work-remotely">Agents who work remotely</a><a href="#when-a-server-changes">When a server changes</a><a href="#routing-the-virtual-ip-over-your-vpn">Routing the virtual IP over your VPN</a></nav>
 </main>
 <footer>
   <div class="wrap row">

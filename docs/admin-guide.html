@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin guide — XEMA docs</title>
-<meta name="description" content="These pages are for the person who runs a XEMA contact centre: adding agents, setting up queues,">
+<meta name="description" content="This guide is for the people who run a XEMA contact centre.">
 <link rel="canonical" href="https://www.xema.in/docs/admin-guide.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Admin guide — XEMA docs">
-<meta property="og:description" content="These pages are for the person who runs a XEMA contact centre: adding agents, setting up queues,">
+<meta property="og:description" content="This guide is for the people who run a XEMA contact centre.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -38,22 +38,23 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html" aria-current="page">Admin guide</a>
+    <a href="admin-guide.html" aria-current="page">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -62,24 +63,72 @@
   </aside>
   <article class="prose">
 <h1 id="admin-guide">Admin guide</h1>
-<p>These pages are for the person who runs a XEMA contact centre: adding agents, setting up queues,
-sending numbers to them and deciding who sees what. Each page is one task.</p>
-<p>For now, every task is shown with <code>xema</code> commands, run on any server of your cluster. XEMA Manager can
-do most of the same from its pages; pictures of those come later.</p>
-<p>Two things hold for every command here:</p>
+<p>This guide is for the people who run a XEMA contact centre. Each article covers one task, from
+adding an agent to deciding who can see what, and ends with a way to check that it worked.</p>
+<h2 id="before-you-start">Before you start</h2>
 <ul>
-<li>A setting is changed with its name and its value as two words, such as
-  <code>xema setting set privacy/caller-numbers hidden</code>, never <code>name=value</code>.</li>
-<li>Anything that removes something asks you to confirm first, unless you add <code>--yes</code>.</li>
+<li>You need a sign-in on one of your XEMA servers with permission to run <code>xema</code> commands.</li>
+<li>Run setup commands on any server of your cluster; they apply to the whole cluster. Health checks
+  describe the server you run them on.</li>
+<li>XEMA Manager, in your browser, offers most of the same settings on its own pages.</li>
 </ul>
-<p><code>xema --help</code> lists every command, <code>xema help &lt;topic&gt;</code> explains an area, and <code>xema &lt;command&gt; --help</code>
-explains one.</p>
+<h2 id="articles">Articles</h2>
+<table>
+<thead>
+<tr>
+<th>Article</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="admin-guide-add-an-agent.html">Add an agent</a></td>
+<td>A new agent, their skills and their phone</td>
+</tr>
+<tr>
+<td><a href="admin-guide-set-up-a-queue.html">Set up a queue</a></td>
+<td>Which agents take its calls, hold music, recording and wrap-up</td>
+</tr>
+<tr>
+<td><a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a></td>
+<td>Which callers reach which queue, and opening hours</td>
+</tr>
+<tr>
+<td><a href="admin-guide-teams.html">Set up a team</a></td>
+<td>Grouping agents under a team lead</td>
+</tr>
+<tr>
+<td><a href="admin-guide-access.html">Give someone access</a></td>
+<td>Managers, process owners, quality analysts and narrower access</td>
+</tr>
+<tr>
+<td><a href="admin-guide-caller-numbers.html">Hide caller numbers</a></td>
+<td>How much of a caller's number agents see</td>
+</tr>
+<tr>
+<td><a href="admin-guide-server-health.html">Check a server's health</a></td>
+<td>Services, resources and settings on each server</td>
+</tr>
+<tr>
+<td><a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a></td>
+<td>One address for the whole cluster, and agents who work remotely</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>A setting takes its name and its value as two separate words:
+  <code>xema setting set privacy/caller-numbers hidden</code>.</li>
+<li>Commands that remove something ask you to confirm. Add <code>--yes</code> to skip the question in a script.</li>
+<li><code>xema --help</code> lists every command, and <code>xema &lt;command&gt; --help</code> describes one in full.</li>
+<li>The examples use one made-up centre: a <strong>Sales</strong> queue and team, and agents <strong>asha</strong> and <strong>ravi</strong>.</li>
+</ul>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </aside>
   </article>
-  
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#before-you-start">Before you start</a><a href="#articles">Articles</a><a href="#conventions">Conventions</a></nav>
 </main>
 <footer>
   <div class="wrap row">

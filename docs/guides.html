@@ -40,12 +40,13 @@
 </header>
 <main class="wrap doc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="" selected disabled>Choose a guide</option><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html">Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Guides</h4>
     

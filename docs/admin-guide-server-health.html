@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a server's health — XEMA docs</title>
-<meta name="description" content="">
+<meta name="description" content="Check a server when calls misbehave, after an upgrade, or as a routine.">
 <link rel="canonical" href="https://www.xema.in/docs/admin-guide-server-health.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Check a server's health — XEMA docs">
-<meta property="og:description" content="">
+<meta property="og:description" content="Check a server when calls misbehave, after an upgrade, or as a routine.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -40,20 +40,21 @@
 </header>
 <main class="wrap doc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html" aria-current="page">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -62,20 +63,35 @@
   </aside>
   <article class="prose">
 <h1 id="check-a-servers-health">Check a server's health</h1>
-<pre><code>xema status
-</code></pre>
-<p><code>xema status</code> shows each service on this server: whether it runs, since when, and its CPU and memory.
-Add <code>--json</code> to read it in a script.</p>
-<p>More checks:</p>
-<ul>
-<li><code>xema node list</code> asks every server of the cluster what it runs.</li>
-<li><code>xema node services</code> shows what this server should run beside what it does.</li>
-<li><code>xema node check</code> checks this server's files and says how to fix what's wrong.</li>
-<li><code>xema config check</code> lists stored settings that break a rule, and exits with an error if there are any.</li>
-</ul>
-<p>In XEMA Manager, open <strong>Servers</strong> and pick a server. Its page shows <strong>Health, last 24 hours</strong>: CPU,
-memory and each disk, then each service's state, CPU, memory and restarts. Seeing it needs the
-system.view permission.</p>
+<p>Check a server when calls misbehave, after an upgrade, or as a routine. Each check runs on the server
+you're signed in to, unless it says otherwise.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>See every XEMA service on this server: whether it's running, since when, and its CPU and memory.</li>
+</ol>
+<p><code>xema status</code></p>
+<ol start="2">
+<li>See what each server of the cluster runs:</li>
+</ol>
+<p><code>xema node list</code></p>
+<ol start="3">
+<li>Compare what this server should run with what it does:</li>
+</ol>
+<p><code>xema node services</code></p>
+<ol start="4">
+<li>Check this server's own files. Anything wrong comes with the fix:</li>
+</ol>
+<p><code>xema node check</code></p>
+<ol start="5">
+<li>Check the stored settings. Any that break a rule are listed:</li>
+</ol>
+<p><code>xema config check</code></p>
+<p><code>xema status --json</code> gives the same answer for scripts and monitoring. <code>xema config check</code> ends with
+an error when it finds a problem, so a script can act on it.</p>
+<h2 id="in-xema-manager">In XEMA Manager</h2>
+<p>Open <strong>Servers</strong> and pick a server. Its page shows <strong>Health, last 24 hours</strong>: CPU, memory and each
+disk, then each service's state, CPU, memory and restarts. It's available to people whose role
+includes the System view permission.</p>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>

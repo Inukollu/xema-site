@@ -38,22 +38,23 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html" aria-current="page">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -62,35 +63,66 @@
   </aside>
   <article class="prose">
 <h1 id="set-up-a-queue">Set up a queue</h1>
-<p>A queue holds callers until an agent with the right skills is free.</p>
-<pre><code>xema queue add Sales skills=English,Billing moh=Default enableRecording=on
-</code></pre>
-<ul>
-<li><code>skills=</code> decides which agents get the queue's calls: those with these skills.</li>
-<li><code>moh=</code> is the hold music callers hear.</li>
-<li><code>enableRecording=on</code> records the queue's calls.</li>
-</ul>
-<p><code>xema queue fields</code> lists every field a queue has. Change one later with <code>xema queue set</code>:</p>
-<pre><code>xema queue set Sales weight=2 skills=English
-</code></pre>
+<p>A queue holds callers until an agent with the right skills is free. The queue names the skills it
+needs, and every agent with those skills can take its calls.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Create the queue with the skills it needs:</li>
+</ol>
+<p><code>xema queue add Sales skills=English,Billing moh=Default enableRecording=on</code></p>
+<ol start="2">
+<li>Set how long agents have to wrap up each call, and close the wrap-up for them when that time runs
+   out:</li>
+</ol>
+<p><code>xema queue set Sales enableMdtTarget=on mdtTarget=60 enableAutoDispose=on</code></p>
+<h2 id="settings-used-here">Settings used here</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skills</code></td>
+<td>Agents with these skills take the queue's calls</td>
+</tr>
+<tr>
+<td><code>moh</code></td>
+<td>The hold music callers hear (see below)</td>
+</tr>
+<tr>
+<td><code>enableRecording</code></td>
+<td><code>on</code> records the queue's calls</td>
+</tr>
+<tr>
+<td><code>enableMdtTarget</code>, <code>mdtTarget</code></td>
+<td>Turns on a wrap-up time limit, in seconds</td>
+</tr>
+<tr>
+<td><code>enableAutoDispose</code></td>
+<td><code>on</code> closes the wrap-up when the limit runs out</td>
+</tr>
+</tbody>
+</table>
+<p><code>xema queue fields</code> lists every setting a queue has, and <code>xema queue set</code> changes any of them.</p>
+<p>A process decides whether its queues may close wrap-up by themselves. With
+<code>xema process set Renewals allowAutoDispose=off</code>, the queues in Renewals leave wrap-up to the agent,
+and each keeps its own wrap-up time.</p>
 <h2 id="hold-music">Hold music</h2>
-<p>Hold music comes in classes. Make one and add tracks to it:</p>
+<p>Hold music is kept in named collections. Create one and add tracks to it:</p>
 <pre><code>xema music add Default description=&quot;Hold music&quot;
 xema music track add Default calm.mp3
 </code></pre>
-<h2 id="wrap-up">Wrap-up</h2>
-<p>Give agents a set time to wrap up a call, then close it for them:</p>
-<pre><code>xema queue set Sales enableMdtTarget=on mdtTarget=60 enableAutoDispose=on
-</code></pre>
-<p><code>mdtTarget</code> is the wrap-up time in seconds. <code>enableAutoDispose=on</code> closes the wrap-up when that time
-runs out, and needs <code>enableMdtTarget=on</code>. A process that doesn't allow closing calls by itself
-overrides the queue until it does.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<p><code>xema queue show Sales</code> shows the queue and its settings.</p>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </aside>
   </article>
-  
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#steps">Steps</a><a href="#settings-used-here">Settings used here</a><a href="#hold-music">Hold music</a><a href="#check-it-worked">Check it worked</a></nav>
 </main>
 <footer>
   <div class="wrap row">

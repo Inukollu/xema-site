@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teams and team leads — XEMA docs</title>
-<meta name="description" content="A team groups agents, and its team lead looks after them.">
+<title>Set up a team — XEMA docs</title>
+<meta name="description" content="A team groups agents under one or more team leads, who look after them during the shift.">
 <link rel="canonical" href="https://www.xema.in/docs/admin-guide-teams.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
-<meta property="og:title" content="Teams and team leads — XEMA docs">
-<meta property="og:description" content="A team groups agents, and its team lead looks after them.">
+<meta property="og:title" content="Set up a team — XEMA docs">
+<meta property="og:description" content="A team groups agents under one or more team leads, who look after them during the shift.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -38,22 +38,23 @@
     </button>
   </div>
 </header>
-<main class="wrap doc" id="main">
+<main class="wrap doc has-toc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html" aria-current="page">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html" aria-current="page">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -61,24 +62,29 @@
     </details>
   </aside>
   <article class="prose">
-<h1 id="make-a-team-and-give-it-a-team-lead">Make a team and give it a team lead</h1>
-<p>A team groups agents, and its team lead looks after them.</p>
-<pre><code>xema team add Sales description=&quot;Inbound sales&quot; tlUserName=asha
-</code></pre>
-<p>Put agents in the team:</p>
-<pre><code>xema agent set ravi --team Sales
-</code></pre>
-<p>Add or take away a team lead later:</p>
-<pre><code>xema team set Sales --add-lead asha --remove-lead ravi
-</code></pre>
-<p><code>xema team show Sales</code> shows the team, who leads it and how many agents it has. <code>xema agent list</code>
+<h1 id="set-up-a-team">Set up a team</h1>
+<p>A team groups agents under one or more <strong>team leads</strong>, who look after them during the shift.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Create the team and name its team lead:</li>
+</ol>
+<p><code>xema team add Sales description="Inbound sales" tlUserName=asha</code></p>
+<ol start="2">
+<li>Put agents in the team:</li>
+</ol>
+<p><code>xema agent set ravi --team Sales</code></p>
+<h2 id="check-it-worked">Check it worked</h2>
+<p><code>xema team show Sales</code> shows the team, its team leads and how many agents it has. <code>xema agent list</code>
 shows each agent with their team.</p>
+<h2 id="change-the-team-leads">Change the team leads</h2>
+<pre><code>xema team set Sales --add-lead ravi --remove-lead asha
+</code></pre>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </aside>
   </article>
-  
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#steps">Steps</a><a href="#check-it-worked">Check it worked</a><a href="#change-the-team-leads">Change the team leads</a></nav>
 </main>
 <footer>
   <div class="wrap row">

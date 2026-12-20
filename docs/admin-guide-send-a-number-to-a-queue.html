@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Send a number to a queue — XEMA docs</title>
-<meta name="description" content="A phone number doesn't point at a queue directly.">
+<title>Send a phone number to a queue — XEMA docs</title>
+<meta name="description" content="Each phone number starts a flow: the steps a caller goes through, such as a greeting, a menu,">
 <link rel="canonical" href="https://www.xema.in/docs/admin-guide-send-a-number-to-a-queue.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
-<meta property="og:title" content="Send a number to a queue — XEMA docs">
-<meta property="og:description" content="A phone number doesn't point at a queue directly.">
+<meta property="og:title" content="Send a phone number to a queue — XEMA docs">
+<meta property="og:description" content="Each phone number starts a flow: the steps a caller goes through, such as a greeting, a menu,">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -40,20 +40,21 @@
 </header>
 <main class="wrap doc has-toc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html" aria-current="page">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html" aria-current="page">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -62,31 +63,50 @@
   </aside>
   <article class="prose">
 <h1 id="send-a-phone-number-to-a-queue">Send a phone number to a queue</h1>
-<p>A phone number doesn't point at a queue directly. It starts a flow, and the flow decides what the
-caller hears and which queue takes the call.</p>
-<h2 id="point-the-number-at-a-flow">Point the number at a flow</h2>
-<pre><code>xema number add 9001 4000 xApp=Welcome enabled=on
-</code></pre>
-<p>Here <code>9001</code> is the trunk (the line from your phone company) and <code>4000</code> is the number on it. To send
-it to another flow later:</p>
+<p>Each phone number starts a <strong>flow</strong>: the steps a caller goes through, such as a greeting, a menu,
+opening hours and a queue. To send callers to a queue, point the number at a flow and set the queue
+in that flow.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>The number must be on one of your <strong>trunks</strong>, the lines from your phone company.</li>
+<li>The flow you point it at must exist and be published.</li>
+</ul>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Point the number at a flow. Here <code>9001</code> is the trunk and <code>4000</code> is the number on it:</li>
+</ol>
+<p><code>xema number add 9001 4000 xApp=Welcome enabled=on</code></p>
+<ol start="2">
+<li>Export the flow to a file:</li>
+</ol>
+<p><code>xema flow export Welcome &gt; welcome.json</code></p>
+<ol start="3">
+<li>
+<p>In <code>welcome.json</code>, set the queue step to the queue you want, such as <strong>Sales</strong>.</p>
+</li>
+<li>
+<p>Save the change as a draft:</p>
+</li>
+</ol>
+<p><code>xema flow draft Welcome welcome.json</code></p>
+<ol start="5">
+<li>Publish it, and callers follow the new flow:</li>
+</ol>
+<p><code>xema flow publish Welcome --comment "Send callers to Sales"</code></p>
+<h2 id="opening-hours-and-holidays">Opening hours and holidays</h2>
+<p>Opening hours, holidays and the message callers hear when you're closed are steps in the same flow.
+Change them the same way: export, edit, save a draft, publish.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<p>Call the number. Callers should hear the flow and reach the queue.</p>
+<h2 id="send-a-number-to-a-different-flow">Send a number to a different flow</h2>
 <pre><code>xema number set 9001 4000 xApp=Sales
 </code></pre>
-<h2 id="change-what-the-flow-does">Change what the flow does</h2>
-<p>A flow is edited as a file, then published:</p>
-<pre><code>xema flow export Welcome &gt; welcome.json
-xema flow draft Welcome welcome.json
-xema flow publish Welcome --comment &quot;Send callers to Sales&quot;
-</code></pre>
-<p>Edit <code>welcome.json</code> between the first two steps. The flow's queue step names the queue.</p>
-<h2 id="business-hours-and-holidays">Business hours and holidays</h2>
-<p>Opening hours, holidays and what callers hear when you are closed are also steps in the flow. Change
-them the same way: export, edit, draft, publish.</p>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
     </aside>
   </article>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#point-the-number-at-a-flow">Point the number at a flow</a><a href="#change-what-the-flow-does">Change what the flow does</a><a href="#business-hours-and-holidays">Business hours and holidays</a></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#before-you-start">Before you start</a><a href="#steps">Steps</a><a href="#opening-hours-and-holidays">Opening hours and holidays</a><a href="#check-it-worked">Check it worked</a><a href="#send-a-number-to-a-different-flow">Send a number to a different flow</a></nav>
 </main>
 <footer>
   <div class="wrap row">

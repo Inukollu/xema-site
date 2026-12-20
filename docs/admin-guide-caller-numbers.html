@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hide caller numbers — XEMA docs</title>
-<meta name="description" content="You decide how much of a caller's number agents see.">
+<meta name="description" content="You decide how much of a caller's number agents see on the desk.">
 <link rel="canonical" href="https://www.xema.in/docs/admin-guide-caller-numbers.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Hide caller numbers — XEMA docs">
-<meta property="og:description" content="You decide how much of a caller's number agents see.">
+<meta property="og:description" content="You decide how much of a caller's number agents see on the desk.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -40,20 +40,21 @@
 </header>
 <main class="wrap doc" id="main">
   <aside>
-    <nav class="guide-pick" aria-label="Guides"><a href="desk-guide.html">Agent desk</a><a href="admin-guide.html" aria-current="true">Admin</a></nav><div class="search" role="search">
+    <div class="search" role="search">
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html">Agent desk guide</option><option value="admin-guide.html" selected>Admin guide</option></select></label>
     <details class="docnav" open>
-      <summary>Documentation menu</summary>
+      <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
     <h4>Admin guide</h4>
-    <a href="admin-guide.html">Admin guide</a>
+    <a href="admin-guide.html">Overview</a>
     <a href="admin-guide-add-an-agent.html">Add an agent</a>
     <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>
-    <a href="admin-guide-send-a-number-to-a-queue.html">Send a number to a queue</a>
-    <a href="admin-guide-teams.html">Teams and team leads</a>
-    <a href="admin-guide-access.html">Let someone manage</a>
+    <a href="admin-guide-send-a-number-to-a-queue.html">Send a phone number to a queue</a>
+    <a href="admin-guide-teams.html">Set up a team</a>
+    <a href="admin-guide-access.html">Give someone access</a>
     <a href="admin-guide-caller-numbers.html" aria-current="page">Hide caller numbers</a>
     <a href="admin-guide-server-health.html">Check a server's health</a>
     <a href="admin-guide-virtual-ip.html">Virtual IP and remote access</a>
@@ -62,17 +63,43 @@
   </aside>
   <article class="prose">
 <h1 id="hide-caller-numbers">Hide caller numbers</h1>
-<p>You decide how much of a caller's number agents see.</p>
-<pre><code>xema setting set privacy/caller-numbers last-digits
-xema setting set privacy/caller-number-digits 4
-</code></pre>
-<ul>
-<li><code>full</code> shows the whole number.</li>
-<li><code>last-digits</code> shows only the last digits; <code>privacy/caller-number-digits</code> says how many, from 1 to 4.</li>
-<li><code>hidden</code> shows none of it.</li>
-</ul>
-<p>This setting covers the whole cluster. Setting it per process isn't possible from the command line yet.</p>
-<p>Reports always show whole numbers, for the people allowed to read them.</p>
+<p>You decide how much of a caller's number agents see on the desk.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What agents see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>full</code></td>
+<td>The whole number</td>
+</tr>
+<tr>
+<td><code>last-digits</code></td>
+<td>Only the last 1 to 4 digits</td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>No digits of the number</td>
+</tr>
+</tbody>
+</table>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Choose what agents see:</li>
+</ol>
+<p><code>xema setting set privacy/caller-numbers last-digits</code></p>
+<ol start="2">
+<li>If you chose <code>last-digits</code>, set how many digits, from 1 to 4:</li>
+</ol>
+<p><code>xema setting set privacy/caller-number-digits 4</code></p>
+<p>These commands apply to the whole cluster. To choose differently for one process, use the process's
+settings in XEMA Manager.</p>
+<p>Reports show whole numbers to the people allowed to read them.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<p>Take a test call on the agent desk. The caller's number shows as you chose.</p>
     <aside class="help-box">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
       <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
