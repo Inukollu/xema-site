@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -66,36 +66,31 @@
 <p>Check a server when calls misbehave, after an upgrade, or as a routine. Each check runs on the server
 you're signed in to, unless it says otherwise.</p>
 <h2 id="steps">Steps</h2>
-<ol>
-<li>See every XEMA service on this server: whether it's running, since when, and its CPU and memory.</li>
-</ol>
-<p><code>xema status</code></p>
-<ol start="2">
-<li>See what each server of the cluster runs:</li>
-</ol>
-<p><code>xema node list</code></p>
-<ol start="3">
-<li>Compare what this server should run with what it does:</li>
-</ol>
-<p><code>xema node services</code></p>
-<ol start="4">
-<li>Check this server's own files. Anything wrong comes with the fix:</li>
-</ol>
-<p><code>xema node check</code></p>
-<ol start="5">
-<li>Check the stored settings. Any that break a rule are listed:</li>
-</ol>
-<p><code>xema config check</code></p>
+<p><strong>Step 1.</strong> See every XEMA service on this server: whether it's running, since when, and its CPU and memory.</p>
+<pre><code>xema status
+</code></pre>
+<p><strong>Step 2.</strong> See what each server of the cluster runs:</p>
+<pre><code>xema node list
+</code></pre>
+<p><strong>Step 3.</strong> Compare what this server should run with what it does:</p>
+<pre><code>xema node services
+</code></pre>
+<p><strong>Step 4.</strong> Check this server's own files. Anything wrong comes with the fix:</p>
+<pre><code>xema node check
+</code></pre>
+<p><strong>Step 5.</strong> Check the stored settings. Any that break a rule are listed:</p>
+<pre><code>xema config check
+</code></pre>
 <p><code>xema status --json</code> gives the same answer for scripts and monitoring. <code>xema config check</code> ends with
 an error when it finds a problem, so a script can act on it.</p>
 <h2 id="in-xema-manager">In XEMA Manager</h2>
 <p>Open <strong>Servers</strong> and pick a server. Its page shows <strong>Health, last 24 hours</strong>: CPU, memory and each
 disk, then each service's state, CPU, memory and restarts. It's available to people whose role
 includes the System view permission.</p>
-    <aside class="help-box">
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   
 </main>

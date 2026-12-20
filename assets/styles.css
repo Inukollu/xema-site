@@ -539,7 +539,7 @@ footer .spacer { margin-left: auto; }
 .cta-paths { margin-top: 1.5rem; text-align: left; }
 .cta-paths .card { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
 .cta-paths .card .btn { margin-top: auto; }
-.help-box .btn { text-decoration: none; border: 1px solid var(--line); }
+.help-box .btn { text-decoration: none; white-space: nowrap; }
 
 /* Make in India sits under the brand in the footer, above the line about the product. */
 .foot .badges { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .9rem; }
@@ -551,8 +551,3 @@ footer .spacer { margin-left: auto; }
 .guide-pick { display: block; margin: 4px 0 12px; }
 .guide-pick span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .guide-pick select { -webkit-appearance: none; appearance: none; width: 100%; font: inherit; font-size: 15px; padding: 10px 36px 10px 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f5870' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; border: 1px solid var(--line-strong); border-radius: 10px; background-color: var(--paper); color: var(--ink); cursor: pointer; }
-.guide-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
-.guide-card { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
-.guide-card:hover { border-color: var(--plum-lift); }
-.guide-card h3 { margin: 0 0 6px; }
-.guide-card p { margin: 0; color: var(--muted); }

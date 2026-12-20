@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -65,24 +65,22 @@
 <h1 id="set-up-a-team">Set up a team</h1>
 <p>A team groups agents under one or more <strong>team leads</strong>, who look after them during the shift.</p>
 <h2 id="steps">Steps</h2>
-<ol>
-<li>Create the team and name its team lead:</li>
-</ol>
-<p><code>xema team add Sales description="Inbound sales" tlUserName=asha</code></p>
-<ol start="2">
-<li>Put agents in the team:</li>
-</ol>
-<p><code>xema agent set ravi --team Sales</code></p>
+<p><strong>Step 1.</strong> Create the team and name its team lead:</p>
+<pre><code>xema team add Sales description=&quot;Inbound sales&quot; tlUserName=asha
+</code></pre>
+<p><strong>Step 2.</strong> Put agents in the team:</p>
+<pre><code>xema agent set ravi --team Sales
+</code></pre>
 <h2 id="check-it-worked">Check it worked</h2>
 <p><code>xema team show Sales</code> shows the team, its team leads and how many agents it has. <code>xema agent list</code>
 shows each agent with their team.</p>
 <h2 id="change-the-team-leads">Change the team leads</h2>
 <pre><code>xema team set Sales --add-lead ravi --remove-lead asha
 </code></pre>
-    <aside class="help-box">
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#steps">Steps</a><a href="#check-it-worked">Check it worked</a><a href="#change-the-team-leads">Change the team leads</a></nav>
 </main>

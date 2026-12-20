@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -72,27 +72,19 @@ in that flow.</p>
 <li>The flow you point it at must exist and be published.</li>
 </ul>
 <h2 id="steps">Steps</h2>
-<ol>
-<li>Point the number at a flow. Here <code>9001</code> is the trunk and <code>4000</code> is the number on it:</li>
-</ol>
-<p><code>xema number add 9001 4000 xApp=Welcome enabled=on</code></p>
-<ol start="2">
-<li>Export the flow to a file:</li>
-</ol>
-<p><code>xema flow export Welcome &gt; welcome.json</code></p>
-<ol start="3">
-<li>
-<p>In <code>welcome.json</code>, set the queue step to the queue you want, such as <strong>Sales</strong>.</p>
-</li>
-<li>
-<p>Save the change as a draft:</p>
-</li>
-</ol>
-<p><code>xema flow draft Welcome welcome.json</code></p>
-<ol start="5">
-<li>Publish it, and callers follow the new flow:</li>
-</ol>
-<p><code>xema flow publish Welcome --comment "Send callers to Sales"</code></p>
+<p><strong>Step 1.</strong> Point the number at a flow. Here <code>9001</code> is the trunk and <code>4000</code> is the number on it:</p>
+<pre><code>xema number add 9001 4000 xApp=Welcome enabled=on
+</code></pre>
+<p><strong>Step 2.</strong> Export the flow to a file:</p>
+<pre><code>xema flow export Welcome &gt; welcome.json
+</code></pre>
+<p><strong>Step 3.</strong> In <code>welcome.json</code>, set the queue step to the queue you want, such as <strong>Sales</strong>.</p>
+<p><strong>Step 4.</strong> Save the change as a draft:</p>
+<pre><code>xema flow draft Welcome welcome.json
+</code></pre>
+<p><strong>Step 5.</strong> Publish it, and callers follow the new flow:</p>
+<pre><code>xema flow publish Welcome --comment &quot;Send callers to Sales&quot;
+</code></pre>
 <h2 id="opening-hours-and-holidays">Opening hours and holidays</h2>
 <p>Opening hours, holidays and the message callers hear when you're closed are steps in the same flow.
 Change them the same way: export, edit, save a draft, publish.</p>
@@ -101,10 +93,10 @@ Change them the same way: export, edit, save a draft, publish.</p>
 <h2 id="send-a-number-to-a-different-flow">Send a number to a different flow</h2>
 <pre><code>xema number set 9001 4000 xApp=Sales
 </code></pre>
-    <aside class="help-box">
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#before-you-start">Before you start</a><a href="#steps">Steps</a><a href="#opening-hours-and-holidays">Opening hours and holidays</a><a href="#check-it-worked">Check it worked</a><a href="#send-a-number-to-a-different-flow">Send a number to a different flow</a></nav>
 </main>

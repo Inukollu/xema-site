@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -72,20 +72,14 @@ they receive.</p>
   <a href="admin-guide-set-up-a-queue.html">Set up a queue</a>.</li>
 </ul>
 <h2 id="steps">Steps</h2>
-<ol>
-<li>Add the agent:</li>
-</ol>
-<p><code>xema agent add asha --name "Asha Rao" --team Sales --skill English,Billing --phone softphone</code></p>
-<ol start="2">
-<li>
-<p>When asked, type a password for them. It stays hidden as you type.</p>
-</li>
-<li>
-<p>If the agent uses a desk phone instead of the browser phone, give them <code>--phone desk</code> and set the
-   PIN they sign in to the phone with:</p>
-</li>
-</ol>
-<p><code>xema agent pin asha</code></p>
+<p><strong>Step 1.</strong> Add the agent:</p>
+<pre><code>xema agent add asha --name &quot;Asha Rao&quot; --team Sales --skill English,Billing --phone softphone
+</code></pre>
+<p><strong>Step 2.</strong> When asked, type a password for them. It stays hidden as you type.</p>
+<p><strong>Step 3.</strong> If the agent uses a desk phone instead of the browser phone, give them <code>--phone desk</code> and set the
+PIN they sign in to the phone with:</p>
+<pre><code>xema agent pin asha
+</code></pre>
 <h2 id="options">Options</h2>
 <table>
 <thead>
@@ -130,10 +124,10 @@ they receive.</p>
 <h2 id="change-an-agent-later">Change an agent later</h2>
 <pre><code>xema agent set asha --add-skill Billing --remove-skill English --phone desk
 </code></pre>
-    <aside class="help-box">
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#before-you-start">Before you start</a><a href="#steps">Steps</a><a href="#options">Options</a><a href="#check-it-worked">Check it worked</a><a href="#change-an-agent-later">Change an agent later</a></nav>
 </main>

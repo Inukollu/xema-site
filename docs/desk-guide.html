@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -44,7 +44,7 @@
       <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
       <div class="results" id="results" hidden></div>
     </div>
-    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html" selected>Agent desk guide</option><option value="admin-guide.html">Admin guide</option></select></label>
+    <label class="guide-pick"><span>Guide</span><select onchange="if (this.value) location.href = this.value"><option value="desk-guide.html" selected>Agent desk guide</option><option value="admin-guide.html">Admin guide</option></select></label><h4>The desk's look</h4><div class="desk-guide-styles" role="group" aria-label="How the desk looks"><button type="button" data-style="bootstrap" aria-pressed="false">Classic</button><button type="button" data-style="material" aria-pressed="true">Bold</button><button type="button" data-style="shadcn" aria-pressed="false">Quiet</button><button type="button" data-style="game" aria-pressed="false">Arcade</button></div>
     <details class="docnav" open>
       <summary>Pages in this guide</summary>
       <nav class="navlist" aria-label="Documentation">
@@ -61,13 +61,28 @@
   <article class="prose">
 <h1 id="agent-desk-guide">Agent desk guide</h1>
 <p>The agent desk is where an agent takes calls, goes on breaks and calls customers back. This guide walks through it a step at a time, with a picture of the desk at each step.</p>
-<p>Every picture shows a sample call, not a real one. Choose a look at the top of a page to see the desk as your agents have it set: Classic, Bold, Quiet or Arcade. The pictures follow your device's light or dark setting.</p>
+<p>Every picture shows a sample call, not a real one. Pick one under <strong>The desk's look</strong> to see the desk as your agents have it set: Classic, Bold, Quiet or Arcade. The pictures follow your device's light or dark setting.</p>
 <p>Agents can see the same guide on the desk itself. They press their name at the top right, then Help. From there, the desk can also walk them through each topic on a sample desk of their own.</p>
-<div class="grid" style="margin-top:2rem"><a class="card" href="desk-guide-starting-your-shift.html" style="text-decoration:none"><h3>Starting your shift</h3><p>Signing in, your phone, going Ready and taking a break.</p></a><a class="card" href="desk-guide-taking-a-call.html" style="text-decoration:none"><h3>Taking a call</h3><p>Answering, Hold, Mute, adding someone and ending the call.</p></a><a class="card" href="desk-guide-after-the-call.html" style="text-decoration:none"><h3>After the call</h3><p>Disposition and notes, calling back, booking a call back and disposing.</p></a><a class="card" href="desk-guide-calling-out.html" style="text-decoration:none"><h3>Calling out</h3><p>Calling a number, booking a call for later, and adding a number to a call.</p></a><a class="card" href="desk-guide-when-something-goes-wrong.html" style="text-decoration:none"><h3>When something goes wrong</h3><p>What the warnings mean, and what to do.</p></a></div>
-    <aside class="help-box">
+<div class="grid" style="margin-top:2rem"><a class="card" href="desk-guide-starting-your-shift.html" style="text-decoration:none"><h3>Starting your shift</h3><p>Signing in, your phone, going Ready and taking a break.</p></a><a class="card" href="desk-guide-taking-a-call.html" style="text-decoration:none"><h3>Taking a call</h3><p>Answering, Hold, Mute, adding someone and ending the call.</p></a><a class="card" href="desk-guide-after-the-call.html" style="text-decoration:none"><h3>After the call</h3><p>Disposition and notes, calling back, booking a call back and disposing.</p></a><a class="card" href="desk-guide-calling-out.html" style="text-decoration:none"><h3>Calling out</h3><p>Calling a number, booking a call for later, and adding a number to a call.</p></a><a class="card" href="desk-guide-when-something-goes-wrong.html" style="text-decoration:none"><h3>When something goes wrong</h3><p>What the warnings mean, and what to do.</p></a></div><script>
+(() => {
+  const key = 'xema-desk-guide-style';
+  const buttons = [...document.querySelectorAll('.desk-guide-styles button')];
+  const show = style => {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.style === style));
+    for (const p of document.querySelectorAll('picture[data-name]')) {
+      p.querySelector('source').srcset = `../assets/desk-guide/${style}/dark/${p.dataset.name}`;
+      p.querySelector('img').src = `../assets/desk-guide/${style}/light/${p.dataset.name}`;
+    }
+  };
+  for (const b of buttons) b.addEventListener('click', () => { localStorage.setItem(key, b.dataset.style); show(b.dataset.style); });
+  const kept = localStorage.getItem(key);
+  if (buttons.some(b => b.dataset.style === kept)) show(kept);
+})();
+</script>
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   
 </main>

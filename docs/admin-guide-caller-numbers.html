@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -87,23 +87,21 @@
 </tbody>
 </table>
 <h2 id="steps">Steps</h2>
-<ol>
-<li>Choose what agents see:</li>
-</ol>
-<p><code>xema setting set privacy/caller-numbers last-digits</code></p>
-<ol start="2">
-<li>If you chose <code>last-digits</code>, set how many digits, from 1 to 4:</li>
-</ol>
-<p><code>xema setting set privacy/caller-number-digits 4</code></p>
+<p><strong>Step 1.</strong> Choose what agents see:</p>
+<pre><code>xema setting set privacy/caller-numbers last-digits
+</code></pre>
+<p><strong>Step 2.</strong> If you chose <code>last-digits</code>, set how many digits, from 1 to 4:</p>
+<pre><code>xema setting set privacy/caller-number-digits 4
+</code></pre>
 <p>These commands apply to the whole cluster. To choose differently for one process, use the process's
 settings in XEMA Manager.</p>
 <p>Reports show whole numbers to the people allowed to read them.</p>
 <h2 id="check-it-worked">Check it worked</h2>
 <p>Take a test call on the agent desk. The caller's number shows as you chose.</p>
-    <aside class="help-box">
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   
 </main>

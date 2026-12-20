@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <div class="links" id="links">
         <a href="../#product">Product</a>
-        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="desk-guide.html" aria-current="page">Guides</a>
         <a href="./">Docs</a>
         <a href="../api/">API</a>
         <a href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Get help</a>
@@ -66,15 +66,13 @@
 <p>A queue holds callers until an agent with the right skills is free. The queue names the skills it
 needs, and every agent with those skills can take its calls.</p>
 <h2 id="steps">Steps</h2>
-<ol>
-<li>Create the queue with the skills it needs:</li>
-</ol>
-<p><code>xema queue add Sales skills=English,Billing moh=Default enableRecording=on</code></p>
-<ol start="2">
-<li>Set how long agents have to wrap up each call, and close the wrap-up for them when that time runs
-   out:</li>
-</ol>
-<p><code>xema queue set Sales enableMdtTarget=on mdtTarget=60 enableAutoDispose=on</code></p>
+<p><strong>Step 1.</strong> Create the queue with the skills it needs:</p>
+<pre><code>xema queue add Sales skills=English,Billing moh=Default enableRecording=on
+</code></pre>
+<p><strong>Step 2.</strong> Set how long agents have to wrap up each call, and close the wrap-up for them when that time runs
+out:</p>
+<pre><code>xema queue set Sales enableMdtTarget=on mdtTarget=60 enableAutoDispose=on
+</code></pre>
 <h2 id="settings-used-here">Settings used here</h2>
 <table>
 <thead>
@@ -117,10 +115,10 @@ xema music track add Default calm.mp3
 </code></pre>
 <h2 id="check-it-worked">Check it worked</h2>
 <p><code>xema queue show Sales</code> shows the queue and its settings.</p>
-    <aside class="help-box">
+    <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
-      <a class="btn btn-ghost" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
-    </aside>
+      <a class="btn btn-primary" href="https://bookings.cloud.microsoft/book/XEMASupport@iNukollu.iN/" target="_blank" rel="noopener">Book a support session</a>
+    </section>
   </article>
   <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#steps">Steps</a><a href="#settings-used-here">Settings used here</a><a href="#hold-music">Hold music</a><a href="#check-it-worked">Check it worked</a></nav>
 </main>
