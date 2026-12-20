@@ -79,6 +79,14 @@ other device on the network uses for the same purpose. Ask whoever runs the netw
 </ul>
 <p>Every server whose own address is on the virtual IP's network can hold it. A server that comes back after a failure
 does not take the address back, so agents are not moved twice.</p>
+<p>Someone who opens a server's own address is sent on to the virtual IP while it answers. Where people cannot reach the
+virtual IP from where they sit, over a VPN for example, set an Access URL: the address they type instead. Servers then
+send them there, and the virtual IP's certificate names it too.</p>
+<ul>
+<li><code>xema setting set network/access-url https://xema.example.com</code> sets it. It is <code>https://</code>, then a host name or
+  address, and nothing after it.</li>
+<li><code>xema virtual-ip clear</code> clears it along with the virtual IP.</li>
+</ul>
 <p>A site of one server needs no virtual IP: its own address already is one.</p>
 <h2 id="commands">Commands</h2>
 <ul>
