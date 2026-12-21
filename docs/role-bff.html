@@ -75,6 +75,9 @@ and every agent, and coordinates each call from start to end.</p>
 <p><strong>It can run on several servers, and one is active.</strong> Every BFF follows the same calls; the cluster's
 services all talk to the active one. If the active BFF stops, another takes over on its own within about
 forty seconds.</p>
+<p><strong>The BFFs agree through the cluster's cache which one is active.</strong> If the active BFF cannot reach the
+cache for 15 seconds, it gives up the role, so two are never active at once. If the cache is down for every
+BFF, none is active until the cache is back.</p>
 <h2 id="putting-it-on-a-server">Putting it on a server</h2>
 <pre><code class="language-bash">sudo xema node service add bff
 sudo xema node sync-services
