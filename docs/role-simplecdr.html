@@ -70,7 +70,7 @@
   <article class="prose">
 <h1 id="call-record">Call record</h1>
 <p>The <strong>call record</strong> is the history of every call: who called, which queue and agent took it, and for how
-long. The recorder, role <code>simplecdr</code>, writes it. A cluster keeps up to three copies of it, each written by its own recorder on its own node:</p>
+long. The recorder, role <code>simplecdr</code>, writes it. A cluster keeps it in up to three places:</p>
 <table>
 <thead>
 <tr>
@@ -82,12 +82,12 @@ long. The recorder, role <code>simplecdr</code>, writes it. A cluster keeps up t
 <tbody>
 <tr>
 <td><strong>Primary</strong></td>
-<td>the server that holds the database</td>
+<td>the main database, which a database standby keeps a live copy of</td>
 <td>by <code>xema init</code>, always</td>
 </tr>
 <tr>
 <td><strong>HA</strong></td>
-<td>a second server at the same place</td>
+<td>a second server at the same place, on a site with no database standby</td>
 <td>when you want one</td>
 </tr>
 <tr>
@@ -97,8 +97,9 @@ long. The recorder, role <code>simplecdr</code>, writes it. A cluster keeps up t
 </tr>
 </tbody>
 </table>
-<p>Every call reaches every copy, so each one is complete from the moment its recorder starts.
-Each copy is held by one node, and each node holds at most one copy.</p>
+<p>On a site with a database standby, the standby already holds every call record the primary writes, so it
+needs no HA copy. HA and DR copies each have their own recorder, and every call reaches each one, so a copy is
+complete from the moment its recorder starts. Each copy is held by one node, and each node holds at most one.</p>
 <h2 id="the-primary">The primary</h2>
 <p>There is nothing to do. <code>xema init</code> sets up the primary on the first server's own database, and the
 reports read it.</p>
@@ -191,6 +192,10 @@ sudo xema cdr release
 </code></pre>
 <p>The rows it kept stay in its database. Another server takes the role with <code>xema cdr setup</code>, and
 <code>xema cdr fill</code> brings the history across.</p>
+<p>When nobody else keeps an HA or DR copy, <code>release</code> also removes that copy's queue, so the copy stops
+collecting calls. If messages are set aside on it, the queue stays until you run
+<code>sudo xema cdr release --yes</code>. The primary's queue always stays: it holds every call until a server
+takes the role.</p>
 <h2 id="servers-moved-from-v1">Servers moved from V1</h2>
 <p>A server <a href="from-v1.html">moved from V1</a> also holds V1's call history. The move itself does not copy
 that history, so the move stays short. Once V2 is running and has been checked, carry it into this

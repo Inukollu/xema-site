@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — XEMA docs</title>
-<meta name="description" content="Every xema command, 493 of them, as xema <command> --help describes it.">
+<meta name="description" content="Every xema command, 494 of them, as xema <command> --help describes it.">
 <link rel="canonical" href="https://www.xema.in/docs/commands.html">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#58407c">
 <meta property="og:site_name" content="XEMA">
 <meta property="og:title" content="Commands — XEMA docs">
-<meta property="og:description" content="Every xema command, 493 of them, as xema <command> --help describes it.">
+<meta property="og:description" content="Every xema command, 494 of them, as xema <command> --help describes it.">
 <meta property="og:image" content="https://www.xema.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -69,7 +69,7 @@
   </aside>
   <article class="prose">
 <h1 id="commands">Commands</h1>
-<p>Every <code>xema</code> command, 493 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
+<p>Every <code>xema</code> command, 494 of them, as <code>xema &lt;command&gt; --help</code> describes it. Most need <code>sudo</code>. A command that changes the console's records goes through Manager, as the console does, so the same rules about who may change what apply.</p>
 <p><a href="#install-and-upgrade">Install and upgrade</a> · <a href="#the-cluster-and-its-nodes">The cluster and its nodes</a> · <a href="#switches">Switches</a> · <a href="#running-services">Running services</a> · <a href="#backups-and-data">Backups and data</a> · <a href="#people">People</a> · <a href="#calls">Calls</a> · <a href="#integrations-and-ai">Integrations and AI</a> · <a href="#reports-and-live-view">Reports and Live View</a></p>
 <h2 id="install-and-upgrade">Install and upgrade</h2>
 <p>Put XEMA on a server, join it to a cluster, and keep it current.</p>
@@ -664,6 +664,7 @@
 </code></pre>
 <ul>
 <li><code>--down &lt;down&gt;</code></li>
+<li><code>--allow-data-loss</code></li>
 <li><code>--yes</code></li>
 </ul>
 <h3 id="standby-remove"><code>standby remove</code></h3>
@@ -676,6 +677,9 @@
 <pre><code>xema standby report
 </code></pre>
 <p>Run by the host agent: this node's standbys and how each is doing, as JSON. What <code>GET /host/standby</code> answers, and what Manager gathers for the console and <code>xema standby</code>.</p>
+<h3 id="standby-resume"><code>standby resume</code></h3>
+<pre><code>xema standby resume &lt;part&gt;
+</code></pre>
 <h3 id="standby-send"><code>standby send</code></h3>
 <pre><code>xema standby send &lt;part&gt;
 </code></pre>
@@ -1419,10 +1423,10 @@
 <h3 id="cdr-reconcile"><code>cdr reconcile</code></h3>
 <pre><code>xema cdr reconcile
 </code></pre>
-<p>Check one day of this node's ha or dr call record against the copy it follows, by key, and copy in the rows it lacks: ha against the primary, dr against ha. Calls, agent calls and interactions by key; shifts, breaks and phone sessions by their start. Rows and ends already here are kept, and a row only this copy holds is reported, not sent back. Run as root.</p>
+<p>Check one day of this node's ha or dr call record against the copy it follows, by key, and copy in the rows it lacks: ha against the primary, dr against ha where a node keeps one and the primary where none does. Calls, agent calls and interactions by key; shifts, breaks and phone sessions by their start. Rows and ends already here are kept, and a row only this copy holds is reported, not sent back. Run as root.</p>
 <ul>
 <li><code>--day &lt;day&gt;</code>: The day, yyyy-MM-dd, in this node's time zone. Defaults to yesterday.</li>
-<li><code>--from-server &lt;from-server&gt;</code>: The followed copy's database server. Defaults to the cluster's for ha; needed for dr.</li>
+<li><code>--from-server &lt;from-server&gt;</code>: The followed copy's database server. Defaults to the cluster's where the primary is followed; needed where dr follows ha.</li>
 <li><code>--from-user &lt;from-user&gt;</code>: Its database user. Defaults to this node's cluster user; with another, the password is asked for.</li>
 <li><code>--from-database &lt;from-database&gt;</code>: The database the followed copy is in.</li>
 <li><code>--dry-run</code>: Only report; copy nothing.</li>
@@ -1438,6 +1442,9 @@
 <h3 id="cdr-release"><code>cdr release</code></h3>
 <pre><code>xema cdr release
 </code></pre>
+<ul>
+<li><code>--yes</code></li>
+</ul>
 <h3 id="cdr-script"><code>cdr script</code></h3>
 <pre><code>xema cdr script
 </code></pre>
