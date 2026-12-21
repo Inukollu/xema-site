@@ -70,20 +70,18 @@
   <article class="prose">
 <h1 id="standard-reports">Standard reports</h1>
 <p>Standard reports are provided with XEMA and their content cannot be changed. What can be set is the report's
-owner and who can use it.</p>
+owner.</p>
+<h2 id="who-can-open-it">Who can open it</h2>
+<ul>
+<li>Each standard report has its own permission, given through roles. Admin and Manager always have every one.</li>
+<li>A person also needs the history of what the report covers, such as queue or agent history. The report shows only
+  what that history reaches.</li>
+<li>Standard reports are not shared. To let someone open one, give them a role that holds its permission.</li>
+</ul>
 <h2 id="owner">Owner</h2>
 <ul>
-<li>The owner can always run the report and can share it from Data Portal.</li>
-</ul>
-<h2 id="access">Access</h2>
-<ul>
-<li><strong>View</strong> lets them run the report in Data Portal. Results are saved, so they may see a result calculated
-  earlier.</li>
-<li><strong>Refresh</strong> also lets them recalculate a saved result with the latest data.</li>
-<li>Admin and Manager always have access. Sharing is for everyone else.</li>
-<li>Team Lead and Quality Analyst are always listed, as is any role with access. <strong>Show more roles</strong> lists the
-  rest. Roles created on this system are marked <strong>Custom</strong>. Clear <strong>View</strong> to remove access.</li>
-<li>Sharing with a user gives access to that user only, whatever their role.</li>
+<li>The owner can refresh the report with the latest data and change its schedules in Data Portal. So can anyone with
+  queue and agent history across the whole site.</li>
 </ul>
     <section class="help-box" aria-label="Support">
       <p><b>Stuck on something?</b> Talk it through with us in a support session.</p>
